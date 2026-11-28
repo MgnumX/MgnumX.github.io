@@ -4,39 +4,47 @@ import type { Locale } from "../data/i18n";
 interface Props {
   diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos";
   locale: Locale;
+  compact?: boolean;
 }
 
-const { diagramKey, locale } = Astro.props;
+const { diagramKey, locale, compact = false } = Astro.props;
+
+interface StageNode {
+  tag: string;
+  label: string;
+  sub: Record<Locale, string>;
+  highlight?: boolean;
+}
 
 const DIAGRAMS: Record<
   Props["diagramKey"],
   {
     title: Record<Locale, string>;
-    nodes: { label: string; sub: Record<Locale, string>; highlight?: boolean }[];
+    nodes: [StageNode, StageNode, StageNode, StageNode];
   }
 > = {
   "jobs-es": {
     title: {
-      en: "Pipeline Architecture — jobs-es",
-      es: "Arquitectura del Pipeline — jobs-es",
+      en: "Pipeline Flow — jobs-es",
+      es: "Flujo del Pipeline — jobs-es",
     },
     nodes: [
-      { label: "SOURCES[9]", sub: { en: "JSON + SSR adapters", es: "Adaptadores JSON + SSR" } },
-      { label: "httpclient", sub: { en: "0.45s throttle", es: "Pausa 0,45 s" } },
-      { label: "normalize", sub: { en: "€/h guardrails", es: "Guardarraíles €/h" }, highlight: true },
-      { label: "SQLite + HTML", sub: { en: "Offline report", es: "Reporte offline" } },
+      { tag: "IN", label: "SOURCES[9]", sub: { en: "JSON & SSR", es: "JSON y SSR" } },
+      { tag: "NET", label: "httpclient", sub: { en: "0.45s pause", es: "Pausa 0,45 s" } },
+      { tag: "CORE", label: "normalize", sub: { en: "€/h guardrails", es: "Guardarraíles" }, highlight: true },
+      { tag: "OUT", label: "SQLite + HTML", sub: { en: "Offline report", es: "Reporte local" } },
     ],
   },
   oniro: {
     title: {
-      en: "Local-First Architecture — oniro",
-      es: "Arquitectura Local-First — oniro",
+      en: "Local-First Flow — oniro",
+      es: "Flujo Local-First — oniro",
     },
     nodes: [
-      { label: "PWA Shell", sub: { en: "sw.js (no /api cache)", es: "sw.js (sin caché /api)" } },
-      { label: "FastAPI", sub: { en: "REST + JSON export", es: "REST + export JSON" } },
-      { label: "SQLite", sub: { en: "Save-first dreams", es: "Guarda primero" }, highlight: true },
-      { label: "Ollama / LLM", sub: { en: "Retryable enrich", es: "Intento opcional" } },
+      { tag: "UI", label: "PWA Shell", sub: { en: "No /api cache", es: "Sin caché /api" } },
+      { tag: "API", label: "FastAPI", sub: { en: "REST + export", es: "REST + JSON" } },
+      { tag: "DB", label: "SQLite", sub: { en: "Save first", es: "Guarda primero" }, highlight: true },
+      { tag: "LLM", label: "Ollama / API", sub: { en: "Retryable", es: "Reintentable" } },
     ],
   },
   libreta: {
@@ -45,10 +53,10 @@ const DIAGRAMS: Record<
       es: "Flujo Offline en Bodega — Libreta",
     },
     nodes: [
-      { label: "Command Bar", sub: { en: "Name +50 concept", es: "Nombre +50 concepto" } },
-      { label: "parser.js", sub: { en: "LATAM decimals + NFD", es: "Decimales + tildes" }, highlight: true },
-      { label: "db.js + sw.js", sub: { en: "100% device storage", es: "100% en teléfono" } },
-      { label: "WhatsApp", sub: { en: "Collection receipt", es: "Recibo de cobro" } },
+      { tag: "IN", label: "Command Bar", sub: { en: "Name +50 item", es: "Nombre +50" } },
+      { tag: "CORE", label: "parser.js", sub: { en: "LATAM + NFD", es: "Decimales + NFD" }, highlight: true },
+      { tag: "DB", label: "db.js + sw.js", sub: { en: "On device", es: "En el celular" } },
+      { tag: "OUT", label: "WhatsApp", sub: { en: "Receipt text", es: "Recibo cobro" } },
     ],
   },
   "dj-ai": {
@@ -57,10 +65,10 @@ const DIAGRAMS: Record<
       es: "Pipeline Audio MIR — dj-ai",
     },
     nodes: [
-      { label: "analyzer.py", sub: { en: "BPM + Camelot key", es: "BPM + Camelot" } },
-      { label: "Atomic Cache", sub: { en: "size + mtime_ns", es: "tamaño + mtime_ns" }, highlight: true },
-      { label: "set_planner", sub: { en: "3-act energy curve", es: "Curva en 3 actos" } },
-      { label: "WAV / FLAC", sub: { en: "Cut & mix locally", es: "Corte y mezcla local" } },
+      { tag: "DSP", label: "analyzer.py", sub: { en: "BPM + Camelot", es: "BPM + Camelot" } },
+      { tag: "CACHE", label: "Atomic JSON", sub: { en: "size + mtime", es: "size + mtime" }, highlight: true },
+      { tag: "PLAN", label: "set_planner", sub: { en: "3-act curve", es: "Curva 3 actos" } },
+      { tag: "OUT", label: "WAV / FLAC", sub: { en: "Local render", es: "Mezcla local" } },
     ],
   },
   "scraper-empleos": {
@@ -69,50 +77,129 @@ const DIAGRAMS: Record<
       es: "Scraper Configurable — scraper-empleos",
     },
     nodes: [
-      { label: "JSON Config", sub: { en: "ciudades + filtros", es: "ciudades + filtros" } },
-      { label: "ATS Adapters", sub: { en: "ES + Intl portals", es: "Portales ES + Intl" } },
-      { label: "base.py", sub: { en: "24h cache + backoff", es: "Caché 24h + backoff" }, highlight: true },
-      { label: "JSON / CSV / MD", sub: { en: "Scored output", es: "Salida puntuada" } },
+      { tag: "CFG", label: "JSON Config", sub: { en: "Cities + rules", es: "Ciudades" } },
+      { tag: "ATS", label: "Adapters", sub: { en: "ES + Intl", es: "ES + Intl" } },
+      { tag: "CORE", label: "base.py", sub: { en: "24h cache", es: "Caché 24 h" }, highlight: true },
+      { tag: "OUT", label: "JSON/CSV/MD", sub: { en: "Scored rows", es: "Salida limpia" } },
     ],
   },
 };
 
 const spec = DIAGRAMS[diagramKey];
+const nodeXs = [16, 232, 448, 664];
 ---
 
-<figure class="surface-card rounded-lg p-4 sm:p-5">
-  <figcaption class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)] mb-4">
+<figure class:list={["surface-card rounded-lg", compact ? "p-3.5" : "p-4 sm:p-5"]}>
+  <figcaption class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)] mb-3">
     {spec.title[locale]}
   </figcaption>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
-    {
-      spec.nodes.map((node, idx) => (
-        <div
-          class:list={[
-            "relative rounded-md p-3.5 border flex flex-col justify-between gap-1",
-            node.highlight
-              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
-              : "hairline bg-[var(--bg-subtle)]",
-          ]}
-        >
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-[11px] text-[var(--text-muted)]">0{idx + 1}</span>
-            {idx < spec.nodes.length - 1 && (
-              <span aria-hidden="true" class="hidden lg:inline font-mono text-xs text-[var(--accent)]">
-                →
-              </span>
-            )}
-          </div>
-          <div>
-            <div class="font-display font-semibold text-sm text-[var(--text-primary)]">
-              {node.label}
-            </div>
-            <div class="text-xs text-[var(--text-secondary)] mt-0.5">
-              {node.sub[locale]}
-            </div>
-          </div>
+
+  {/* Desktop / Tablet crisp SVG architecture flow */}
+  <svg
+    viewBox="0 0 864 118"
+    class="hidden sm:block w-full h-auto"
+    role="img"
+    aria-label={spec.title[locale]}
+  >
+    <defs>
+      <marker id={`arrow-${diagramKey}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+
+    {/* Connecting vector paths */}
+    {[0, 1, 2].map((i) => {
+      const x1 = nodeXs[i] + 184;
+      const x2 = nodeXs[i + 1] - 4;
+      return (
+        <line
+          x1={x1}
+          y1="59"
+          x2={x2}
+          y2="59"
+          stroke="var(--border-strong)"
+          stroke-width="2"
+          marker-end={`url(#arrow-${diagramKey})`}
+        />
+      );
+    })}
+
+    {spec.nodes.map((node, i) => {
+      const x = nodeXs[i];
+      const isHi = Boolean(node.highlight);
+      return (
+        <g>
+          <rect
+            x={x}
+            y="10"
+            width="184"
+            height="98"
+            rx="8"
+            fill={isHi ? "var(--accent-soft)" : "var(--bg-subtle)"}
+            stroke={isHi ? "var(--accent)" : "var(--border-hairline)"}
+            stroke-width={isHi ? "2" : "1.25"}
+          />
+          <text
+            x={x + 14}
+            y="33"
+            fill={isHi ? "var(--accent)" : "var(--text-muted)"}
+            font-family="'JetBrains Mono Variable', monospace"
+            font-size="11"
+            font-weight="700"
+          >
+            {node.tag}
+          </text>
+          <text
+            x={x + 168}
+            y="33"
+            text-anchor="end"
+            fill="var(--text-muted)"
+            font-family="'JetBrains Mono Variable', monospace"
+            font-size="11"
+          >
+            0{i + 1}
+          </text>
+          <text
+            x={x + 14}
+            y="64"
+            fill="var(--text-primary)"
+            font-family="'Bricolage Grotesque Variable', sans-serif"
+            font-size="16"
+            font-weight="700"
+          >
+            {node.label}
+          </text>
+          <text
+            x={x + 14}
+            y="88"
+            fill="var(--text-secondary)"
+            font-family="'Public Sans Variable', sans-serif"
+            font-size="12.5"
+          >
+            {node.sub[locale]}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+
+  {/* Mobile accessible stack */}
+  <ol class="sm:hidden grid grid-cols-1 gap-2.5">
+    {spec.nodes.map((node, i) => (
+      <li
+        class:list={[
+          "rounded-md p-3 border flex items-center justify-between gap-3",
+          node.highlight ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "hairline bg-[var(--bg-subtle)]",
+        ]}
+      >
+        <div>
+          <div class="font-display font-bold text-sm text-[var(--text-primary)]">{node.label}</div>
+          <div class="text-xs text-[var(--text-secondary)]">{node.sub[locale]}</div>
         </div>
-      ))
-    }
-  </div>
+        <span class="font-mono text-[11px] font-semibold text-[var(--accent)]">
+          0{i + 1} · {node.tag}
+        </span>
+      </li>
+    ))}
+  </ol>
 </figure>

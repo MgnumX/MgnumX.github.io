@@ -53,6 +53,7 @@ html.dark {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    accent-color: var(--accent);
   }
 
   body {
@@ -64,6 +65,11 @@ html.dark {
     overflow-x: hidden;
   }
 
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
     color: var(--text-primary);
@@ -72,6 +78,10 @@ html.dark {
   code, pre, .font-mono {
     font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
   }
 
   :focus-visible {
@@ -106,6 +116,32 @@ html.dark {
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px -14px rgba(20, 24, 28, 0.16);
+}
+
+html.dark .surface-card-interactive:hover {
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+}
+
+.link-arrow-shift .arrow-glyph {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-arrow-shift:hover .arrow-glyph {
+  transform: translateX(3px);
+}
+
+/* Signature architectural coordinate rule */
+.mgx-grid-rule {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .skip-link {

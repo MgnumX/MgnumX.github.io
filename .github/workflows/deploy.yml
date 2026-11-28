@@ -3,6 +3,8 @@ name: Deploy Astro Portfolio to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -15,30 +17,49 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-and-verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+
+      - name: Install dependencies (locked)
         run: npm ci
-      - name: Build static site
+
+      - name: Type-check and build static site
         run: npm run build
-      - name: Upload artifact
+
+      - name: Setup Python for E2E verification
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright Chromium for CI verification
+        run: |
+          python -m pip install --no-cache-dir playwright
+          python -m playwright install chromium --with-deps
+
+      - name: Run E2E, link, console, responsive & a11y gates
+        run: python scripts/ci_verify.py
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
+    needs: build-and-verify
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages

@@ -33,32 +33,32 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
       es: "Por qué normalizar salarios en scrapers exige guardarraíles de regresión",
     },
     summary: {
-      en: "Real listings mix hourly, monthly, annual, and non-salary bonuses in the same paragraph. Here is how jobs-es locks those edge cases down with offline fixture tests.",
-      es: "Las ofertas reales mezclan €/hora, bruto mensual, anual y pluses no salariales en una misma línea. Así los bloquea jobs-es con tests sin red.",
+      en: "Spanish job listings pack hourly, monthly, annual, and bonus figures into one string. Here is how jobs-es locks broken cases into 16 offline pytest assertions.",
+      es: "Las ofertas reales mezclan €/hora, bruto mensual, anual y bonos en una misma línea. Así los fija jobs-es en 16 pruebas sin red.",
     },
     tags: ["Python", "Scraping", "pytest", "Data Quality"],
     sections: {
       en: [
         {
-          heading: "The failure mode in real HTML listings",
+          heading: "How real HTML listings break naive regex",
           paragraphs: [
-            "When normalizing job compensation to euros per hour across nine Spanish portals, a single regex match frequently picks the wrong number. A listing like '12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)' contains hourly, annual, and monthly figures side by side; naive multipliers produced absurd rankings like 70.8 €/h.",
-            "Even worse, operational lines such as 'Horario: 1ª servicio media jornada 6:00 a 18:00 h. Plus: 75 € por servicio' combine the token h. (hours) with a bonus amount, tricking unit-window regexes into treating a one-off bonus as an hourly wage.",
+            "Normalizing pay across nine Spanish job boards breaks fast when one paragraph holds three currencies and periods. A string like '12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)' carries hourly, annual, and monthly figures side by side; naive multipliers pushed bad matches up to 70.8 €/h.",
+            "Shift schedules cause a second failure mode. Lines like 'Horario: 1ª servicio media jornada 6:00 a 18:00 h. Plus: 75 € por servicio' place the token 'h.' next to a one-off bonus, tricking unit-window patterns into counting a bonus as an hourly wage.",
           ],
         },
         {
-          heading: "Encoding failures directly into pytest",
+          heading: "Locking broken strings into pytest",
           paragraphs: [
-            "Instead of tweaking regexes blindly, jobs-es captures every broken production string in tests/test_salary_guards.py and bounds plausible output with MAX_HOURLY so implausible commission claims ('6.000€ brutos/mes más comisiones') return None.",
+            "In jobs-es, I captured every broken string directly inside tests/test_salary_guards.py and enforced MAX_HOURLY bounds so inflated commission claims ('6.000€ brutos/mes más comisiones') return None.",
           ],
           code: `("Salario inicial: 12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)", 12.9)
 ("Horario: ... 6:00 a 18:00 h. Plus: 75 € por servicio", None)
 ("6.000€ brutos/mes más comisiones", None)`,
         },
         {
-          heading: "Explicit degradation over silent brittle hacks",
+          heading: "Explicit degradation over fragile workarounds",
           paragraphs: [
-            "The same engineering rule applies to adapters: when InfoJobs API credentials are missing, infojobs.py declares itself inert with an explicit reason rather than crashing the run or resorting to fragile mobile-app reverse engineering.",
+            "The same rule governs adapters. When InfoJobs API credentials are missing, infojobs.py declares itself inactive with an explicit reason instead of failing the batch or depending on €30–50/month residential proxies.",
           ],
         },
       ],
@@ -66,14 +66,14 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
         {
           heading: "Cómo fallan las ofertas reales en HTML",
           paragraphs: [
-            "Al normalizar salarios a €/hora entre nueve portales españoles, una expresión regular simple suele elegir la cifra equivocada. Un texto como '12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)' mezcla tarifa horaria, anual y mensual; multiplicadores ingenuos disparaban el ranking hasta 70,8 €/h.",
-            "Peor aún, líneas de turno como 'Horario: 1ª servicio media jornada 6:00 a 18:00 h. Plus: 75 € por servicio' combinan la palabra h. con un plus fijo y engañan al detector de unidades.",
+            "Normalizar sueldos a €/hora entre nueve portales falla rápido cuando una sola línea mezcla tres periodos. Un texto como '12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)' junta tarifa horaria, anual y mensual; multiplicadores simples disparaban el cálculo hasta 70,8 €/h.",
+            "Los avisos de horario generan otro error común. Frases como 'Horario: 1ª servicio media jornada 6:00 a 18:00 h. Plus: 75 € por servicio' juntan 'h.' con un bono fijo y confunden al detector de unidades.",
           ],
         },
         {
           heading: "Convertir cada fallo en un test sin red",
           paragraphs: [
-            "En jobs-es, cada cadena real que rompió el ranking quedó fijada en tests/test_salary_guards.py junto a un techo MAX_HOURLY que descarta comisiones inverosímiles devolviendo None.",
+            "En jobs-es guardé cada cadena que rompió el ranking dentro de tests/test_salary_guards.py y fijé un límite MAX_HOURLY que descarta comisiones infladas devolviendo None.",
           ],
           code: `("Salario inicial: 12,90€/h brutos (SBA: 22.700€ / 2.070€ brutos/mes)", 12.9)
 ("Horario: ... 6:00 a 18:00 h. Plus: 75 € por servicio", None)
@@ -82,7 +82,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
         {
           heading: "Degradar con motivo declarado",
           paragraphs: [
-            "El mismo criterio aplica a las fuentes: sin credenciales de la API oficial de InfoJobs, el adaptador declara su motivo y queda inerte sin tumbar la corrida ni depender de proxies residenciales.",
+            "El mismo criterio rige las fuentes: si faltan credenciales de InfoJobs, el adaptador declara el motivo y queda inerte sin tumbar la ejecución ni recurrir a proxies residenciales.",
           ],
         },
       ],
@@ -102,38 +102,38 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
       es: "Guardar primero, interpretar después: resiliencia con LLM local en Oniro",
     },
     summary: {
-      en: "Notes from building a FastAPI + SQLite + PWA dream journal where Ollama outages never lose user entries and the Service Worker never caches /api.",
-      es: "Lecciones de Oniro (FastAPI + SQLite + PWA): por qué el diario guarda aunque caiga Ollama y por qué sw.js nunca cachea /api.",
+      en: "How oniro pairs FastAPI, SQLite, and a PWA shell so Ollama outages never lose entries and the Service Worker never caches /api.",
+      es: "Cómo oniro combina FastAPI, SQLite y una PWA para no perder entradas si cae Ollama y evitar que sw.js cachee /api.",
     },
     tags: ["FastAPI", "SQLite", "PWA", "LLM"],
     sections: {
       en: [
         {
-          heading: "Treating LLM inference as fallible enrichment",
+          heading: "Treating LLM inference as a retryable step",
           paragraphs: [
-            "Local OpenAI-compatible endpoints (such as Ollama running llama3.2 on CPU) can take 10–60 seconds or be offline when a user wakes up and writes down a dream. Coupling persistence to model availability would throw away the primary user input.",
-            "In oniro, POST /api/dreams writes the entry into SQLite first. If the LLM client raises an error or hits the 180-second timeout, the record stays safely stored with interpretation: null and exposes POST /api/dreams/{id}/interpret for explicit retry.",
+            "Local OpenAI-compatible servers such as Ollama running llama3.2 on CPU can take 10 to 60 seconds or be offline when someone logs a dream. Tying database writes to model availability would discard user notes.",
+            "In oniro, POST /api/dreams inserts the row into SQLite first. If the LLM client raises an error or hits the 180-second timeout, the record remains saved with interpretation: null and can be retried via POST /api/dreams/{id}/interpret.",
           ],
         },
         {
-          heading: "Service Worker cache boundaries",
+          heading: "Strict Service Worker cache boundaries",
           paragraphs: [
-            "An offline-capable PWA shell needs web/index.html, styles.css, app.js, and vendored motion.js cached locally—but caching /api/dreams responses inside a Service Worker causes stale histories after edits or deletes. web/sw.js explicitly excludes /api routes from cache storage.",
+            "An offline-capable PWA shell needs web/index.html, styles.css, app.js, and vendored motion.js cached locally. Caching /api/dreams responses would serve stale histories after edits or deletions, so web/sw.js excludes /api routes from cache storage.",
           ],
         },
       ],
       es: [
         {
-          heading: "La inferencia LLM como paso falible",
+          heading: "La inferencia LLM como paso reintentable",
           paragraphs: [
-            "Un endpoint local compatible con OpenAI (como Ollama ejecutando llama3.2 en CPU) puede tardar entre 10 y 60 segundos o estar apagado justo cuando la persona escribe su sueño.",
-            "Por eso oniro persiste primero en SQLite: si el modelo falla o agota los 180 s, el sueño queda guardado con interpretation: null y puede reinterpretarse luego vía POST /api/dreams/{id}/interpret.",
+            "Un servidor local compatible con OpenAI, como Ollama con llama3.2 en CPU, tarda entre 10 y 60 segundos o puede estar apagado cuando alguien anota un sueño.",
+            "En oniro, POST /api/dreams escribe en SQLite primero. Si el modelo falla o agota los 180 s, el registro queda guardado con interpretation: null para reintentar luego en POST /api/dreams/{id}/interpret.",
           ],
         },
         {
           heading: "Fronteras estrictas en el Service Worker",
           paragraphs: [
-            "La PWA cachea el shell visual (index.html, styles.css, app.js y vendor/motion.js), pero web/sw.js excluye explícitamente las rutas /api para no mostrar historiales viejos tras crear o borrar entradas.",
+            "La PWA cachea la interfaz (index.html, styles.css, app.js y vendor/motion.js) para abrir sin conexión, pero web/sw.js excluye las rutas /api para evitar historiales desactualizados al editar o borrar.",
           ],
         },
       ],
@@ -153,38 +153,38 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
       es: "Caché atómica y límites honestos de verificación en dj-ai",
     },
     summary: {
-      en: "How dj-ai detects stale audio features by file size and nanosecond mtime, avoids corrupted cache files, and separates synthetic WAV verification from real-audio tuning.",
-      es: "Cómo dj-ai invalida caché por tamaño y mtime_ns, escribe JSON de forma atómica y distingue pruebas con WAV sintéticos de audio real.",
+      en: "How dj-ai detects stale audio features by file size and nanosecond mtime, avoids corrupted JSON, and separates synthetic WAV verification from real-audio tuning.",
+      es: "Cómo dj-ai invalida caché por tamaño y mtime_ns, evita JSON corruptos y distingue pruebas con WAV sintéticos de audio real.",
     },
     tags: ["Python", "Audio MIR", "pytest", "CLI"],
     sections: {
       en: [
         {
-          heading: "Cheap, reliable cache invalidation",
+          heading: "Cheap, deterministic cache validation",
           paragraphs: [
-            "Audio feature extraction (BPM, key, energy levels) is expensive to recompute on every CLI run. dj-ai validates cached entries in analyzer.py using both file_size and file_mtime_ns (cache_vigente), and writes updated JSON through atomic file replacement so interrupted runs never corrupt cache/analysis.json.",
+            "Computing BPM, key, and energy across dozens of audio files is slow to repeat on every CLI run. In analyzer.py, dj-ai checks cached records against both file_size and file_mtime_ns (cache_vigente) and replaces cache/analysis.json atomically so interrupted runs do not leave truncated files.",
           ],
         },
         {
-          heading: "Stating what synthetic tests prove—and what they do not",
+          heading: "Drawing clear lines around synthetic tests",
           paragraphs: [
-            "Automated tests in tests/test_pure_logic.py verify Camelot mapping, harmonic compatibility, single-track edge cases, and cache invalidation offline, and the full CLI pipeline was tested end-to-end on synthetic WAV files.",
-            "What remains explicitly unverified is mixing loudness and transition quality across real commercial recordings—documenting that boundary directly in the README prevents misleading expectations.",
+            "Eight tests in tests/test_pure_logic.py verify Camelot mapping, harmonic compatibility, single-track edge cases, and cache expiration offline, and the full CLI was tested end-to-end on synthetic WAV files.",
+            "Transition gain curves on real commercial recordings remain unbenchmarked, and stating that limit directly in the README keeps expectations accurate.",
           ],
         },
       ],
       es: [
         {
-          heading: "Invalidación simple y escritura atómica",
+          heading: "Validación rápida y escritura atómica",
           paragraphs: [
-            "Calcular BPM, tonalidad y energía en lote es costoso. dj-ai valida la vigencia de cada entrada en analyzer.py comparando file_size y file_mtime_ns, y escribe el JSON de caché de forma atómica para no corromper cache/analysis.json si el comando se corta.",
+            "Calcular BPM, tonalidad y energía en lote resulta lento si se repite en cada corrida. En analyzer.py, dj-ai compara file_size y file_mtime_ns contra la caché y reemplaza cache/analysis.json de forma atómica para evitar archivos truncados.",
           ],
         },
         {
-          heading: "Qué prueban los tests sintéticos y qué no",
+          heading: "Separar pruebas sintéticas de audio real",
           paragraphs: [
-            "tests/test_pure_logic.py valida el mapeo Camelot, la compatibilidad armónica, sets de un solo track y la expiración de caché, mientras el pipeline completo se probó con WAV sintéticos.",
-            "La mezcla sobre pistas musicales reales sigue pendiente de calibración, y dejarlo explícito en la documentación evita prometer resultados no medidos.",
+            "Ocho pruebas en tests/test_pure_logic.py validan el mapeo Camelot, compatibilidad armónica, sets de un solo track y vigencia de caché, mientras el flujo completo se probó con WAV sintéticos.",
+            "La mezcla sobre pistas musicales comerciales todavía requiere calibración de volumen, y declararlo en el README evita prometer resultados no medidos.",
           ],
         },
       ],

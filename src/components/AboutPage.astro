@@ -12,24 +12,24 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "About — Juan Emilio Morillo Sánchez (MgnumX)"
-    : "Sobre mí — Juan Emilio Morillo Sánchez (MgnumX)";
+    ? "About Juan Emilio Morillo Sánchez (MgnumX) — Capabilities & Evidence"
+    : "Sobre Juan Emilio Morillo Sánchez (MgnumX) — Capacidades y Evidencia";
 const description =
   locale === "en"
-    ? "Self-taught developer in Quillabamba, Cusco, Peru. Engineering principles and technical capabilities backed directly by public repositories."
-    : "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Principios de ingeniería y capacidades respaldadas por repositorios públicos.";
+    ? "Self-taught developer in Quillabamba, Cusco, Peru. Demonstrated Python, FastAPI, SQLite, and offline PWA skills separated clearly from explored sandbox tools."
+    : "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Capacidades demostradas en Python, FastAPI, SQLite y PWAs offline diferenciadas de tecnologías exploradas.";
 ---
 
 <BaseLayout locale={locale} title={title} description={description}>
   <section class="py-12 sm:py-16">
     <div class="container-page max-w-4xl space-y-14">
-      <header class="space-y-4 pb-8 border-b hairline">
-        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          {AUTHOR_PROFILE.location[locale]} · @{AUTHOR_PROFILE.alias}
-        </p>
+      <header class="space-y-3 pb-8 border-b hairline">
         <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
           {t.aboutTitle}
         </h1>
+        <p class="font-mono text-xs text-[var(--accent)] font-semibold">
+          {AUTHOR_PROFILE.location[locale]} · @{AUTHOR_PROFILE.alias} · {AUTHOR_PROFILE.snapshotTests[locale]}
+        </p>
         <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
           {t.aboutSubtitle}
         </p>
@@ -103,6 +103,27 @@ const description =
                     ))}
                   </ul>
                 </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
+            {t.exploredHeading}
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)]">{t.exploredLead}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {
+            AUTHOR_PROFILE.exploredTechnologies[locale].map((tech) => (
+              <div class="surface-card rounded-lg p-4 space-y-1">
+                <div class="font-display font-semibold text-base text-[var(--text-primary)]">
+                  {tech.name}
+                </div>
+                <p class="text-sm text-[var(--text-secondary)]">{tech.note}</p>
               </div>
             ))
           }

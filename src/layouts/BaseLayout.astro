@@ -40,7 +40,20 @@ const defaultPersonLd = {
   alternateName: AUTHOR_PROFILE.alias,
   url: siteUrl,
   email: AUTHOR_PROFILE.email,
-  jobTitle: AUTHOR_PROFILE.role[locale],
+  jobTitle:
+    locale === "en"
+      ? "Independent Software Developer — Python Automation, Data & Applied AI"
+      : "Desarrollador de Software Independiente — Automatización en Python, Datos e IA Aplicada",
+  knowsAbout: [
+    "Python Automation",
+    "Web Scraping",
+    "SQLite",
+    "FastAPI",
+    "Applied AI",
+    "Progressive Web Apps",
+    "Data Pipelines",
+    "Playwright E2E",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Quillabamba",
@@ -50,7 +63,7 @@ const defaultPersonLd = {
   sameAs: [AUTHOR_PROFILE.links.github, AUTHOR_PROFILE.links.linkedin],
 };
 
-const structuredData = jsonLd ?? defaultPersonLd;
+const safeJsonLd = JSON.stringify(jsonLd ?? defaultPersonLd).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -79,10 +92,7 @@ const structuredData = jsonLd ?? defaultPersonLd;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(structuredData)}
-    />
+    <script type="application/ld+json" set:html={safeJsonLd} />
 
     <script is:inline>
       (() => {

@@ -22,14 +22,17 @@ export const UI_COPY: Record<
     snapshotTitle: string;
     snapshotLocationLabel: string;
     snapshotFocusLabel: string;
-    snapshotReposLabel: string;
+    snapshotTestsLabel: string;
     snapshotContactLabel: string;
+    audienceHeading: string;
     featuredHeading: string;
     featuredLead: string;
     viewAllWork: string;
     readCaseStudy: string;
     viewRepo: string;
     liveDemo: string;
+    solveHeading: string;
+    solveLead: string;
     analyticsHeading: string;
     analyticsLead: string;
     labHeading: string;
@@ -67,6 +70,8 @@ export const UI_COPY: Record<
     aboutTitle: string;
     aboutSubtitle: string;
     skillsHeading: string;
+    exploredHeading: string;
+    exploredLead: string;
     principlesHeading: string;
     evidenceNote: string;
     draftNotice: string;
@@ -88,52 +93,56 @@ export const UI_COPY: Record<
     menuCloseLabel: "Close navigation menu",
     switchLangLabel: "Cambiar a Español",
     switchLangShort: "ES",
-    heroCtaWork: "Explore selected work",
-    heroCtaContact: "Get in touch",
-    snapshotTitle: "VERIFIED SNAPSHOT",
-    snapshotLocationLabel: "Base",
-    snapshotFocusLabel: "Focus",
-    snapshotReposLabel: "Public code",
-    snapshotContactLabel: "Direct",
+    heroCtaWork: "Inspect case studies",
+    heroCtaContact: "Discuss a project",
+    snapshotTitle: "VERIFIED LEDGER",
+    snapshotLocationLabel: "Location",
+    snapshotFocusLabel: "Core work",
+    snapshotTestsLabel: "Executed tests",
+    snapshotContactLabel: "Email",
+    audienceHeading: "Start by what you need",
     featuredHeading: "Selected Engineering Work",
     featuredLead:
-      "Five projects prioritized by technical depth: automated scrapers with regression guardrails, offline-first PWAs, local LLM tooling, and audio signal pipelines.",
-    viewAllWork: "All projects",
+      "Five projects prioritized by code depth, offline test coverage, and live utility. Click any project to inspect decisions, verified outputs, and known limits.",
+    viewAllWork: "All 10 projects",
     readCaseStudy: "Case study",
-    viewRepo: "Source",
+    viewRepo: "Repository",
     liveDemo: "Live demo",
+    solveHeading: "Problems I Can Help Solve",
+    solveLead:
+      "Each capability maps directly to shipped repositories and automated test suites you can inspect today.",
     analyticsHeading: "Data Engineering & BI",
     analyticsLead:
-      "Earlier ETL, SQL window-function analysis, and interactive Plotly/BI pipelines built on reproducible synthetic datasets.",
-    labHeading: "Lab & QA Experiments",
+      "SQL window-function analysis, Pandas ETL pipelines, and Plotly dashboards built on reproducible synthetic datasets.",
+    labHeading: "Lab & QA Sandboxes",
     labLead:
-      "Focused prototypes and automated browser testing sandboxes separated from production tooling.",
+      "Browser E2E testing suites and frontend experiments separated from core tooling.",
     exploreLab: "Open Lab",
     writingHeading: "Engineering Notes",
     writingLead:
-      "Technical notes documenting architectural trade-offs and parser edge cases observed directly in my repositories.",
+      "Short technical notes derived from parser regressions, local LLM resilience, and cache design in public repos.",
     readNote: "Read note",
     allWriting: "All notes",
-    contactHeading: "Direct Contact",
+    contactHeading: "Start a conversation",
     contactLead:
-      "Available for practical automation, Python tooling, data pipelines, and web application work.",
+      "Available for Python automation, data scraping pipelines, offline-capable web tools, and applied LLM integration.",
     copyEmail: "Copy email",
     copiedEmail: "Copied",
     openMail: "Send email",
     footerNote:
-      "Built in Astro with static HTML, self-hosted fonts, and zero tracking.",
+      "Static Astro build. Self-hosted fonts, zero third-party analytics.",
     backToWork: "Back to Work",
     caseSections: {
-      problem: "01 / Problem",
-      context: "02 / Context",
-      solution: "03 / Solution",
-      architecture: "04 / Architecture",
-      decisions: "05 / Technical Decisions",
-      implementation: "06 / Implementation",
-      results: "07 / Verifiable Results",
-      limitations: "08 / Known Limitations",
-      nextSteps: "09 / Next Improvements",
-      links: "10 / Repository & Demo",
+      problem: "Problem",
+      context: "Context",
+      solution: "Solution",
+      architecture: "Architecture",
+      decisions: "Technical Decisions",
+      implementation: "Implementation",
+      results: "Verified & Documented Results",
+      limitations: "Known Limitations",
+      nextSteps: "Next Improvements",
+      links: "Repository & Demo",
     },
     workFilters: {
       all: "All (10)",
@@ -143,13 +152,16 @@ export const UI_COPY: Record<
     },
     aboutTitle: "About Juan Emilio Morillo Sánchez",
     aboutSubtitle:
-      "Self-taught developer in Quillabamba, Cusco, Peru building practical tools from messy constraints.",
-    skillsHeading: "Skills Backed by Public Code",
-    principlesHeading: "How I Build Software",
+      "Self-taught developer in Quillabamba, Cusco, Peru building practical tools from messy real-world constraints.",
+    skillsHeading: "Demonstrated Capabilities",
+    exploredHeading: "Explored Technologies & Sandboxes",
+    exploredLead:
+      "Tools used in prototypes, experiments, or single-demo repositories rather than production pipelines.",
+    principlesHeading: "Engineering Approach",
     evidenceNote:
-      "Every capability listed here links to concrete repositories and test suites in public GitHub history.",
+      "Every capability listed below links to public repositories and automated tests inspected in this portfolio.",
     draftNotice:
-      "Note: These engineering notes synthesize verified architectural decisions documented in the corresponding repositories.",
+      "Review status: these engineering notes synthesize verified repository decisions and remain pending final author sign-off.",
   },
   es: {
     langLabel: "Español",
@@ -167,52 +179,56 @@ export const UI_COPY: Record<
     menuCloseLabel: "Cerrar menú de navegación",
     switchLangLabel: "Switch to English",
     switchLangShort: "EN",
-    heroCtaWork: "Ver proyectos destacados",
-    heroCtaContact: "Contactar",
-    snapshotTitle: "FICHA VERIFICABLE",
+    heroCtaWork: "Ver casos de estudio",
+    heroCtaContact: "Conversemos",
+    snapshotTitle: "FICHA VERIFICADA",
     snapshotLocationLabel: "Ubicación",
     snapshotFocusLabel: "Enfoque",
-    snapshotReposLabel: "Código público",
-    snapshotContactLabel: "Contacto",
+    snapshotTestsLabel: "Tests ejecutados",
+    snapshotContactLabel: "Correo",
+    audienceHeading: "Elige tu recorrido",
     featuredHeading: "Proyectos Destacados",
     featuredLead:
-      "Cinco proyectos priorizados por rigor técnico: scrapers con guardarraíles salariales, PWAs offline-first, apps con LLM local y pipelines de audio.",
-    viewAllWork: "Todos los proyectos",
+      "Cinco sistemas priorizados por rigor técnico, pruebas sin red y utilidad práctica. Cada ficha detalla decisiones, resultados verificados y límites conocidos.",
+    viewAllWork: "Ver los 10 proyectos",
     readCaseStudy: "Caso de estudio",
-    viewRepo: "Código",
+    viewRepo: "Repositorio",
     liveDemo: "Demo en vivo",
+    solveHeading: "Problemas que puedo ayudar a resolver",
+    solveLead:
+      "Cada capacidad está respaldada por código público y suites de prueba que puedes revisar directamente.",
     analyticsHeading: "Ingeniería de Datos y BI",
     analyticsLead:
-      "Pipelines ETL, análisis SQL con funciones de ventana y dashboards interactivos construidos sobre datasets sintéticos reproducibles.",
+      "Consultas SQL con funciones de ventana, pipelines ETL en Pandas y tableros Plotly sobre datos sintéticos reproducibles.",
     labHeading: "Laboratorio y QA",
     labLead:
-      "Prototipos creativos y suites de pruebas E2E separados del software principal.",
+      "Suites de pruebas E2E con navegador y experimentos web separados del software principal.",
     exploreLab: "Explorar Lab",
     writingHeading: "Notas de Ingeniería",
     writingLead:
-      "Apuntes técnicos sobre decisiones de arquitectura y casos límite reales documentados en mis repositorios.",
+      "Apuntes técnicos nacidos de fallos reales de parseo, resiliencia con LLM locales y diseño de caché en repositorios públicos.",
     readNote: "Leer nota",
     allWriting: "Todas las notas",
-    contactHeading: "Contacto Directo",
+    contactHeading: "Contacto directo",
     contactLead:
-      "Disponible para proyectos de automatización en Python, pipelines de datos, integraciones LLM y aplicaciones web prácticas.",
+      "Disponible para automatización en Python, extracción y limpieza de datos, herramientas web offline e integraciones con modelos LLM.",
     copyEmail: "Copiar correo",
     copiedEmail: "Copiado",
     openMail: "Enviar correo",
     footerNote:
-      "Generado en Astro como HTML estático, fuentes autoalojadas y cero rastreadores.",
+      "Sitio estático en Astro. Fuentes autoalojadas y cero rastreadores.",
     backToWork: "Volver a Proyectos",
     caseSections: {
-      problem: "01 / Problema",
-      context: "02 / Contexto",
-      solution: "03 / Solución",
-      architecture: "04 / Arquitectura",
-      decisions: "05 / Decisiones Técnicas",
-      implementation: "06 / Implementación",
-      results: "07 / Resultados Verificables",
-      limitations: "08 / Limitaciones Actuales",
-      nextSteps: "09 / Próximas Mejoras",
-      links: "10 / Repositorio y Demo",
+      problem: "Problema",
+      context: "Contexto",
+      solution: "Solución",
+      architecture: "Arquitectura",
+      decisions: "Decisiones Técnicas",
+      implementation: "Implementación",
+      results: "Resultados Verificados y Documentados",
+      limitations: "Limitaciones Conocidas",
+      nextSteps: "Próximas Mejoras",
+      links: "Repositorio y Demo",
     },
     workFilters: {
       all: "Todos (10)",
@@ -222,13 +238,16 @@ export const UI_COPY: Record<
     },
     aboutTitle: "Sobre Juan Emilio Morillo Sánchez",
     aboutSubtitle:
-      "Desarrollador autodidacta en Quillabamba, Cusco, Perú creando herramientas prácticas desde problemas reales.",
-    skillsHeading: "Capacidades Respaldadas por Código",
-    principlesHeading: "Cómo Construyo Software",
+      "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Construyo software práctico a partir de restricciones reales.",
+    skillsHeading: "Capacidades Demostradas en Código",
+    exploredHeading: "Tecnologías Exploradas",
+    exploredLead:
+      "Herramientas probadas en prototipos, experimentos o demostraciones puntuales, diferenciadas del trabajo principal.",
+    principlesHeading: "Cómo Trabajo",
     evidenceNote:
-      "Cada capacidad citada aquí remite a repositorios y suites de pruebas públicos verificables en GitHub.",
+      "Cada capacidad listada enlaza a repositorios públicos y suites de pruebas verificadas.",
     draftNotice:
-      "Nota: Estas notas técnicas sintetizan decisiones de arquitectura documentadas directamente en los repositorios citados.",
+      "Estado de revisión: estas notas sintetizan decisiones verificadas en los repositorios y quedan pendientes de aprobación final del autor.",
   },
 };
 

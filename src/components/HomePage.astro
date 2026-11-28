@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectDiagram from "./ProjectDiagram.astro";
 import CopyEmailButton from "./CopyEmailButton.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
 import {
@@ -19,38 +20,54 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "MgnumX — Juan Emilio Morillo Sánchez | Independent Developer"
-    : "MgnumX — Juan Emilio Morillo Sánchez | Desarrollador Independiente";
+    ? "Juan Emilio Morillo Sánchez (MgnumX) — Python Automation & Independent Developer"
+    : "Juan Emilio Morillo Sánchez (MgnumX) — Automatización en Python y Desarrollador";
 const description =
   locale === "en"
-    ? "Independent software developer in Quillabamba, Peru. Python automation, scrapers with regression tests, local-first PWAs, data pipelines, and applied AI."
-    : "Desarrollador de software independiente en Quillabamba, Perú. Automatización en Python, scrapers probados, PWAs offline, pipelines de datos e IA aplicada.";
+    ? "Portfolio of Juan Emilio Morillo Sánchez (MgnumX): Python scrapers with regression guardrails, offline-first PWAs, FastAPI + LLM workflows, and 65 verified tests."
+    : "Portafolio de Juan Emilio Morillo Sánchez (MgnumX): scrapers en Python con pruebas de regresión, PWAs sin conexión, FastAPI con LLM local y 65 tests verificados.";
+
+const flagshipProjects = FEATURED_PROJECTS.slice(0, 2);
+const compactFeatured = FEATURED_PROJECTS.slice(2);
+const audiencePaths = AUTHOR_PROFILE.audiencePaths[locale];
 ---
 
 <BaseLayout locale={locale} title={title} description={description}>
-  {/* HERO SECTION */}
+  {/* HERO SECTION — Immediate author recognition + dual value prop */}
   <section class="border-b hairline py-12 sm:py-16 lg:py-20">
     <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-8 space-y-6">
-        <p class="font-mono text-xs sm:text-sm tracking-[0.04em] uppercase text-[var(--accent)] font-semibold">
-          {AUTHOR_PROFILE.role[locale]}
-        </p>
+      <div class="lg:col-span-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span class="font-display font-bold text-base sm:text-lg text-[var(--text-primary)]">
+            {AUTHOR_PROFILE.fullName}
+          </span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">
+            @{AUTHOR_PROFILE.alias}
+          </span>
+          <span class="font-mono text-xs text-[var(--text-muted)]">
+            {AUTHOR_PROFILE.location[locale]}
+          </span>
+        </div>
 
-        <h1 class="font-display font-bold text-[clamp(2.1rem,4.5vw,3.5rem)] leading-[1.07] tracking-[-0.03em] text-[var(--text-primary)]">
+        <h1 class="font-display font-bold text-[clamp(2.2rem,4.6vw,3.55rem)] leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
           {AUTHOR_PROFILE.valueProp[locale]}
         </h1>
 
-        <p class="text-base sm:text-lg text-[var(--text-secondary)] max-w-[62ch] leading-relaxed">
+        <p class="font-mono text-xs sm:text-sm text-[var(--accent)] font-medium">
+          {AUTHOR_PROFILE.role[locale]}
+        </p>
+
+        <p class="text-base sm:text-lg text-[var(--text-secondary)] max-w-[64ch] leading-relaxed">
           {AUTHOR_PROFILE.heroLead[locale]}
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
             href={localePath(locale, "/work/")}
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
+            class="link-arrow-shift inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
           >
             {t.heroCtaWork}
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" class="arrow-glyph">→</span>
           </a>
           <a
             href={localePath(locale, "/contact/")}
@@ -62,88 +79,107 @@ const description =
             href={AUTHOR_PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
           >
-            GitHub
-            <span aria-hidden="true" class="font-mono text-xs">↗</span>
+            GitHub <span aria-hidden="true" class="font-mono text-xs">↗</span>
           </a>
           <a
             href={AUTHOR_PROFILE.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
           >
-            LinkedIn
-            <span aria-hidden="true" class="font-mono text-xs">↗</span>
+            LinkedIn <span aria-hidden="true" class="font-mono text-xs">↗</span>
           </a>
         </div>
       </div>
 
-      {/* SWISS SNAPSHOT LEDGER */}
+      {/* VERIFIED LEDGER WITH SIGNATURE COORDINATE GRID */}
       <aside
         aria-label={t.snapshotTitle}
-        class="lg:col-span-4 surface-card rounded-lg p-5 space-y-4"
+        class="lg:col-span-4 mgx-grid-rule rounded-xl p-2 border hairline"
       >
-        <div class="flex items-center justify-between border-b hairline pb-3">
-          <span class="font-mono text-xs font-semibold tracking-[0.06em] uppercase text-[var(--text-muted)]">
-            {t.snapshotTitle}
-          </span>
-          <span class="font-mono text-xs text-[var(--accent)] font-semibold">
-            {AUTHOR_PROFILE.alias}
-          </span>
-        </div>
+        <div class="surface-card rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between border-b hairline pb-3">
+            <span class="font-mono text-xs font-semibold tracking-[0.06em] uppercase text-[var(--text-muted)]">
+              {t.snapshotTitle}
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--status-ok-text)] bg-[var(--status-ok-bg)] px-2 py-0.5 rounded font-medium">
+              65/65 tests
+            </span>
+          </div>
 
-        <dl class="space-y-3 text-sm">
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {locale === "en" ? "Name" : "Nombre"}
-            </dt>
-            <dd class="font-medium text-[var(--text-primary)]">{AUTHOR_PROFILE.fullName}</dd>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {t.snapshotLocationLabel}
-            </dt>
-            <dd class="text-[var(--text-secondary)]">{AUTHOR_PROFILE.location[locale]}</dd>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {t.snapshotFocusLabel}
-            </dt>
-            <dd class="text-[var(--text-secondary)]">{AUTHOR_PROFILE.snapshotFocus[locale]}</dd>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {t.snapshotReposLabel}
-            </dt>
-            <dd class="font-mono text-xs text-[var(--text-primary)]">
-              {AUTHOR_PROFILE.snapshotRepos[locale]}
-            </dd>
-          </div>
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
-              {t.snapshotContactLabel}
-            </dt>
-            <dd>
-              <a
-                href={AUTHOR_PROFILE.links.mailto}
-                class="font-mono text-xs text-[var(--accent)] hover:underline break-all"
-              >
-                {AUTHOR_PROFILE.email}
-              </a>
-            </dd>
-          </div>
-        </dl>
+          <dl class="space-y-3 text-sm">
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                {t.snapshotLocationLabel}
+              </dt>
+              <dd class="text-[var(--text-primary)] font-medium">{AUTHOR_PROFILE.location[locale]}</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                {t.snapshotFocusLabel}
+              </dt>
+              <dd class="text-[var(--text-secondary)]">{AUTHOR_PROFILE.snapshotFocus[locale]}</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                {t.snapshotTestsLabel}
+              </dt>
+              <dd class="font-mono text-xs text-[var(--text-primary)]">
+                {AUTHOR_PROFILE.snapshotTests[locale]}
+              </dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                {t.snapshotContactLabel}
+              </dt>
+              <dd>
+                <a
+                  href={AUTHOR_PROFILE.links.mailto}
+                  class="font-mono text-xs text-[var(--accent)] hover:underline break-all"
+                >
+                  {AUTHOR_PROFILE.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </aside>
+    </div>
+
+    {/* DUAL CONVERSION PATHS (RECRUITER vs CLIENT) */}
+    <div class="container-page mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        audiencePaths.map((path) => (
+          <a
+            href={path.href}
+            class="surface-card surface-card-interactive link-arrow-shift rounded-lg p-5 flex flex-col justify-between gap-3 group"
+          >
+            <div class="space-y-1.5">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+                {path.tag}
+              </span>
+              <h2 class="font-display font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                {path.title}
+              </h2>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{path.body}</p>
+            </div>
+            <span class="font-mono text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+              {path.cta} <span aria-hidden="true" class="arrow-glyph">→</span>
+            </span>
+          </a>
+        ))
+      }
     </div>
   </section>
 
-  {/* FEATURED WORK (5 CASE STUDIES) */}
+  {/* FEATURED WORK — Visually differentiated (2 Flagships + 3 Technical Grid) */}
   <section class="py-14 sm:py-16 border-b hairline">
-    <div class="container-page">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div class="container-page space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2 max-w-2xl">
-          <h2 class="font-display font-bold text-[clamp(1.5rem,2.5vw,2rem)] tracking-[-0.02em]">
+          <h2 class="font-display font-bold text-[clamp(1.55rem,2.6vw,2.1rem)] tracking-[-0.02em]">
             {t.featuredHeading}
           </h2>
           <p class="text-[var(--text-secondary)] text-sm sm:text-base">
@@ -152,34 +188,138 @@ const description =
         </div>
         <a
           href={localePath(locale, "/work/")}
-          class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] hover:underline shrink-0"
+          class="link-arrow-shift font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] hover:underline shrink-0"
         >
-          {t.viewAllWork} →
+          {t.viewAllWork} <span aria-hidden="true" class="arrow-glyph">→</span>
         </a>
       </div>
 
-      <div class="divide-y hairline border-t border-b hairline">
+      {/* Flagship Pair */}
+      <div class="space-y-8">
         {
-          FEATURED_PROJECTS.map((project) => (
-            <article class="py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-              <div class="lg:col-span-2 flex lg:flex-col items-baseline lg:items-start justify-between gap-2">
-                <span class="font-mono text-sm font-semibold text-[var(--accent)]">
-                  {project.order}
-                </span>
-                <span
-                  class:list={[
-                    "inline-flex items-center px-2.5 py-1 rounded text-xs font-mono font-medium",
-                    project.statusTone === "ok"
-                      ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
-                      : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
-                  ]}
-                >
-                  {project.status[locale]}
-                </span>
-              </div>
+          flagshipProjects.map((project) => (
+            <article class="surface-card surface-card-interactive rounded-xl p-6 sm:p-7 space-y-6">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div class="lg:col-span-7 space-y-3.5">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[var(--accent)]">
+                      {project.order}
+                    </span>
+                    <span
+                      class:list={[
+                        "inline-flex items-center px-2.5 py-0.5 rounded text-xs font-mono font-medium",
+                        project.statusTone === "ok"
+                          ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
+                          : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
+                      ]}
+                    >
+                      {project.status[locale]}
+                    </span>
+                  </div>
 
-              <div class="lg:col-span-6 space-y-3">
-                <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em]">
+                  <h3 class="font-display font-bold text-2xl sm:text-[1.75rem] tracking-[-0.02em]">
+                    <a
+                      href={localePath(locale, `/work/${project.slug}/`)}
+                      class="hover:text-[var(--accent)] transition-colors"
+                    >
+                      {project.name}
+                    </a>
+                  </h3>
+
+                  <p class="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
+                    {project.tagline[locale]}
+                  </p>
+
+                  <p class="font-mono text-xs text-[var(--text-primary)] bg-[var(--bg-subtle)] inline-block px-2.5 py-1 rounded">
+                    {project.headlineMetric[locale]}
+                  </p>
+
+                  <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Tech stack">
+                    {project.stack.map((tech) => (
+                      <li class="px-2 py-0.5 rounded border hairline font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)]">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href={localePath(locale, `/work/${project.slug}/`)}
+                      class="link-arrow-shift inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+                    >
+                      {t.readCaseStudy}
+                      <span aria-hidden="true" class="arrow-glyph">→</span>
+                    </a>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-3.5 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                    >
+                      {t.viewRepo} ↗
+                    </a>
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+                      >
+                        {t.liveDemo} ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                  {project.screenshot ? (
+                    <a
+                      href={project.demoUrl ?? localePath(locale, `/work/${project.slug}/`)}
+                      target={project.demoUrl ? "_blank" : undefined}
+                      rel={project.demoUrl ? "noopener noreferrer" : undefined}
+                      class="block overflow-hidden rounded-lg border hairline bg-[var(--bg-subtle)] group"
+                    >
+                      <img
+                        src={project.screenshot}
+                        alt={project.screenshotAlt?.[locale] ?? project.name}
+                        width="960"
+                        height="600"
+                        class="w-full aspect-[16/10] object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    </a>
+                  ) : (
+                    <ProjectDiagram diagramKey={project.diagramKey} locale={locale} compact />
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      {/* Compact 3-Column Row for Projects 03–05 */}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {
+          compactFeatured.map((project) => (
+            <article class="surface-card surface-card-interactive rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent)]">
+                    {project.order}
+                  </span>
+                  <span
+                    class:list={[
+                      "px-2 py-0.5 rounded text-[11px] font-mono font-medium",
+                      project.statusTone === "ok"
+                        ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
+                        : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
+                    ]}
+                  >
+                    {project.status[locale]}
+                  </span>
+                </div>
+
+                <h3 class="font-display font-bold text-xl tracking-[-0.02em]">
                   <a
                     href={localePath(locale, `/work/${project.slug}/`)}
                     class="hover:text-[var(--accent)] transition-colors"
@@ -187,68 +327,35 @@ const description =
                     {project.name}
                   </a>
                 </h3>
-                <p class="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
+
+                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
                   {project.tagline[locale]}
                 </p>
-                <p class="font-mono text-xs text-[var(--text-primary)] bg-[var(--bg-subtle)] inline-block px-2.5 py-1 rounded">
-                  {project.headlineMetric[locale]}
-                </p>
-                <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Tech stack">
-                  {project.stack.map((tech) => (
-                    <li class="px-2 py-0.5 rounded border hairline font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-surface)]">
+
+                <div class="flex flex-wrap gap-1.5">
+                  {project.stack.slice(0, 4).map((tech) => (
+                    <span class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--text-secondary)]">
                       {tech}
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
 
-              <div class="lg:col-span-4 flex flex-col gap-3 lg:items-end justify-between">
-                {project.screenshot ? (
-                  <a
-                    href={localePath(locale, `/work/${project.slug}/`)}
-                    class="block w-full overflow-hidden rounded-md border hairline bg-[var(--bg-surface)] group"
-                  >
-                    <img
-                      src={project.screenshot}
-                      alt={project.screenshotAlt?.[locale] ?? project.name}
-                      width="960"
-                      height="600"
-                      class="w-full aspect-[16/10] object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
-                  </a>
-                ) : (
-                  <div class="w-full surface-card rounded-md p-3.5 text-xs text-[var(--text-secondary)] font-mono leading-relaxed">
-                    {project.architectureSummary[locale]}
-                  </div>
-                )}
-
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href={localePath(locale, `/work/${project.slug}/`)}
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] text-xs font-semibold transition-colors"
-                  >
-                    {t.readCaseStudy}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 px-3 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-                  >
-                    {t.viewRepo} ↗
-                  </a>
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 px-3 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
-                    >
-                      {t.liveDemo} ↗
-                    </a>
-                  )}
-                </div>
+              <div class="pt-3 border-t hairline flex items-center justify-between gap-2 text-xs font-mono">
+                <a
+                  href={localePath(locale, `/work/${project.slug}/`)}
+                  class="link-arrow-shift font-semibold text-[var(--accent)] hover:underline"
+                >
+                  {t.readCaseStudy} <span aria-hidden="true" class="arrow-glyph">→</span>
+                </a>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
+                >
+                  {t.viewRepo} ↗
+                </a>
               </div>
             </article>
           ))
@@ -257,8 +364,52 @@ const description =
     </div>
   </section>
 
+  {/* PROBLEMS I CAN HELP SOLVE (CLIENT CONVERSION) */}
+  <section id="problems-solved" class="py-14 border-b hairline bg-[var(--bg-subtle)]/40">
+    <div class="container-page space-y-8">
+      <div class="space-y-2 max-w-2xl">
+        <h2 class="font-display font-bold text-[clamp(1.45rem,2.4vw,1.95rem)] tracking-[-0.02em]">
+          {t.solveHeading}
+        </h2>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          {t.solveLead}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {
+          AUTHOR_PROFILE.problemsSolved.map((item) => (
+            <div class="surface-card rounded-lg p-5 space-y-3">
+              <h3 class="font-display font-bold text-lg text-[var(--text-primary)]">
+                {item.title[locale]}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)]">
+                {item.problem[locale]}
+              </p>
+              <p class="text-sm text-[var(--text-primary)]">
+                {item.outcome[locale]}
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1 font-mono text-xs">
+                {item.proof.map((ref) => (
+                  <a
+                    href={ref.slug ? localePath(locale, `/work/${ref.slug}/`) : ref.url}
+                    target={ref.slug ? undefined : "_blank"}
+                    rel={ref.slug ? undefined : "noopener noreferrer"}
+                    class="text-[var(--accent)] hover:underline"
+                  >
+                    {ref.label}{ref.slug ? " →" : " ↗"}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   {/* DATA & BI STRIP */}
-  <section class="py-14 border-b hairline bg-[var(--bg-subtle)]/50">
+  <section class="py-14 border-b hairline">
     <div class="container-page">
       <div class="space-y-2 max-w-2xl mb-8">
         <h2 class="font-display font-bold text-[clamp(1.4rem,2.3vw,1.85rem)] tracking-[-0.02em]">
@@ -272,7 +423,7 @@ const description =
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {
           ANALYTICS_PROJECTS.map((item) => (
-            <article class="surface-card rounded-lg overflow-hidden flex flex-col justify-between">
+            <article class="surface-card surface-card-interactive rounded-lg overflow-hidden flex flex-col justify-between">
               <div>
                 {item.screenshot && (
                   <img
@@ -283,7 +434,7 @@ const description =
                     class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
                   />
                 )}
-                <div class="p-5 space-y-2.5">
+                <div class="p-5 space-y-2">
                   <div class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--accent)] font-semibold">
                     {item.status[locale]}
                   </div>
@@ -295,7 +446,7 @@ const description =
                   </p>
                 </div>
               </div>
-              <div class="px-5 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2 border-t hairline mt-2">
+              <div class="px-5 pb-4 pt-2 flex flex-wrap items-center justify-between gap-2 border-t hairline mt-2">
                 <span class="font-mono text-[11px] text-[var(--text-muted)]">
                   {item.stack.slice(0, 3).join(" · ")}
                 </span>
@@ -337,9 +488,9 @@ const description =
           </h2>
           <a
             href={localePath(locale, "/lab/")}
-            class="font-mono text-xs uppercase text-[var(--accent)] hover:underline"
+            class="link-arrow-shift font-mono text-xs uppercase text-[var(--accent)] hover:underline"
           >
-            {t.exploreLab} →
+            {t.exploreLab} <span aria-hidden="true" class="arrow-glyph">→</span>
           </a>
         </div>
         <p class="text-sm text-[var(--text-secondary)]">{t.labLead}</p>
@@ -381,9 +532,9 @@ const description =
           </h2>
           <a
             href={localePath(locale, "/writing/")}
-            class="font-mono text-xs uppercase text-[var(--accent)] hover:underline"
+            class="link-arrow-shift font-mono text-xs uppercase text-[var(--accent)] hover:underline"
           >
-            {t.allWriting} →
+            {t.allWriting} <span aria-hidden="true" class="arrow-glyph">→</span>
           </a>
         </div>
         <p class="text-sm text-[var(--text-secondary)]">{t.writingLead}</p>
@@ -410,9 +561,9 @@ const description =
                 </div>
                 <a
                   href={localePath(locale, `/writing/${note.slug}/`)}
-                  class="font-mono text-xs text-[var(--accent)] hover:underline shrink-0"
+                  class="link-arrow-shift font-mono text-xs text-[var(--accent)] hover:underline shrink-0"
                 >
-                  {t.readNote} →
+                  {t.readNote} <span aria-hidden="true" class="arrow-glyph">→</span>
                 </a>
               </article>
             ))
