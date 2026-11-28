@@ -1,16 +1,22 @@
-# React + Vite
+# MgnumX — Personal Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live at [https://mgnumx.github.io/](https://mgnumx.github.io/) (English & Spanish).
 
-Currently, two official plugins are available:
+Built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable fonts (`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/public-sans`, `@fontsource-variable/jetbrains-mono`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development
 
-## React Compiler
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # astro check && astro build -> dist/
+npm run preview
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/data/profile.ts` — Verified author identity, engineering principles, and evidence-linked skills
+- `src/data/projects.ts` — 5 featured case studies, 3 Data & BI pipelines, and 2 Lab/QA projects
+- `src/data/writing.ts` — Technical engineering notes
+- `src/data/i18n.ts` — EN/ES dictionary and route switcher (`/` ↔ `/es/`)
+- `.github/workflows/deploy.yml` — Automated GitHub Pages build & deploy on push to `main`

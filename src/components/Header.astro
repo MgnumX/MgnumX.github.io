@@ -1,0 +1,121 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = UI_COPY[locale];
+const targetLocale: Locale = locale === "en" ? "es" : "en";
+const switchHref = alternateLocalePath(currentPath, targetLocale);
+
+const isActive = (href: string) => {
+  if (href === "/" || href === "/es/") return currentPath === href;
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="sticky top-0 z-40 border-b hairline bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a
+      href={locale === "en" ? "/" : "/es/"}
+      class="rounded py-1 focus-visible:outline-none"
+      aria-label={`MgnumX — ${locale === "en" ? "Home" : "Inicio"}`}
+    >
+      <BrandMark />
+    </a>
+
+    <nav aria-label={locale === "en" ? "Primary navigation" : "Navegación principal"} class="hidden md:flex items-center gap-1">
+      {
+        t.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "px-3 py-1.5 rounded text-sm font-medium transition-colors",
+                active
+                  ? "text-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={switchHref}
+        aria-label={t.switchLangLabel}
+        title={t.switchLangLabel}
+        class="inline-flex items-center justify-center h-9 px-2.5 rounded border hairline font-mono text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+      >
+        {t.switchLangShort}
+      </a>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label={t.themeToggleLabel}
+        aria-pressed="false"
+        class="inline-flex items-center justify-center w-9 h-9 rounded border hairline text-[var(--text-primary)] bg-[var(--bg-surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+      >
+        <svg data-icon-moon width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg data-icon-sun class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-mobile-menu-toggle
+        aria-label={t.menuOpenLabel}
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border hairline text-[var(--text-primary)] bg-[var(--bg-surface)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    data-mobile-drawer
+    class="hidden md:hidden border-t hairline bg-[var(--bg-surface)]"
+  >
+    <nav aria-label={locale === "en" ? "Mobile navigation" : "Navegación móvil"} class="container-page py-3 flex flex-col gap-1">
+      {
+        t.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "px-3 py-2.5 rounded text-sm font-medium",
+                active
+                  ? "text-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>

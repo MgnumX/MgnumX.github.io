@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { AUTHOR_PROFILE } from "../data/profile";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+
+const title =
+  locale === "en"
+    ? "About — Juan Emilio Morillo Sánchez (MgnumX)"
+    : "Sobre mí — Juan Emilio Morillo Sánchez (MgnumX)";
+const description =
+  locale === "en"
+    ? "Self-taught developer in Quillabamba, Cusco, Peru. Engineering principles and technical capabilities backed directly by public repositories."
+    : "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Principios de ingeniería y capacidades respaldadas por repositorios públicos.";
+---
+
+<BaseLayout locale={locale} title={title} description={description}>
+  <section class="py-12 sm:py-16">
+    <div class="container-page max-w-4xl space-y-14">
+      <header class="space-y-4 pb-8 border-b hairline">
+        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+          {AUTHOR_PROFILE.location[locale]} · @{AUTHOR_PROFILE.alias}
+        </p>
+        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
+          {t.aboutTitle}
+        </h1>
+        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          {t.aboutSubtitle}
+        </p>
+      </header>
+
+      <section class="space-y-4">
+        {
+          AUTHOR_PROFILE.story[locale].map((para) => (
+            <p class="text-base text-[var(--text-secondary)] leading-relaxed max-w-[68ch]">
+              {para}
+            </p>
+          ))
+        }
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
+          {t.principlesHeading}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {
+            AUTHOR_PROFILE.principles[locale].map((pr, idx) => (
+              <div class="surface-card rounded-lg p-5 space-y-2">
+                <span class="font-mono text-xs text-[var(--accent)] font-semibold">
+                  0{idx + 1}
+                </span>
+                <h3 class="font-display font-bold text-lg">{pr.title}</h3>
+                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{pr.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <div class="space-y-1.5">
+          <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
+            {t.skillsHeading}
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)]">{t.evidenceNote}</p>
+        </div>
+
+        <div class="divide-y hairline border-t border-b hairline">
+          {
+            AUTHOR_PROFILE.skills.map((group) => (
+              <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div class="md:col-span-4 space-y-1">
+                  <h3 class="font-display font-bold text-lg">{group.title[locale]}</h3>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    {group.evidenceRepos.map((repo) => (
+                      <a
+                        href={repo.slug ? localePath(locale, `/work/${repo.slug}/`) : repo.url}
+                        target={repo.slug ? undefined : "_blank"}
+                        rel={repo.slug ? undefined : "noopener noreferrer"}
+                        class="font-mono text-xs text-[var(--accent)] hover:underline"
+                      >
+                        {repo.name}{repo.slug ? " →" : " ↗"}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div class="md:col-span-8 space-y-3">
+                  <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {group.summary[locale]}
+                  </p>
+                  <ul class="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <li class="px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-xs text-[var(--text-primary)]">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

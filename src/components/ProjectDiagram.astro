@@ -1,0 +1,118 @@
+---
+import type { Locale } from "../data/i18n";
+
+interface Props {
+  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos";
+  locale: Locale;
+}
+
+const { diagramKey, locale } = Astro.props;
+
+const DIAGRAMS: Record<
+  Props["diagramKey"],
+  {
+    title: Record<Locale, string>;
+    nodes: { label: string; sub: Record<Locale, string>; highlight?: boolean }[];
+  }
+> = {
+  "jobs-es": {
+    title: {
+      en: "Pipeline Architecture — jobs-es",
+      es: "Arquitectura del Pipeline — jobs-es",
+    },
+    nodes: [
+      { label: "SOURCES[9]", sub: { en: "JSON + SSR adapters", es: "Adaptadores JSON + SSR" } },
+      { label: "httpclient", sub: { en: "0.45s throttle", es: "Pausa 0,45 s" } },
+      { label: "normalize", sub: { en: "€/h guardrails", es: "Guardarraíles €/h" }, highlight: true },
+      { label: "SQLite + HTML", sub: { en: "Offline report", es: "Reporte offline" } },
+    ],
+  },
+  oniro: {
+    title: {
+      en: "Local-First Architecture — oniro",
+      es: "Arquitectura Local-First — oniro",
+    },
+    nodes: [
+      { label: "PWA Shell", sub: { en: "sw.js (no /api cache)", es: "sw.js (sin caché /api)" } },
+      { label: "FastAPI", sub: { en: "REST + JSON export", es: "REST + export JSON" } },
+      { label: "SQLite", sub: { en: "Save-first dreams", es: "Guarda primero" }, highlight: true },
+      { label: "Ollama / LLM", sub: { en: "Retryable enrich", es: "Intento opcional" } },
+    ],
+  },
+  libreta: {
+    title: {
+      en: "Offline Store Flow — Libreta",
+      es: "Flujo Offline en Bodega — Libreta",
+    },
+    nodes: [
+      { label: "Command Bar", sub: { en: "Name +50 concept", es: "Nombre +50 concepto" } },
+      { label: "parser.js", sub: { en: "LATAM decimals + NFD", es: "Decimales + tildes" }, highlight: true },
+      { label: "db.js + sw.js", sub: { en: "100% device storage", es: "100% en teléfono" } },
+      { label: "WhatsApp", sub: { en: "Collection receipt", es: "Recibo de cobro" } },
+    ],
+  },
+  "dj-ai": {
+    title: {
+      en: "Audio MIR Pipeline — dj-ai",
+      es: "Pipeline Audio MIR — dj-ai",
+    },
+    nodes: [
+      { label: "analyzer.py", sub: { en: "BPM + Camelot key", es: "BPM + Camelot" } },
+      { label: "Atomic Cache", sub: { en: "size + mtime_ns", es: "tamaño + mtime_ns" }, highlight: true },
+      { label: "set_planner", sub: { en: "3-act energy curve", es: "Curva en 3 actos" } },
+      { label: "WAV / FLAC", sub: { en: "Cut & mix locally", es: "Corte y mezcla local" } },
+    ],
+  },
+  "scraper-empleos": {
+    title: {
+      en: "Config-Driven Scraper — scraper-empleos",
+      es: "Scraper Configurable — scraper-empleos",
+    },
+    nodes: [
+      { label: "JSON Config", sub: { en: "ciudades + filtros", es: "ciudades + filtros" } },
+      { label: "ATS Adapters", sub: { en: "ES + Intl portals", es: "Portales ES + Intl" } },
+      { label: "base.py", sub: { en: "24h cache + backoff", es: "Caché 24h + backoff" }, highlight: true },
+      { label: "JSON / CSV / MD", sub: { en: "Scored output", es: "Salida puntuada" } },
+    ],
+  },
+};
+
+const spec = DIAGRAMS[diagramKey];
+---
+
+<figure class="surface-card rounded-lg p-4 sm:p-5">
+  <figcaption class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)] mb-4">
+    {spec.title[locale]}
+  </figcaption>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+    {
+      spec.nodes.map((node, idx) => (
+        <div
+          class:list={[
+            "relative rounded-md p-3.5 border flex flex-col justify-between gap-1",
+            node.highlight
+              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+              : "hairline bg-[var(--bg-subtle)]",
+          ]}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">0{idx + 1}</span>
+            {idx < spec.nodes.length - 1 && (
+              <span aria-hidden="true" class="hidden lg:inline font-mono text-xs text-[var(--accent)]">
+                →
+              </span>
+            )}
+          </div>
+          <div>
+            <div class="font-display font-semibold text-sm text-[var(--text-primary)]">
+              {node.label}
+            </div>
+            <div class="text-xs text-[var(--text-secondary)] mt-0.5">
+              {node.sub[locale]}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</figure>

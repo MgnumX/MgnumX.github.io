@@ -1,0 +1,230 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  ANALYTICS_PROJECTS,
+  FEATURED_PROJECTS,
+  LAB_PROJECTS,
+} from "../data/projects";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+
+const title =
+  locale === "en"
+    ? "Work — Case Studies, Data Pipelines & Lab | MgnumX"
+    : "Proyectos — Casos de Estudio, Datos y Lab | MgnumX";
+const description =
+  locale === "en"
+    ? "Curated software engineering portfolio by MgnumX: 5 featured case studies, 3 Data & BI pipelines, and 2 Lab/QA projects."
+    : "Portafolio curado de MgnumX: 5 casos de estudio destacados, 3 proyectos de Datos y BI y 2 proyectos en Laboratorio y QA.";
+---
+
+<BaseLayout locale={locale} title={title} description={description}>
+  <section class="py-12 sm:py-16">
+    <div class="container-page">
+      <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
+        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+          {locale === "en" ? "PORTFOLIO INDEX" : "ÍNDICE DE PROYECTOS"}
+        </p>
+        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
+          {locale === "en" ? "Selected Software & Data Work" : "Software y Datos Seleccionados"}
+        </h1>
+        <p class="text-[var(--text-secondary)] text-base">
+          {
+            locale === "en"
+              ? "Organized by depth and purpose rather than an unfiltered repository dump: 5 full case studies, 3 Data & BI pipelines, and 2 Lab/QA builds."
+              : "Organizado por profundidad y propósito, evitando un listado indiscriminado: 5 casos de estudio completos, 3 proyectos de Datos y BI y 2 piezas de Laboratorio y QA."
+          }
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-3" role="group" aria-label={locale === "en" ? "Filter projects" : "Filtrar proyectos"}>
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-semibold bg-[var(--text-primary)] text-[var(--bg-canvas)] cursor-pointer">
+            {t.workFilters.all}
+          </button>
+          <button type="button" data-filter="featured" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+            {t.workFilters.featured}
+          </button>
+          <button type="button" data-filter="analytics" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+            {t.workFilters.analytics}
+          </button>
+          <button type="button" data-filter="lab" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+            {t.workFilters.lab}
+          </button>
+        </div>
+      </header>
+
+      {/* FEATURED SECTION */}
+      <div data-work-section="featured" class="pt-10 space-y-6">
+        <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
+          {t.featuredHeading}
+        </h2>
+        <div class="grid grid-cols-1 gap-5">
+          {
+            FEATURED_PROJECTS.map((p) => (
+              <article class="surface-card rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-2xl">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-[var(--accent)]">{p.order}</span>
+                    <span
+                      class:list={[
+                        "px-2.5 py-0.5 rounded text-xs font-mono",
+                        p.statusTone === "ok"
+                          ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
+                          : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
+                      ]}
+                    >
+                      {p.status[locale]}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl">
+                    <a href={localePath(locale, `/work/${p.slug}/`)} class="hover:text-[var(--accent)]">
+                      {p.name}
+                    </a>
+                  </h3>
+                  <p class="text-sm text-[var(--text-secondary)]">{p.tagline[locale]}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    {p.stack.map((s) => (
+                      <span class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--text-secondary)]">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2.5 shrink-0">
+                  <a
+                    href={localePath(locale, `/work/${p.slug}/`)}
+                    class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+                  >
+                    {t.readCaseStudy} →
+                  </a>
+                  <a
+                    href={p.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-1.5 rounded border hairline text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)]"
+                  >
+                    {t.viewRepo} ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* ANALYTICS SECTION */}
+      <div data-work-section="analytics" class="pt-12 space-y-6">
+        <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
+          {t.analyticsHeading}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {
+            ANALYTICS_PROJECTS.map((item) => (
+              <article class="surface-card rounded-lg overflow-hidden flex flex-col justify-between">
+                <div>
+                  {item.screenshot && (
+                    <img
+                      src={item.screenshot}
+                      alt={item.screenshotAlt?.[locale] ?? item.name}
+                      width="960"
+                      height="600"
+                      class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
+                    />
+                  )}
+                  <div class="p-5 space-y-2">
+                    <span class="font-mono text-[11px] uppercase text-[var(--accent)] font-semibold">
+                      {item.status[locale]}
+                    </span>
+                    <h3 class="font-display font-bold text-lg">{item.name}</h3>
+                    <p class="text-sm text-[var(--text-secondary)]">{item.summary[locale]}</p>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t hairline text-xs font-mono">
+                  <span class="text-[var(--text-muted)]">{item.evidence[locale]}</span>
+                  <div class="flex gap-3 shrink-0">
+                    {item.demoUrl && (
+                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                        Demo ↗
+                      </a>
+                    )}
+                    <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] hover:underline">
+                      {t.viewRepo} ↗
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* LAB SECTION */}
+      <div data-work-section="lab" class="pt-12 space-y-6">
+        <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
+          {t.labHeading}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {
+            LAB_PROJECTS.map((lab) => (
+              <article class="surface-card rounded-lg overflow-hidden flex flex-col justify-between">
+                <div>
+                  {lab.screenshot && (
+                    <img
+                      src={lab.screenshot}
+                      alt={lab.screenshotAlt?.[locale] ?? lab.name}
+                      width="960"
+                      height="560"
+                      class="w-full aspect-[16/9] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
+                    />
+                  )}
+                  <div class="p-5 space-y-2">
+                    <span class="font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold">
+                      {lab.status[locale]}
+                    </span>
+                    <h3 class="font-display font-bold text-lg">{lab.name}</h3>
+                    <p class="text-sm text-[var(--text-secondary)]">{lab.summary[locale]}</p>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t hairline text-xs font-mono">
+                  <span class="text-[var(--text-muted)]">{lab.stack.join(" · ")}</span>
+                  <a href={lab.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                    {t.viewRepo} ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const sections = document.querySelectorAll("[data-work-section]");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-filter");
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", String(active));
+            b.classList.toggle("bg-[var(--text-primary)]", active);
+            b.classList.toggle("text-[var(--bg-canvas)]", active);
+            b.classList.toggle("bg-[var(--bg-surface)]", !active);
+            b.classList.toggle("text-[var(--text-primary)]", !active);
+          });
+          sections.forEach((sec) => {
+            const cat = sec.getAttribute("data-work-section");
+            sec.classList.toggle("hidden", target !== "all" && target !== cat);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

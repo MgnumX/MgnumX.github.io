@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ENGINEERING_NOTES } from "../data/writing";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+
+const title =
+  locale === "en"
+    ? "Writing — Engineering Notes | MgnumX"
+    : "Notas de Ingeniería | MgnumX";
+const description =
+  locale === "en"
+    ? "Short engineering notes documenting salary parsing guardrails, local-first LLM resilience, and atomic caches across MgnumX repositories."
+    : "Notas técnicas sobre guardarraíles salariales, resiliencia con LLM locales y caché atómica en los repositorios de MgnumX.";
+---
+
+<BaseLayout locale={locale} title={title} description={description}>
+  <section class="py-12 sm:py-16">
+    <div class="container-page max-w-4xl space-y-10">
+      <header class="space-y-3 pb-8 border-b hairline">
+        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+          {locale === "en" ? "TECHNICAL NOTES" : "APUNTES TÉCNICOS"}
+        </p>
+        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
+          {t.writingHeading}
+        </h1>
+        <p class="text-[var(--text-secondary)] text-base">{t.writingLead}</p>
+        <p class="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline inline-block">
+          {t.draftNotice}
+        </p>
+      </header>
+
+      <div class="divide-y hairline border-b hairline">
+        {
+          ENGINEERING_NOTES.map((note) => (
+            <article class="py-7 space-y-3">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+                <time datetime={note.date}>{note.date}</time>
+                <span>·</span>
+                <span>{note.readingTime[locale]}</span>
+                <span>·</span>
+                <span class="text-[var(--accent)]">{note.relatedRepo.name}</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
+                <a
+                  href={localePath(locale, `/writing/${note.slug}/`)}
+                  class="hover:text-[var(--accent)] transition-colors"
+                >
+                  {note.title[locale]}
+                </a>
+              </h2>
+              <p class="text-[var(--text-secondary)] leading-relaxed">
+                {note.summary[locale]}
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  {note.tags.map((tag) => (
+                    <span class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--text-secondary)]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={localePath(locale, `/writing/${note.slug}/`)}
+                  class="font-mono text-xs text-[var(--accent)] hover:underline"
+                >
+                  {t.readNote} →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

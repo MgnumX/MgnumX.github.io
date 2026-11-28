@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="404 — Page Not Found | MgnumX"
+  description="The requested page could not be found on MgnumX."
+  noindex={true}
+>
+  <section class="py-20">
+    <div class="container-page max-w-2xl space-y-6">
+      <p class="font-mono text-sm font-semibold text-[var(--accent)]">ERROR 404</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl tracking-[-0.03em]">
+        Page not found / Página no encontrada
+      </h1>
+      <p class="text-[var(--text-secondary)]">
+        The path you requested does not exist on this portfolio. Choose a starting point below.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href="/"
+          class="px-4 py-2.5 rounded bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors"
+        >
+          Home (EN)
+        </a>
+        <a
+          href="/es/"
+          class="px-4 py-2.5 rounded border hairline bg-[var(--bg-surface)] text-sm font-medium hover:border-[var(--accent)] transition-colors"
+        >
+          Inicio (ES)
+        </a>
+        <a
+          href="/work/"
+          class="px-4 py-2.5 rounded border hairline bg-[var(--bg-surface)] text-sm font-medium hover:border-[var(--accent)] transition-colors"
+        >
+          Work / Proyectos
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

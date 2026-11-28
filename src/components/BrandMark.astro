@@ -1,0 +1,46 @@
+---
+interface Props {
+  showTagline?: boolean;
+}
+const { showTagline = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <rect
+      x="1"
+      y="1"
+      width="30"
+      height="30"
+      rx="6"
+      fill="var(--bg-surface)"
+      stroke="var(--border-strong)"
+      stroke-width="1.5"
+    />
+    <path
+      d="M7.5 8.5L15 16L7.5 23.5H11.5L17 18L22.5 23.5H24.5L17 16L24.5 8.5H20.5L15 14L9.5 8.5H7.5Z"
+      fill="var(--text-primary)"
+    />
+    <path d="M18.5 8.5H24.5L19.2 13.8L16.2 10.8L18.5 8.5Z" fill="var(--accent)" />
+    <path d="M13.5 23.5H7.5L12.8 18.2L15.8 21.2L13.5 23.5Z" fill="var(--accent)" />
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class="font-display text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)]">
+      Mgnum<span class="text-[var(--accent)]">X</span>
+    </span>
+    {
+      showTagline && (
+        <span class="font-mono text-[10px] tracking-[0.08em] uppercase text-[var(--text-muted)] mt-0.5">
+          Juan Emilio Morillo
+        </span>
+      )
+    }
+  </span>
+</span>

@@ -1,0 +1,50 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { AUTHOR_PROFILE } from "../data/profile";
+import { UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+---
+
+<footer class="border-t hairline mt-20 py-10 bg-[var(--bg-surface)]">
+  <div class="container-page flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="space-y-2">
+      <BrandMark showTagline />
+      <p class="text-sm text-[var(--text-secondary)] max-w-md">
+        {t.footerNote}
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-sm">
+      <a
+        href={AUTHOR_PROFILE.links.mailto}
+        class="font-mono text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+      >
+        {AUTHOR_PROFILE.email}
+      </a>
+      <div class="flex items-center gap-4">
+        <a
+          href={AUTHOR_PROFILE.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+        >
+          GitHub
+        </a>
+        <a
+          href={AUTHOR_PROFILE.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+---
+import CaseStudyPage from "../../components/CaseStudyPage.astro";
+import { FEATURED_PROJECTS, type FeaturedProject } from "../../data/projects";
+
+export function getStaticPaths() {
+  return FEATURED_PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+---
+<CaseStudyPage locale="en" project={project} />

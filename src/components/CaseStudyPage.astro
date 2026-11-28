@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectDiagram from "./ProjectDiagram.astro";
+import { type FeaturedProject } from "../data/projects";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  project: FeaturedProject;
+}
+
+const { locale, project } = Astro.props;
+const t = UI_COPY[locale];
+
+const title = `${project.name} — ${locale === "en" ? "Case Study" : "Caso de Estudio"} | MgnumX`;
+const description = project.tagline[locale];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: project.name,
+  description: project.tagline[locale],
+  codeRepository: project.repoUrl,
+  programmingLanguage: project.stack,
+  author: {
+    "@type": "Person",
+    name: "Juan Emilio Morillo Sánchez",
+  },
+};
+---
+
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
+  <article class="py-12 sm:py-16">
+    <div class="container-page max-w-4xl">
+      <div class="mb-6">
+        <a
+          href={localePath(locale, "/work/")}
+          class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+        >
+          ← {t.backToWork}
+        </a>
+      </div>
+
+      <header class="pb-8 border-b hairline space-y-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-mono text-sm font-semibold text-[var(--accent)]">
+            {project.order}
+          </span>
+          <span
+            class:list={[
+              "px-2.5 py-0.5 rounded text-xs font-mono font-medium",
+              project.statusTone === "ok"
+                ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
+                : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
+            ]}
+          >
+            {project.status[locale]}
+          </span>
+        </div>
+
+        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] tracking-[-0.03em]">
+          {project.name}
+        </h1>
+
+        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          {project.tagline[locale]}
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          {project.stack.map((tech) => (
+            <span class="px-2.5 py-1 rounded border hairline bg-[var(--bg-surface)] font-mono text-xs text-[var(--text-secondary)]">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+          >
+            {t.viewRepo} (GitHub) ↗
+          </a>
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              {t.liveDemo} ↗
+            </a>
+          )}
+        </div>
+      </header>
+
+      {project.screenshot && (
+        <figure class="my-8 surface-card rounded-lg overflow-hidden">
+          <img
+            src={project.screenshot}
+            alt={project.screenshotAlt?.[locale] ?? project.name}
+            width="1280"
+            height="800"
+            class="w-full h-auto"
+          />
+          <figcaption class="px-4 py-2.5 font-mono text-xs text-[var(--text-muted)] border-t hairline">
+            {project.screenshotAlt?.[locale]}
+          </figcaption>
+        </figure>
+      )}
+
+      <div class="mt-10 space-y-10">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="surface-card rounded-lg p-5 space-y-2">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+              {t.caseSections.problem}
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              {project.problem[locale]}
+            </p>
+          </div>
+          <div class="surface-card rounded-lg p-5 space-y-2">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+              {t.caseSections.context}
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              {project.context[locale]}
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+            {t.caseSections.solution}
+          </h2>
+          <p class="text-base text-[var(--text-primary)] leading-relaxed">
+            {project.solution[locale]}
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+            {t.caseSections.architecture}
+          </h2>
+          <p class="text-sm font-mono text-[var(--text-secondary)] bg-[var(--bg-subtle)] p-4 rounded-lg border hairline">
+            {project.architectureSummary[locale]}
+          </p>
+          <ProjectDiagram diagramKey={project.diagramKey} locale={locale} />
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+              {t.caseSections.decisions}
+            </h2>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] list-disc pl-5">
+              {project.decisions[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+              {t.caseSections.implementation}
+            </h2>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] list-disc pl-5">
+              {project.implementation[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section class="rounded-lg p-6 space-y-3 border border-[var(--accent)] bg-[var(--accent-soft)]/35">
+          <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+            {t.caseSections.results}
+          </h2>
+          <ul class="space-y-2 text-sm sm:text-base text-[var(--text-primary)] list-disc pl-5">
+            {project.results[locale].map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)] font-semibold">
+              {t.caseSections.limitations}
+            </h2>
+            <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
+              {project.limitations[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)] font-semibold">
+              {t.caseSections.nextSteps}
+            </h2>
+            <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
+              {project.nextSteps[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section class="pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              {t.caseSections.links}
+            </h2>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">{project.repoUrl}</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+            >
+              {t.viewRepo} ↗
+            </a>
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono hover:border-[var(--accent)]"
+              >
+                {t.liveDemo} ↗
+              </a>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
