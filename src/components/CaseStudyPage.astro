@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
 import { type FeaturedProject } from "../data/projects";
+import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
 
 interface Props {
@@ -14,19 +15,44 @@ const t = UI_COPY[locale];
 
 const title = `${project.name} — ${locale === "en" ? "Case Study" : "Caso de Estudio"} | MgnumX`;
 const description = project.tagline[locale];
+const relatedNote = ENGINEERING_NOTES.find((n) => n.relatedRepo.slug === project.slug);
+const pageUrl = new URL(Astro.url.pathname, "https://mgnumx.github.io").toString();
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  name: project.name,
-  description: project.tagline[locale],
-  codeRepository: project.repoUrl,
-  programmingLanguage: project.stack,
-  author: {
-    "@type": "Person",
-    name: "Juan Emilio Morillo Sánchez",
+const jsonLd = [
+  {
+    "@type": "SoftwareSourceCode",
+    name: project.name,
+    description: project.tagline[locale],
+    url: pageUrl,
+    inLanguage: locale,
+    codeRepository: project.repoUrl,
+    programmingLanguage: project.stack,
+    author: { "@id": "https://mgnumx.github.io/#person" },
   },
-};
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "MgnumX",
+        item: new URL(localePath(locale, "/"), "https://mgnumx.github.io").toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos"),
+        item: new URL(localePath(locale, "/work/"), "https://mgnumx.github.io").toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.name,
+        item: pageUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
@@ -233,6 +259,14 @@ const jsonLd = {
                 class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono hover:border-[var(--accent)]"
               >
                 {t.liveDemo} ↗
+              </a>
+            )}
+            {relatedNote && (
+              <a
+                href={localePath(locale, `/writing/${relatedNote.slug}/`)}
+                class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                {locale === "en" ? "Engineering note" : "Nota técnica"} →
               </a>
             )}
           </div>

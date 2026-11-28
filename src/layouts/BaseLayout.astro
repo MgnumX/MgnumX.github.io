@@ -32,10 +32,11 @@ const canonicalUrl = new URL(pathname, siteUrl).toString();
 const enUrl = new URL(alternateLocalePath(pathname, "en"), siteUrl).toString();
 const esUrl = new URL(alternateLocalePath(pathname, "es"), siteUrl).toString();
 const resolvedOgImage = new URL(ogImage, siteUrl).toString();
+const rssHref = locale === "es" ? "/es/rss.xml" : "/rss.xml";
 
-const defaultPersonLd = {
-  "@context": "https://schema.org",
+const personNode = {
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: AUTHOR_PROFILE.fullName,
   alternateName: AUTHOR_PROFILE.alias,
   url: siteUrl,
@@ -63,7 +64,29 @@ const defaultPersonLd = {
   sameAs: [AUTHOR_PROFILE.links.github, AUTHOR_PROFILE.links.linkedin],
 };
 
-const safeJsonLd = JSON.stringify(jsonLd ?? defaultPersonLd).replace(/</g, "\\u003c");
+const websiteNode = {
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: siteUrl,
+  name: "MgnumX — Juan Emilio Morillo Sánchez",
+  inLanguage: ["en", "es"],
+  publisher: { "@id": `${siteUrl}/#person` },
+};
+
+const defaultGraph = {
+  "@context": "https://schema.org",
+  "@graph": [personNode, websiteNode],
+};
+
+const payload = jsonLd
+  ? Array.isArray(jsonLd)
+    ? { "@context": "https://schema.org", "@graph": [personNode, ...jsonLd] }
+    : jsonLd["@context"]
+      ? jsonLd
+      : { "@context": "https://schema.org", "@graph": [personNode, jsonLd] }
+  : defaultGraph;
+
+const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -73,12 +96,19 @@ const safeJsonLd = JSON.stringify(jsonLd ?? defaultPersonLd).replace(/</g, "\\u0
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="lLNZj2LnzLrxvLwGx-AYZUJh-0JupyJeoFOCzyTpE1Q" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="es" href={esUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={locale === "es" ? "MgnumX — Notas de Ingeniería (ES)" : "MgnumX — Engineering Notes (EN)"}
+      href={rssHref}
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />

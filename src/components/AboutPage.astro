@@ -18,9 +18,38 @@ const description =
   locale === "en"
     ? "Self-taught developer in Quillabamba, Cusco, Peru. Demonstrated Python, FastAPI, SQLite, and offline PWA skills separated clearly from explored sandbox tools."
     : "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Capacidades demostradas en Python, FastAPI, SQLite y PWAs offline diferenciadas de tecnologías exploradas.";
+
+const pageUrl = new URL(Astro.url.pathname, "https://mgnumx.github.io").toString();
+const jsonLd = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#profile`,
+    url: pageUrl,
+    name: title,
+    inLanguage: locale,
+    mainEntity: { "@id": "https://mgnumx.github.io/#person" },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "MgnumX",
+        item: new URL(localePath(locale, "/"), "https://mgnumx.github.io").toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: locale === "en" ? "About" : "Sobre mí",
+        item: pageUrl,
+      },
+    ],
+  },
+];
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <section class="py-12 sm:py-16">
     <div class="container-page max-w-4xl space-y-14">
       <header class="space-y-3 pb-8 border-b hairline">
@@ -129,6 +158,24 @@ const description =
           }
         </div>
       </section>
+
+      <nav
+        aria-label={locale === "en" ? "Next steps" : "Siguientes pasos"}
+        class="pt-8 border-t hairline flex flex-wrap items-center gap-3"
+      >
+        <a
+          href={localePath(locale, "/work/")}
+          class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+        >
+          {t.heroCtaWork} →
+        </a>
+        <a
+          href={localePath(locale, "/contact/")}
+          class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          {t.heroCtaContact} →
+        </a>
+      </nav>
     </div>
   </section>
 </BaseLayout>

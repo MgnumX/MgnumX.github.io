@@ -1,0 +1,24 @@
+# MgnumX — Juan Emilio Morillo Sánchez
+
+> Self-taught independent software developer based in Quillabamba, Cusco, Peru. Focus: Python automation, web scraping, SQLite/FastAPI backends, offline-first PWAs, and applied AI.
+
+- Canonical Site (EN): https://mgnumx.github.io/
+- Spanish Mirror (ES): https://mgnumx.github.io/es/
+- GitHub: https://github.com/MgnumX
+- LinkedIn: https://www.linkedin.com/in/juan-emilio-morillo-sanchez-358251274/
+- Email: juane.morillo@outlook.com
+
+## Verified Case Studies (65/65 Automated Tests Executed in Isolated Clones)
+
+- [jobs-es](https://mgnumx.github.io/work/jobs-es/): Nine-source Spanish job-market scraper with €/h salary guardrails, SQLite deduplication, offline HTML report, and 16/16 passing pytest tests (https://github.com/MgnumX/jobs-es).
+- [Libreta (Barrio Fiado)](https://mgnumx.github.io/work/libreta-barrio-fiado/): Zero-backend offline PWA credit notebook for neighborhood stores with LATAM decimal/command parser and 21/21 passing Node tests (https://mgnumx.github.io/libreta-barrio-fiado/).
+- [oniro](https://mgnumx.github.io/work/oniro/): Spanish-first dream journal with FastAPI, local SQLite, offline PWA shell, and failure-safe OpenAI/Ollama LLM fallback (5/5 API tests + 3/3 JS tests passing, https://github.com/MgnumX/oniro).
+- [dj-ai](https://mgnumx.github.io/work/dj-ai/): Local audio analysis (BPM, Camelot key) and 3-act DJ set planner verified on synthetic WAVs (8/8 pure-logic pytest tests passing, https://github.com/MgnumX/dj-ai).
+- [scraper-empleos](https://mgnumx.github.io/work/scraper-empleos/): Config-driven ATS scraper with 24h HTTP disk cache, rate limiting, and 12/12 passing pytest tests (https://github.com/MgnumX/scraper-empleos).
+
+## Engineering Notes & Feeds
+
+- [English RSS](https://mgnumx.github.io/rss.xml)
+- [Spanish RSS](https://mgnumx.github.io/es/rss.xml)
+- [About & Verified Capabilities](https://mgnumx.github.io/about/)
+- [Lab & Data Analytics](https://mgnumx.github.io/lab/)
