@@ -47,9 +47,13 @@ const description =
                 {item.screenshot && (
                   <img
                     src={item.screenshot}
+                    srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
+                    sizes="(min-width: 768px) 520px, 92vw"
                     alt={item.screenshotAlt?.[locale] ?? item.name}
-                    width="1280"
-                    height="800"
+                    width="960"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
                     class="w-full aspect-[16/9] object-cover object-top border-b hairline"
                   />
                 )}
@@ -98,9 +102,13 @@ const description =
                   {item.screenshot && (
                     <img
                       src={item.screenshot}
+                      srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
+                      sizes="(min-width: 768px) 340px, 92vw"
                       alt={item.screenshotAlt?.[locale] ?? item.name}
                       width="960"
                       height="600"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
                     />
                   )}

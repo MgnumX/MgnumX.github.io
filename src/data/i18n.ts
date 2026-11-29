@@ -74,6 +74,7 @@ export const UI_COPY: Record<
     exploredLead: string;
     principlesHeading: string;
     evidenceNote: string;
+    draftBadge: string;
     draftNotice: string;
   }
 > = {
@@ -160,8 +161,9 @@ export const UI_COPY: Record<
     principlesHeading: "Engineering Approach",
     evidenceNote:
       "Every capability listed below links to public repositories and automated tests inspected in this portfolio.",
+    draftBadge: "Draft",
     draftNotice:
-      "Review status: these engineering notes synthesize verified repository decisions and remain pending final author sign-off.",
+      "Technical draft — synthesized from public repository code and tests; pending author editorial sign-off.",
   },
   es: {
     langLabel: "Español",
@@ -246,8 +248,9 @@ export const UI_COPY: Record<
     principlesHeading: "Cómo Trabajo",
     evidenceNote:
       "Cada capacidad listada enlaza a repositorios públicos y suites de pruebas verificadas.",
+    draftBadge: "Borrador",
     draftNotice:
-      "Estado de revisión: estas notas sintetizan decisiones verificadas en los repositorios y quedan pendientes de aprobación final del autor.",
+      "Borrador técnico — sintetizado desde el código y tests públicos del repositorio; pendiente de revisión editorial del autor.",
   },
 };
 

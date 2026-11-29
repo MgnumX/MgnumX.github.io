@@ -27,11 +27,16 @@ const description =
         <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
           {t.writingHeading}
         </h1>
-        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          {locale === "en" ? "TECHNICAL NOTES" : "APUNTES TÉCNICOS"}
-        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+            {locale === "en" ? "TECHNICAL NOTES" : "APUNTES TÉCNICOS"}
+          </p>
+          <span class="px-2 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] font-mono text-[11px] font-semibold uppercase tracking-[0.04em]">
+            {t.draftBadge}
+          </span>
+        </div>
         <p class="text-[var(--text-secondary)] text-base">{t.writingLead}</p>
-        <p class="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline inline-block">
+        <p class="font-mono text-xs text-[var(--status-warn-text)] bg-[var(--status-warn-bg)] px-3 py-2 rounded border hairline inline-block">
           {t.draftNotice}
         </p>
       </header>
@@ -46,6 +51,10 @@ const description =
                 <span>{note.readingTime[locale]}</span>
                 <span>·</span>
                 <span class="text-[var(--accent)]">{note.relatedRepo.name}</span>
+                <span>·</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
+                  {t.draftBadge}
+                </span>
               </div>
               <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
                 <a

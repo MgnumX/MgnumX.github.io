@@ -22,6 +22,13 @@
   --status-warn-bg: #ffedd5;
   --border-hairline: #ddd6ca;
   --border-strong: #b9b0a0;
+  --grid-dot: rgba(20, 24, 28, 0.24);
+  --band-inv-bg: #14181c;
+  --band-inv-surface: #1c2229;
+  --band-inv-text: #f3f5f7;
+  --band-inv-muted: #b0bac5;
+  --band-inv-border: #2c3540;
+  --band-inv-accent: #f2744b;
   color-scheme: light;
 }
 
@@ -42,6 +49,13 @@ html.dark {
   --status-warn-bg: #2e1b10;
   --border-hairline: #28313b;
   --border-strong: #3e4b59;
+  --grid-dot: rgba(243, 245, 247, 0.22);
+  --band-inv-bg: #171d24;
+  --band-inv-surface: #1f2731;
+  --band-inv-text: #f3f5f7;
+  --band-inv-muted: #b0bac5;
+  --band-inv-border: #323e4b;
+  --band-inv-accent: #ff8e69;
   color-scheme: dark;
 }
 
@@ -102,6 +116,16 @@ html.dark {
   }
 }
 
+.band-inverted {
+  background-color: var(--band-inv-bg);
+  color: var(--band-inv-text);
+}
+
+.band-inverted-card {
+  background-color: var(--band-inv-surface);
+  border: 1px solid var(--band-inv-border);
+}
+
 .container-page {
   width: 100%;
   max-width: 1120px;
@@ -140,8 +164,8 @@ html.dark .surface-card-interactive:hover {
 
 /* Signature architectural coordinate rule */
 .mgx-grid-rule {
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
 }
 
 .skip-link {

@@ -51,8 +51,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "jobs-es",
     repoUrl: "https://github.com/MgnumX/jobs-es",
     status: {
-      en: "Verified · 16/16 pytest passed + CI",
-      es: "Verificado · 16/16 pytest aprobados + CI",
+      en: "Verified · CI",
+      es: "Verificado · CI",
     },
     statusTone: "ok",
     stack: ["Python 3.10+", "httpx", "SQLite", "HTML/JS offline", "pytest", "GitHub Actions"],
@@ -61,8 +61,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Los portales en España mezclan €/hora, sueldo mensual y bonos en una misma frase. jobs-es normaliza ofertas de 9 fuentes en SQLite y genera un reporte HTML filtrable sin conexión.",
     },
     headlineMetric: {
-      en: "16/16 offline tests passed (0.46s) · 9 registered adapters",
-      es: "16/16 tests offline aprobados (0,46 s) · 9 fuentes registradas",
+      en: "16/16 offline pytest (0.46s) · 9 registered adapters",
+      es: "16/16 pytest offline (0,46 s) · 9 fuentes registradas",
     },
     problem: {
       en: "Logistics and retail listings in Spain mix €/hour, monthly gross, annual SBA, and non-salary bonuses such as 'Plus 75 € por servicio'. Naive regex multipliers push bad matches to the top of hourly rankings.",
@@ -151,8 +151,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Captura real de Libreta mostrando insignia Beta Quillabamba, saldo S/ 0.00 y barra de comandos rápidos",
     },
     status: {
-      en: "Live PWA · 21/21 JS tests passed",
-      es: "PWA Viva · 21/21 tests JS aprobados",
+      en: "Live PWA · HTTP 200",
+      es: "PWA en vivo · HTTP 200",
     },
     statusTone: "ok",
     stack: ["Vanilla JavaScript", "HTML5 / CSS3", "PWA / Service Worker", "Client-side Storage", "Node test runner"],
@@ -161,8 +161,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Las bodegas anotan el fiado en cuadernos de papel porque los sistemas en la nube fallan sin internet. Libreta los reemplaza con comandos rápidos y datos locales en el celular.",
     },
     headlineMetric: {
-      en: "Live HTTP 200 PWA · 21/21 parser & fuzzy-match tests passed",
-      es: "PWA viva (HTTP 200) · 21/21 tests de parser y búsqueda aprobados",
+      en: "21/21 parser & fuzzy-match JS tests · zero backend",
+      es: "21/21 tests JS de parser y búsqueda · sin servidor",
     },
     problem: {
       en: "Small grocery stores ('bodegas') in Quillabamba track customer credit ('fiado') on paper that tears or slows down checkout. Cloud POS apps fail when mobile signal drops and bury quick entries behind multiple screens.",
@@ -241,8 +241,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "oniro",
     repoUrl: "https://github.com/MgnumX/oniro",
     status: {
-      en: "Verified MVP · 8/8 tests passed (API + JS)",
-      es: "MVP Verificado · 8/8 tests aprobados (API + JS)",
+      en: "Verified MVP",
+      es: "MVP verificado",
     },
     statusTone: "ok",
     stack: ["Python 3.11+", "FastAPI", "SQLite", "Vanilla JS PWA", "OpenAI-compatible LLM", "pytest / node:test"],
@@ -251,8 +251,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Los diarios en la nube exponen notas personales y fallan si el modelo tarda. oniro guarda cada sueño primero en SQLite local e interpreta en español vía Ollama o cualquier API compatible con OpenAI.",
     },
     headlineMetric: {
-      en: "5/5 FastAPI tests + 3/3 JS physics tests passed · Save-first LLM fallback",
-      es: "5/5 tests FastAPI + 3/3 tests JS aprobados · Guardado tolerante a fallos LLM",
+      en: "5/5 FastAPI + 3/3 JS tests · save-first LLM fallback",
+      es: "5/5 FastAPI + 3/3 tests JS · respaldo LLM local",
     },
     problem: {
       en: "Many AI wrappers require third-party accounts and fail to save input whenever an inference endpoint is unreachable or slow.",
@@ -329,8 +329,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "dj-ai",
     repoUrl: "https://github.com/MgnumX/dj-ai",
     status: {
-      en: "Prototype · 8/8 pure-logic tests passed",
-      es: "Prototipo · 8/8 tests de lógica aprobados",
+      en: "Prototype",
+      es: "Prototipo",
     },
     statusTone: "warn",
     stack: ["Python 3.12", "librosa", "NumPy", "SciPy", "ffmpeg (optional)", "pytest"],
@@ -339,8 +339,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Armar sets armónicos desde carpetas locales requiere horas de etiquetado manual. dj-ai analiza BPM y tonalidad en tu equipo, planifica sets en tres actos, corta segmentos y genera la mezcla.",
     },
     headlineMetric: {
-      en: "8/8 offline pytest passed (3.90s) · Atomic JSON cache · Synthetic WAV pipeline",
-      es: "8/8 pytest offline aprobados (3,90 s) · Caché JSON atómica · WAV sintéticos",
+      en: "8/8 pure-logic pytest (3.90s) · atomic JSON cache",
+      es: "8/8 pytest lógica pura (3,90 s) · caché JSON atómica",
     },
     problem: {
       en: "Turning an unorganized local audio directory into a BPM-compatible, energy-paced DJ mix manually requires repetitive tagging and brittle transition guesswork.",
@@ -419,8 +419,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "scraper-empleos",
     repoUrl: "https://github.com/MgnumX/scraper-empleos",
     status: {
-      en: "Verified · 12/12 pytest passed",
-      es: "Verificado · 12/12 pytest aprobados",
+      en: "Verified",
+      es: "Verificado",
     },
     statusTone: "ok",
     stack: ["Python 3.12", "JSON config", "HTTP Cache (24h)", "Rate limiting", "pytest"],
@@ -429,8 +429,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Los scrapers improvisados saturan portales al probar cambios y mezclan filtros en el código. scraper-empleos mueve ciudades y reglas a JSON con caché HTTP de 24 h y control de tasa por host.",
     },
     headlineMetric: {
-      en: "12/12 offline tests passed (0.36s) · 24h disk cache · JSON config",
-      es: "12/12 tests offline aprobados (0,36 s) · Caché 24 h · Config JSON",
+      en: "12/12 offline pytest (0.36s) · 24h HTTP cache · JSON config",
+      es: "12/12 pytest offline (0,36 s) · Caché 24 h · Config JSON",
     },
     problem: {
       en: "Repeatedly hitting ATS job portals while tuning scoring rules causes rate blocks, while Spanish gender-inflected titles ('Técnico/a') and messy salary strings break keyword matching.",

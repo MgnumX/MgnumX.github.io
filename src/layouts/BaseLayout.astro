@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import fontDisplayUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import fontSansUrl from "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url";
+import fontMonoUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
@@ -99,6 +102,9 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
     <meta name="google-site-verification" content="lLNZj2LnzLrxvLwGx-AYZUJh-0JupyJeoFOCzyTpE1Q" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={fontDisplayUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontSansUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontMonoUrl} crossorigin />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="es" href={esUrl} />
@@ -188,6 +194,67 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
               menuBtn.focus();
             }
           });
+        }
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const revealNodes = document.querySelectorAll("[data-reveal]");
+        const counterNodes = document.querySelectorAll("[data-count-to]");
+
+        const animateReveal = (el) => {
+          if (el.dataset.revealed === "1") return;
+          el.dataset.revealed = "1";
+          if (reducedMotion || typeof el.animate !== "function") return;
+          const rawDelay = el.style.getPropertyValue("--reveal-delay") || "0ms";
+          const delay = Number.parseInt(rawDelay, 10) || 0;
+          el.animate(
+            [
+              { opacity: 0.1, transform: "translateY(14px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 460,
+              delay,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "backwards",
+            }
+          );
+        };
+
+        const animateCounter = (el) => {
+          if (el.dataset.counted === "1") return;
+          el.dataset.counted = "1";
+          const target = Number(el.dataset.countTo || "0");
+          const suffix = el.dataset.countSuffix || "";
+          if (reducedMotion || Number.isNaN(target) || target === 0) {
+            el.textContent = `${target}${suffix}`;
+            return;
+          }
+          const duration = 650;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+
+        if (!reducedMotion && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                if (el.hasAttribute("data-reveal")) animateReveal(el);
+                if (el.hasAttribute("data-count-to")) animateCounter(el);
+                io.unobserve(el);
+              });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+          );
+          revealNodes.forEach((el) => io.observe(el));
+          counterNodes.forEach((el) => io.observe(el));
         }
       })();
     </script>

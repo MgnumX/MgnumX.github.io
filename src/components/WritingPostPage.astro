@@ -78,6 +78,10 @@ const jsonLd = [
           >
             {note.relatedRepo.name} ↗
           </a>
+          <span>·</span>
+          <span class="px-1.5 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
+            {t.draftBadge}
+          </span>
         </div>
         <h1 class="font-display font-bold text-[clamp(1.85rem,3.5vw,2.75rem)] leading-tight tracking-[-0.03em]">
           {note.title[locale]}
@@ -85,7 +89,7 @@ const jsonLd = [
         <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
           {note.summary[locale]}
         </p>
-        <p class="font-mono text-xs text-[var(--text-muted)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline">
+        <p class="font-mono text-xs text-[var(--status-warn-text)] bg-[var(--status-warn-bg)] px-3 py-2 rounded border hairline">
           {t.draftNotice}
         </p>
       </header>

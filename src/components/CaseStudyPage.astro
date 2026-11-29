@@ -126,9 +126,13 @@ const jsonLd = [
         <figure class="my-8 surface-card rounded-lg overflow-hidden">
           <img
             src={project.screenshot}
+            srcset={`${project.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${project.screenshot} 960w`}
+            sizes="(min-width: 896px) 840px, 94vw"
             alt={project.screenshotAlt?.[locale] ?? project.name}
-            width="1280"
-            height="800"
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
             class="w-full h-auto"
           />
           <figcaption class="px-4 py-2.5 font-mono text-xs text-[var(--text-muted)] border-t hairline">
