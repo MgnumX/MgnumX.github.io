@@ -144,7 +144,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
   </head>
   <body class="flex flex-col min-h-screen">
     <a href="#main-content" class="skip-link">{t.skipToContent}</a>
-    <Header locale={locale} currentPath={pathname} />
+    {Astro.slots.has("header") ? <slot name="header" /> : <Header locale={locale} currentPath={pathname} />}
     <main id="main-content" class="flex-1">
       <slot />
     </main>

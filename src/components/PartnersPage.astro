@@ -1,0 +1,400 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PartnersHeader from "./PartnersHeader.astro";
+import CopyEmailButton from "./CopyEmailButton.astro";
+import ProjectDiagram from "./ProjectDiagram.astro";
+import { PARTNERS_COPY, PARTNERS_EMAIL } from "../data/partners";
+import { localePath, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = PARTNERS_COPY[locale];
+const pageUrl = `https://mgnumx.github.io${localePath(locale, "/partners/")}`;
+const mailto = (subject: string) =>
+  `mailto:${PARTNERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+const offers = t.pricing.plans.map((plan, index) =>
+  index === 2
+    ? {
+        "@type": "Offer",
+        name: plan.name,
+        priceCurrency: "USD",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: "500",
+          priceCurrency: "USD",
+        },
+      }
+    : {
+        "@type": "Offer",
+        name: plan.name,
+        price: index === 0 ? "250" : "450",
+        priceCurrency: "USD",
+      }
+);
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: t.meta.title,
+    description: t.meta.description,
+    inLanguage: locale,
+    isPartOf: { "@id": "https://mgnumx.github.io/#website" },
+  },
+  {
+    "@type": "Service",
+    name: t.hero.h1,
+    serviceType: "White-label web development",
+    provider: { "@id": "https://mgnumx.github.io/#person" },
+    areaServed: ["United States", "Latin America"],
+    offers,
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: t.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.title}
+  description={t.meta.description}
+  jsonLd={jsonLd}
+>
+  <PartnersHeader slot="header" locale={locale} currentPath={Astro.url.pathname} />
+
+  <section class="flex min-h-[calc(100svh-4rem)] items-center border-b hairline py-10 sm:py-14">
+    <div class="container-page grid w-full items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="space-y-5 lg:col-span-7">
+        <h1 class="max-w-[15ch] font-display text-[clamp(2.15rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+          {t.hero.h1}
+        </h1>
+        <p class="max-w-[58ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          {t.hero.lead}
+        </p>
+        <p class="font-mono text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+          {t.hero.prices}
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={mailto(t.contact.subject)}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            {t.hero.ctaPrimary}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#tarifas"
+            class="inline-flex min-h-12 items-center justify-center rounded border hairline bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            {t.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5" aria-label={t.hero.docketTitle}>
+        <div class="surface-card rounded-xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3 border-b hairline pb-3">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              {t.hero.docketTitle}
+            </span>
+            <span class="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--accent)]">
+              48 h
+            </span>
+          </div>
+          <dl>
+            {
+              t.hero.docket.map(([label, value], index) => (
+                <div
+                  class:list={[
+                    "flex items-baseline justify-between gap-4 py-3",
+                    index < t.hero.docket.length - 1 && "border-b hairline",
+                  ]}
+                >
+                  <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                    {label}
+                  </dt>
+                  <dd class="text-right text-sm font-medium text-[var(--text-primary)]">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-4 border-t hairline pt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+            {t.hero.note}
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tarifas" class="scroll-mt-20 border-b hairline py-14 sm:py-20">
+    <div class="container-page">
+      <div class="max-w-[62ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em]">
+          {t.pricing.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.pricing.lead}</p>
+      </div>
+
+      <div class="mt-10 grid border-y hairline md:grid-cols-3">
+        {
+          t.pricing.plans.map((plan, index) => (
+            <div
+              class:list={[
+                "flex flex-col gap-5 p-5 sm:p-6 lg:p-7",
+                index > 0 && "border-t hairline md:border-l md:border-t-0",
+              ]}
+            >
+              <div class="min-h-[3rem] space-y-1">
+                <h3 class="font-display text-base font-bold lg:text-lg">{plan.name}</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  {plan.qualifier}
+                </p>
+              </div>
+              <p class="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums lg:text-4xl">
+                {plan.price}
+              </p>
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{plan.forWho}</p>
+              <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+                {plan.includes.map((item) => (
+                  <li class="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={mailto(`${t.contact.subject} — ${plan.name}`)}
+                class="link-arrow-shift mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+              >
+                {plan.cta}
+                <span aria-hidden="true" class="arrow-glyph">→</span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-5 max-w-[75ch] text-xs leading-relaxed text-[var(--text-muted)]">
+        {t.pricing.note}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b hairline py-14 sm:py-20">
+    <div class="container-page">
+      <div class="max-w-[58ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em]">
+          {t.process.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.process.lead}</p>
+      </div>
+
+      <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          t.process.steps.map((step, index) => (
+            <li class:list={["border-t-2 pt-4", index === 0 ? "border-[var(--accent)]" : "border-[var(--border-hairline)]"]}>
+              <span class="font-mono text-xs font-semibold text-[var(--accent)]">
+                0{index + 1}
+              </span>
+              <h3 class="mt-2 font-display text-lg font-bold">{step.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="trabajo" class="scroll-mt-20 border-b hairline py-14 sm:py-20">
+    <div class="container-page">
+      <div class="max-w-[64ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em]">
+          {t.work.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.work.lead}</p>
+      </div>
+
+      <div class="mt-10 space-y-14 sm:space-y-16">
+        {
+          t.work.items.map((item, index) => (
+            <article class="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+              <div class:list={["lg:col-span-7", index % 2 === 1 && "lg:order-2"]}>
+                {item.kind === "image" ? (
+                  <a
+                    href={localePath(locale, item.caseHref)}
+                    class="group block overflow-hidden rounded-xl border hairline"
+                  >
+                    <img
+                      src={item.image}
+                      srcset={`${item.imageSmall} 480w, ${item.image} 960w`}
+                      sizes="(min-width: 1024px) 620px, 100vw"
+                      width="960"
+                      height="600"
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </a>
+                ) : (
+                  <ProjectDiagram diagramKey="jobs-es" locale={locale} />
+                )}
+              </div>
+
+              <div class:list={["space-y-3 lg:col-span-5", index % 2 === 1 && "lg:order-1"]}>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+                  {item.tag}
+                </p>
+                <h3 class="font-display text-2xl font-bold tracking-[-0.02em]">{item.name}</h3>
+                <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-semibold">
+                  <a
+                    href={localePath(locale, item.caseHref)}
+                    class="link-arrow-shift inline-flex items-center gap-2 text-[var(--accent)] hover:underline"
+                  >
+                    {item.caseLabel}
+                    <span aria-hidden="true" class="arrow-glyph">→</span>
+                  </a>
+                  <a
+                    href={item.liveHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[var(--text-primary)] hover:text-[var(--accent)]"
+                  >
+                    {item.liveLabel}
+                    <span aria-hidden="true" class="font-mono text-xs">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <a
+        href={localePath(locale, "/work/")}
+        class="link-arrow-shift mt-10 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+      >
+        {locale === "en" ? "See the full portfolio" : "Ver el portafolio completo"}
+        <span aria-hidden="true" class="arrow-glyph">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="brief" class="scroll-mt-20 band-inverted border-b border-[var(--band-inv-border)] py-14 sm:py-20">
+    <div class="container-page grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div class="space-y-3 lg:col-span-7">
+        <h2 class="max-w-[24ch] font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em] text-[var(--band-inv-text)]">
+          {t.brief.heading}
+        </h2>
+        <p class="max-w-[58ch] text-[var(--band-inv-muted)]">{t.brief.lead}</p>
+      </div>
+      <div class="space-y-3 lg:col-span-5">
+        <a
+          href={locale === "en" ? "/briefs/mgnumx-white-label-brief-en.md" : "/briefs/mgnumx-white-label-brief-es.md"}
+          download
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          {t.brief.cta}
+          <span aria-hidden="true">↓</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--band-inv-muted)]">
+          {t.brief.fileMeta}
+        </p>
+        <p class="text-sm text-[var(--band-inv-muted)]">
+          <a href={t.brief.altHref} class="underline underline-offset-4 hover:text-[var(--band-inv-text)]">
+            {t.brief.altCta}
+          </a>
+        </p>
+        <p class="text-xs leading-relaxed text-[var(--band-inv-muted)]">{t.brief.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-20 border-b hairline py-14 sm:py-20">
+    <div class="container-page grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em] lg:sticky lg:top-24">
+          {t.faq.heading}
+        </h2>
+      </div>
+      <dl class="border-t hairline lg:col-span-8">
+        {
+          t.faq.items.map((item) => (
+            <div class="border-b hairline py-5">
+              <dt class="font-display text-lg font-bold">{item.q}</dt>
+              <dd class="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.a}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" class="scroll-mt-20 py-16 sm:py-24">
+    <div class="container-page">
+      <div class="surface-card grid gap-8 rounded-xl p-6 sm:p-10 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-7">
+          <h2 class="max-w-[20ch] font-display text-[clamp(1.75rem,3.5vw,2.7rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+            {t.contact.heading}
+          </h2>
+          <p class="max-w-[56ch] text-[var(--text-secondary)]">{t.contact.lead}</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={mailto(t.contact.subject)}
+              class="inline-flex min-h-12 items-center justify-center rounded bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              {t.contact.button}
+            </a>
+            <CopyEmailButton copyLabel={t.contact.copyLabel} copiedLabel={t.contact.copiedLabel} />
+          </div>
+        </div>
+
+        <div class="border-t hairline pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <h3 class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            {t.contact.checklistTitle}
+          </h3>
+          <ul class="mt-4 space-y-3">
+            {
+              t.contact.checklist.map((item, index) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent)]">
+                    0{index + 1}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  section p {
+    text-wrap: pretty;
+  }
+
+  section h1,
+  section h2,
+  section h3 {
+    text-wrap: balance;
+  }
+</style>

@@ -16,6 +16,11 @@
 - [dj-ai](https://mgnumx.github.io/work/dj-ai/): Local audio analysis (BPM, Camelot key) and 3-act DJ set planner verified on synthetic WAVs (8/8 pure-logic pytest tests passing, https://github.com/MgnumX/dj-ai).
 - [scraper-empleos](https://mgnumx.github.io/work/scraper-empleos/): Config-driven ATS scraper with 24h HTTP disk cache, rate limiting, and 12/12 passing pytest tests (https://github.com/MgnumX/scraper-empleos).
 
+## For Agencies (White-Label)
+
+- [Agency partnerships (EN)](https://mgnumx.github.io/partners/): White-label landing pages from US$250, professional websites from US$450 and custom automations from US$500, delivered under the agency's brand with a free project brief.
+- [Agencias (ES)](https://mgnumx.github.io/es/partners/): Landings en marca blanca desde US$250, webs profesionales desde US$450 y automatizaciones desde US$500, con entrega bajo la marca de la agencia y brief gratuito.
+
 ## Engineering Notes & Feeds
 
 - [English RSS](https://mgnumx.github.io/rss.xml)
