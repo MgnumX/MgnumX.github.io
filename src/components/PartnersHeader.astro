@@ -1,0 +1,48 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { alternateLocalePath, localePath, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const switchHref = alternateLocalePath(currentPath, locale === "en" ? "es" : "en");
+const labels =
+  locale === "en"
+    ? { nav: "Partner navigation", home: "MgnumX — Home", rates: "Rates", work: "Work", brief: "Brief", contact: "Contact", switchLang: "Ver en español" }
+    : { nav: "Navegación para agencias", home: "MgnumX — Inicio", rates: "Tarifas", work: "Trabajo", brief: "Brief", contact: "Contacto", switchLang: "View in English" };
+---
+
+<header class="sticky top-0 z-40 border-b hairline bg-[var(--bg-canvas)]">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href={localePath(locale, "/")} aria-label={labels.home} class="rounded py-1 focus-visible:outline-none">
+      <BrandMark />
+    </a>
+
+    <nav aria-label={labels.nav} class="hidden sm:flex items-center gap-1">
+      <a href="#tarifas" class="px-3 py-3 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">{labels.rates}</a>
+      <a href="#trabajo" class="px-3 py-3 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">{labels.work}</a>
+      <a href="#brief" class="px-3 py-3 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">{labels.brief}</a>
+      <a href="#contacto" class="px-3 py-3 rounded text-sm font-semibold text-[var(--accent)] transition-colors">{labels.contact}</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="#tarifas"
+        class="inline-flex min-h-11 items-center rounded px-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)] sm:hidden"
+      >
+        {labels.rates}
+      </a>
+      <a
+        href={switchHref}
+        aria-label={labels.switchLang}
+        title={labels.switchLang}
+        class="inline-flex h-11 min-w-11 items-center justify-center rounded border hairline bg-[var(--bg-surface)] px-2.5 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        {locale === "en" ? "ES" : "EN"}
+      </a>
+    </div>
+  </div>
+</header>

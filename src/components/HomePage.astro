@@ -169,7 +169,26 @@ const thesisQuote =
     </div>
   </section>
 
-  {/* RESPONSIVE ORDER WRAPPER: On < lg mobile, Flagship Work appears FIRST directly under the hero; Audience paths follow. On desktop lg+, Dual Audience Paths lead into Work. */}
+  {/* WHITE-LABEL ROUTE FOR AGENCIES */}
+  <section class="border-b hairline bg-[var(--bg-subtle)]/40">
+    <div class="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p class="text-sm text-[var(--text-secondary)]">
+        {
+          locale === "en"
+            ? "Work at an agency? White-label development delivered under your brand."
+            : "¿Trabajás en una agencia? Desarrollo white-label con entrega bajo tu marca."
+        }
+      </p>
+      <a
+        href={localePath(locale, "/partners/")}
+        class="link-arrow-shift inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+      >
+        {locale === "en" ? "See agency rates" : "Ver tarifas para agencias"}
+        <span aria-hidden="true" class="arrow-glyph">→</span>
+      </a>
+    </div>
+  </section>
+
   <div class="flex flex-col">
     {/* DUAL CONVERSION PATHS (RECRUITER vs CLIENT) */}
     <section

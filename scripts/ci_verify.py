@@ -13,6 +13,8 @@ BASE_URL = "http://127.0.0.1:4321"
 ROUTES = [
     "/",
     "/es/",
+    "/partners/",
+    "/es/partners/",
     "/work/",
     "/es/work/",
     "/work/jobs-es/",
@@ -121,6 +123,38 @@ def main():
                     ov = page.evaluate("() => document.documentElement.scrollWidth > document.documentElement.clientWidth")
                     if ov:
                         failures.append(f"Horizontal overflow on {route} at {label}px")
+
+            # White-label landing content gates
+            partner_routes = {
+                "/partners/": ("en", "/briefs/mgnumx-white-label-brief-en.md"),
+                "/es/partners/": ("es", "/briefs/mgnumx-white-label-brief-es.md"),
+            }
+            for route, (lang, brief) in partner_routes.items():
+                page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                main_text = page.locator("main").inner_text()
+                for price in ("US$250", "US$450", "US$500"):
+                    if price not in main_text:
+                        failures.append(f"{route} is missing price {price}")
+                if "juane.morillo@outlook.com" not in page.content():
+                    failures.append(f"{route} is missing the email CTA")
+                if "wa.me" in page.content():
+                    failures.append(f"{route} still links to WhatsApp")
+                if page.get_attribute("html", "lang") != lang:
+                    failures.append(f"{route} has the wrong lang attribute")
+                if page.locator(f'a[href="{brief}"][download]').count() != 1:
+                    failures.append(f"{route} is missing its downloadable brief")
+                if page.locator('link[rel="alternate"][hreflang="es"]').count() != 1:
+                    failures.append(f"{route} is missing the Spanish hreflang")
+                canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
+                if not canonical.endswith(route):
+                    failures.append(f"{route} has the wrong canonical: {canonical}")
+
+            # Verify the partner language switch
+            page.goto(f"{BASE_URL}/partners/", wait_until="networkidle")
+            page.click('header a[href="/es/partners/"]')
+            page.wait_for_load_state("networkidle")
+            if not page.url.endswith("/es/partners/"):
+                failures.append("Language switch failed on /partners/ -> /es/partners/")
 
             # Verify interactive theme & language switches
             page.set_viewport_size({"width": 1280, "height": 800})
