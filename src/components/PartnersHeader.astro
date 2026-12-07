@@ -15,8 +15,11 @@ const labels =
     : { nav: "Navegación para agencias", home: "MgnumX — Inicio", rates: "Tarifas", work: "Trabajo", brief: "Brief", contact: "Contacto", switchLang: "View in English" };
 ---
 
-<header class="sticky top-0 z-40 border-b hairline bg-[var(--bg-canvas)]">
-  <div class="container-page flex h-16 items-center justify-between gap-4">
+<header
+  class="partners-header sticky top-0 z-40 border-b hairline bg-[var(--bg-canvas)]"
+  style="--bg-canvas:#111418;--bg-surface:#1a2027;--text-primary:#f3f5f7;--text-secondary:#aab4bf;--text-muted:#8f9ba8;--border-hairline:#232b34;--border-strong:#3a4552;--accent:#f2744b;color-scheme:dark;"
+>
+  <div class="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-4 px-[clamp(1rem,3vw,2rem)]">
     <a href={localePath(locale, "/")} aria-label={labels.home} class="rounded py-1 focus-visible:outline-none">
       <BrandMark />
     </a>
