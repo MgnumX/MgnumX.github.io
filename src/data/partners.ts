@@ -341,7 +341,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "¿Cómo se maneja la confidencialidad?",
-          a: "El trabajo y los materiales se tratan como confidenciales. No público el proyecto ni menciono a tu cliente sin permiso.",
+          a: "El trabajo y los materiales se tratan como confidenciales. No publico el proyecto ni menciono a tu cliente sin permiso.",
         },
         {
           q: "¿Qué cubre la garantía de 48 horas?",

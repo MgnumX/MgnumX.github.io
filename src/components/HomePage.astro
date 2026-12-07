@@ -10,6 +10,7 @@ import {
 } from "../data/projects";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -20,12 +21,36 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Juan Emilio Morillo Sánchez (MgnumX) — Python Automation & Independent Developer"
-    : "Juan Emilio Morillo Sánchez (MgnumX) — Automatización en Python y Desarrollador";
+    ? "Python Automation, Data & Web Developer | MgnumX"
+    : "Desarrollador Python, Automatización y Web | MgnumX";
 const description =
   locale === "en"
-    ? "Portfolio of Juan Emilio Morillo Sánchez (MgnumX): Python scrapers with regression guardrails, offline-first PWAs, FastAPI + LLM workflows, and 65 verified tests."
-    : "Portafolio de Juan Emilio Morillo Sánchez (MgnumX): scrapers en Python con pruebas de regresión, PWAs sin conexión, FastAPI con LLM local y 65 tests verificados.";
+    ? "Independent software developer Juan Emilio Morillo Sánchez (MgnumX). Python scrapers, offline PWAs, FastAPI + local LLMs, and white-label web builds."
+    : "Portafolio de Juan Emilio Morillo Sánchez (MgnumX): scrapers en Python, PWAs offline, FastAPI con LLM local y desarrollo web en marca blanca.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const jsonLd = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": PERSON_ID },
+  },
+  {
+    "@type": "ItemList",
+    name: t.featuredHeading,
+    itemListElement: FEATURED_PROJECTS.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.name,
+      url: absoluteUrl(localePath(locale, `/work/${project.slug}/`)),
+    })),
+  },
+];
 
 const flagshipProjects = FEATURED_PROJECTS.slice(0, 2);
 const compactFeatured = FEATURED_PROJECTS.slice(2);
@@ -52,7 +77,7 @@ const thesisQuote =
     : "«SQLite local antes que dependencia en la nube, tests offline antes de desplegar y límites claros sobre lo que falta.»";
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   {/* HERO SECTION — Immediate author recognition */}
   <section class="border-b hairline py-6 sm:py-12 lg:py-16">
     <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
@@ -564,8 +589,8 @@ const thesisQuote =
                     srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
                     sizes="(min-width: 768px) 320px, 92vw"
                     alt={item.screenshotAlt?.[locale] ?? item.name}
-                    width="960"
-                    height="600"
+                    width={item.screenshotWidth ?? 960}
+                    height={item.screenshotHeight ?? 600}
                     loading="lazy"
                     decoding="async"
                     class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
@@ -685,7 +710,7 @@ const thesisQuote =
                     <time datetime={note.date}>{note.date}</time>
                     <span>·</span>
                     <span>{note.relatedRepo.name}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
+                    <span class="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
                       {t.draftBadge}
                     </span>
                   </div>

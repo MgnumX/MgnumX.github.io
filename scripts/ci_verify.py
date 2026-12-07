@@ -1,34 +1,57 @@
+import json
 import os
+import re
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "http://127.0.0.1:4321"
+SITE_URL = "https://mgnumx.github.io"
+PERSON_ID = f"{SITE_URL}/#person"
+WEBSITE_ID = f"{SITE_URL}/#website"
 
 ROUTES = [
     "/",
-    "/es/",
-    "/partners/",
-    "/es/partners/",
     "/work/",
-    "/es/work/",
     "/work/jobs-es/",
     "/work/libreta-barrio-fiado/",
     "/work/oniro/",
+    "/work/dj-ai/",
+    "/work/scraper-empleos/",
     "/lab/",
     "/about/",
-    "/es/about/",
     "/writing/",
+    "/writing/salary-guardrails-in-spanish-job-scrapers/",
+    "/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/",
+    "/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
     "/contact/",
+    "/partners/",
+    "/es/",
+    "/es/work/",
+    "/es/work/jobs-es/",
+    "/es/work/libreta-barrio-fiado/",
+    "/es/work/oniro/",
+    "/es/work/dj-ai/",
+    "/es/work/scraper-empleos/",
+    "/es/lab/",
+    "/es/about/",
+    "/es/writing/",
+    "/es/writing/salary-guardrails-in-spanish-job-scrapers/",
+    "/es/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/",
+    "/es/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
+    "/es/contact/",
+    "/es/partners/",
 ]
 
 VIEWPORTS = [
     ("390", 390, 844),
+    ("768", 768, 1024),
     ("1440", 1440, 900),
 ]
 
@@ -44,6 +67,22 @@ def wait_server():
     raise RuntimeError("Astro preview server did not start on :4321")
 
 
+def collect_id_refs(obj, is_graph_root_node=False):
+    refs = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if is_graph_root_node and k == "@id":
+                continue
+            if k == "@id" and isinstance(v, str) and v.startswith(f"{SITE_URL}/"):
+                refs.append(v)
+            else:
+                refs.extend(collect_id_refs(v, False))
+    elif isinstance(obj, list):
+        for item in obj:
+            refs.extend(collect_id_refs(item, False))
+    return refs
+
+
 def main():
     proc = subprocess.Popen(
         ["npx", "astro", "preview", "--host", "127.0.0.1", "--port", "4321"],
@@ -55,13 +94,64 @@ def main():
     try:
         wait_server()
 
-        # 1. Verify 404 handling
+        # 1. Verify 404 handling & dist/404.html SEO hygiene
         try:
             urllib.request.urlopen(f"{BASE_URL}/definitely-missing-page-check/")
             failures.append("Expected 404 on missing route, got 200")
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 failures.append(f"Expected 404, got HTTP {e.code}")
+
+        dist_404 = ROOT / "dist" / "404.html"
+        if not dist_404.exists():
+            failures.append("Missing dist/404.html")
+        else:
+            html_404 = dist_404.read_text(encoding="utf-8")
+            if "noindex, nofollow" not in html_404:
+                failures.append("dist/404.html missing 'noindex, nofollow'")
+            if 'rel="canonical"' in html_404 or "hreflang=" in html_404:
+                failures.append("dist/404.html must not emit canonical or hreflang tags")
+
+        # 2. Verify discovery endpoints & XML sitemap
+        for endpoint in ("/robots.txt", "/llms.txt", "/rss.xml", "/es/rss.xml", "/sitemap-index.xml", "/sitemap-0.xml"):
+            try:
+                resp = urllib.request.urlopen(f"{BASE_URL}{endpoint}", timeout=5)
+                if resp.status != 200:
+                    failures.append(f"Endpoint {endpoint} returned {resp.status}")
+            except Exception as ex:
+                failures.append(f"Endpoint {endpoint} failed: {ex}")
+
+        try:
+            sm_bytes = urllib.request.urlopen(f"{BASE_URL}/sitemap-0.xml", timeout=5).read()
+            sm_root = ET.fromstring(sm_bytes)
+            ns = {
+                "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                "xhtml": "http://www.w3.org/1999/xhtml",
+            }
+            url_elems = sm_root.findall("sm:url", ns)
+            expected_urls = {f"{SITE_URL}{r}" for r in ROUTES}
+            found_urls = set()
+            for url_el in url_elems:
+                loc = url_el.findtext("sm:loc", default="", namespaces=ns)
+                found_urls.add(loc)
+                if "404" in loc:
+                    failures.append(f"Sitemap must not contain 404 URL: {loc}")
+                lastmod = url_el.findtext("sm:lastmod", default="", namespaces=ns)
+                if not lastmod:
+                    failures.append(f"Sitemap <url> missing <lastmod>: {loc}")
+                alt_langs = {
+                    link.attrib.get("hreflang")
+                    for link in url_el.findall("xhtml:link", ns)
+                }
+                for req_lang in ("en", "es", "x-default"):
+                    if req_lang not in alt_langs:
+                        failures.append(f"Sitemap <url> {loc} missing xhtml:link hreflang='{req_lang}'")
+            if found_urls != expected_urls:
+                missing = sorted(expected_urls - found_urls)
+                extra = sorted(found_urls - expected_urls)
+                failures.append(f"Sitemap URL mismatch: missing={missing}, extra={extra}")
+        except Exception as ex:
+            failures.append(f"Failed parsing /sitemap-0.xml: {ex}")
 
         chrome_bin = "/usr/bin/google-chrome-stable"
         launch_opts = {"headless": True, "args": ["--no-sandbox", "--disable-gpu"]}
@@ -79,32 +169,135 @@ def main():
             page.on("pageerror", lambda e: page_errors.append(str(e)))
 
             checked_internal = set()
+            seen_titles = {}
+            seen_descriptions = {}
+
             for route in ROUTES:
                 console_errors.clear()
                 page_errors.clear()
+                page.set_viewport_size({"width": 1440, "height": 900})
                 resp = page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
                 if not resp or resp.status != 200:
                     failures.append(f"{route} returned {resp.status if resp else 'None'}")
 
-                # Basic accessibility & DOM invariants
+                # Accessibility, DOM, and SEO metadata invariants
                 checks = page.evaluate("""() => {
                     const main = document.querySelector('main');
-                    const h1 = document.querySelector('h1');
+                    const h1s = document.querySelectorAll('h1');
                     const skip = document.querySelector('a.skip-link');
                     const lang = document.documentElement.getAttribute('lang');
                     const deadHash = Array.from(document.querySelectorAll('a')).filter(a => a.getAttribute('href') === '#').length;
                     const missingAlt = Array.from(document.querySelectorAll('img')).filter(i => !i.hasAttribute('alt')).length;
                     const badTarget = Array.from(document.querySelectorAll('a[target="_blank"]')).filter(a => !(a.getAttribute('rel') || '').includes('noopener')).length;
                     const internalHrefs = Array.from(document.querySelectorAll('a[href^="/"]')).map(a => a.getAttribute('href'));
-                    return { main: !!main, h1: !!h1, skip: !!skip, lang, deadHash, missingAlt, badTarget, internalHrefs };
+
+                    const metaContent = (sel) => document.querySelector(sel)?.getAttribute('content') || '';
+                    const linkHref = (sel) => document.querySelector(sel)?.getAttribute('href') || '';
+                    const hreflangs = {};
+                    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => {
+                        hreflangs[el.getAttribute('hreflang')] = el.getAttribute('href') || '';
+                    });
+                    const ldScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => s.textContent || '');
+
+                    return {
+                        main: !!main,
+                        h1Count: h1s.length,
+                        skip: !!skip,
+                        lang,
+                        deadHash,
+                        missingAlt,
+                        badTarget,
+                        internalHrefs,
+                        title: document.title.trim(),
+                        description: metaContent('meta[name="description"]').trim(),
+                        robots: metaContent('meta[name="robots"]').toLowerCase(),
+                        contentLanguage: metaContent('meta[http-equiv="content-language"]'),
+                        canonical: linkHref('link[rel="canonical"]'),
+                        hreflangs,
+                        og: {
+                            site_name: metaContent('meta[property="og:site_name"]'),
+                            title: metaContent('meta[property="og:title"]'),
+                            description: metaContent('meta[property="og:description"]'),
+                            url: metaContent('meta[property="og:url"]'),
+                            image: metaContent('meta[property="og:image"]'),
+                            image_width: metaContent('meta[property="og:image:width"]'),
+                            image_height: metaContent('meta[property="og:image:height"]'),
+                            locale: metaContent('meta[property="og:locale"]'),
+                            locale_alternate: metaContent('meta[property="og:locale:alternate"]'),
+                        },
+                        twitterCard: metaContent('meta[name="twitter:card"]'),
+                        ldScripts,
+                    };
                 }""")
 
-                if not checks["main"] or not checks["h1"] or not checks["skip"] or not checks["lang"]:
-                    failures.append(f"A11y landmark check failed on {route}: {checks}")
+                if not checks["main"] or checks["h1Count"] != 1 or not checks["skip"] or not checks["lang"]:
+                    failures.append(f"A11y landmark/H1 check failed on {route}: main={checks['main']} h1Count={checks['h1Count']} skip={checks['skip']} lang={checks['lang']}")
                 if checks["deadHash"] > 0 or checks["missingAlt"] > 0 or checks["badTarget"] > 0:
-                    failures.append(f"DOM check failed on {route}: {checks}")
+                    failures.append(f"DOM check failed on {route}: deadHash={checks['deadHash']} missingAlt={checks['missingAlt']} badTarget={checks['badTarget']}")
                 if console_errors or page_errors:
                     failures.append(f"Runtime errors on {route}: {console_errors} {page_errors}")
+
+                # Title & description uniqueness + length gates
+                title = checks["title"]
+                desc = checks["description"]
+                if not (35 <= len(title) <= 60):
+                    failures.append(f"{route} title length {len(title)} out of [35, 60]: {title!r}")
+                if title in seen_titles:
+                    failures.append(f"Duplicate title between {seen_titles[title]} and {route}: {title!r}")
+                seen_titles[title] = route
+
+                if not (120 <= len(desc) <= 160):
+                    failures.append(f"{route} description length {len(desc)} out of [120, 160]: {desc!r}")
+                if desc in seen_descriptions:
+                    failures.append(f"Duplicate description between {seen_descriptions[desc]} and {route}: {desc!r}")
+                seen_descriptions[desc] = route
+
+                # Canonical, hreflang, content-language, robots, OG/Twitter
+                expected_canonical = f"{SITE_URL}{route}"
+                if checks["canonical"] != expected_canonical:
+                    failures.append(f"{route} canonical={checks['canonical']!r} expected={expected_canonical!r}")
+
+                expected_en_path = route[3:] if route.startswith("/es/") else route
+                expected_es_path = "/es/" if expected_en_path == "/" else f"/es{expected_en_path}"
+                hl = checks["hreflangs"]
+                if (
+                    hl.get("en") != f"{SITE_URL}{expected_en_path}"
+                    or hl.get("es") != f"{SITE_URL}{expected_es_path}"
+                    or hl.get("x-default") != hl.get("en")
+                ):
+                    failures.append(f"{route} hreflang mismatch: {hl}")
+
+                if checks["contentLanguage"] != checks["lang"]:
+                    failures.append(f"{route} content-language={checks['contentLanguage']!r} != html lang={checks['lang']!r}")
+                if "index" not in checks["robots"] or "follow" not in checks["robots"]:
+                    failures.append(f"{route} robots meta invalid: {checks['robots']!r}")
+
+                for og_key, og_val in checks["og"].items():
+                    if not og_val:
+                        failures.append(f"{route} missing og:{og_key}")
+                if not checks["twitterCard"]:
+                    failures.append(f"{route} missing twitter:card")
+
+                # JSON-LD @graph checks
+                if len(checks["ldScripts"]) != 1:
+                    failures.append(f"{route} expected 1 JSON-LD script, found {len(checks['ldScripts'])}")
+                else:
+                    try:
+                        ld = json.loads(checks["ldScripts"][0])
+                        graph = ld.get("@graph", [])
+                        defined_ids = {n.get("@id") for n in graph if isinstance(n, dict) and n.get("@id")}
+                        if PERSON_ID not in defined_ids or WEBSITE_ID not in defined_ids:
+                            failures.append(f"{route} JSON-LD missing #person or #website: {defined_ids}")
+                        for node in graph:
+                            for ref_id in collect_id_refs(node, True):
+                                if ref_id not in defined_ids:
+                                    failures.append(f"{route} dangling JSON-LD @id reference: {ref_id}")
+                        if route not in ("/", "/es/"):
+                            types = {n.get("@type") for n in graph if isinstance(n, dict)}
+                            if "BreadcrumbList" not in types:
+                                failures.append(f"{route} missing BreadcrumbList in JSON-LD")
+                    except Exception as ex:
+                        failures.append(f"{route} invalid JSON-LD: {ex}")
 
                 for href in checks["internalHrefs"]:
                     clean = href.split("#")[0]
@@ -180,7 +373,7 @@ def main():
         for f in failures:
             print(" -", f)
         sys.exit(1)
-    print(f"CI_VERIFY_OK: {len(ROUTES)} routes, all links, a11y landmarks, responsive checks, theme & i18n passed.")
+    print(f"CI_VERIFY_OK: {len(ROUTES)} routes, SEO metadata, JSON-LD @graph, sitemap, all links, a11y landmarks, responsive checks, theme & i18n passed.")
 
 
 if __name__ == "__main__":

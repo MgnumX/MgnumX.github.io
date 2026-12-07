@@ -11,8 +11,8 @@ const { locale, currentPath } = Astro.props;
 const switchHref = alternateLocalePath(currentPath, locale === "en" ? "es" : "en");
 const labels =
   locale === "en"
-    ? { nav: "Partner navigation", home: "MgnumX — Home", rates: "Rates", work: "Work", brief: "Brief", contact: "Contact", switchLang: "Ver en español" }
-    : { nav: "Navegación para agencias", home: "MgnumX — Inicio", rates: "Tarifas", work: "Trabajo", brief: "Brief", contact: "Contacto", switchLang: "View in English" };
+    ? { nav: "Partner navigation", home: "MgnumX — Home", rates: "Rates", work: "Work", brief: "Brief", contact: "Contact", switchLang: "ES — Ver en español" }
+    : { nav: "Navegación para agencias", home: "MgnumX — Inicio", rates: "Tarifas", work: "Trabajo", brief: "Brief", contact: "Contacto", switchLang: "EN — View in English" };
 ---
 
 <header

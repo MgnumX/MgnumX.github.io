@@ -9,42 +9,63 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
+const rssHref = locale === "es" ? "/es/rss.xml" : "/rss.xml";
+const altLocaleHref = locale === "es" ? "/" : "/es/";
+const altLocaleLabel = locale === "es" ? "English" : "Español";
+const navItems = t.nav.filter((item) => item.key !== "home");
 ---
 
 <footer class="border-t hairline mt-20 py-10 bg-[var(--bg-surface)]">
-  <div class="container-page flex flex-col md:flex-row md:items-center justify-between gap-6">
-    <div class="space-y-2">
-      <BrandMark showTagline />
-      <p class="text-sm text-[var(--text-secondary)] max-w-md">
-        {t.footerNote}
-      </p>
-    </div>
+  <div class="container-page space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <BrandMark showTagline />
+        <p class="text-sm text-[var(--text-secondary)] max-w-md">
+          {t.footerNote}
+        </p>
+      </div>
 
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-sm">
-      <a
-        href={AUTHOR_PROFILE.links.mailto}
-        class="font-mono text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
-      >
-        {AUTHOR_PROFILE.email}
-      </a>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-sm">
         <a
-          href={AUTHOR_PROFILE.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+          href={AUTHOR_PROFILE.links.mailto}
+          class="font-mono text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
         >
-          GitHub
+          {AUTHOR_PROFILE.email}
         </a>
-        <a
-          href={AUTHOR_PROFILE.links.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
-        >
-          LinkedIn
-        </a>
+        <div class="flex items-center gap-4">
+          <a
+            href={AUTHOR_PROFILE.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+          >
+            GitHub
+          </a>
+          <a
+            href={AUTHOR_PROFILE.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
+          >
+            LinkedIn
+          </a>
+        </div>
       </div>
     </div>
+
+    <nav
+      aria-label={locale === "en" ? "Footer navigation" : "Navegación del pie"}
+      class="pt-5 border-t hairline flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[var(--text-secondary)]"
+    >
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="hover:text-[var(--accent)] transition-colors">
+            {item.label}
+          </a>
+        ))
+      }
+      <a href={rssHref} class="hover:text-[var(--accent)] transition-colors">RSS</a>
+      <a href={altLocaleHref} class="hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>
+    </nav>
   </div>
 </footer>

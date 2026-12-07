@@ -23,7 +23,12 @@
 
 ## Engineering Notes & Feeds
 
+- [Why Salary Parsing Needs Regression Guardrails, Not Just Regex](https://mgnumx.github.io/writing/salary-guardrails-in-spanish-job-scrapers/): Normalizing hourly, monthly, and bonus figures across 9 Spanish job boards with MAX_HOURLY guardrails and 16 offline pytest tests.
+- [Save First, Interpret Second: Resilient Local LLMs in Oniro](https://mgnumx.github.io/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/): Persisting entries in SQLite prior to Ollama/OpenAI inference and excluding /api from Service Worker caching.
+- [Atomic JSON Caches & Honest Verification Boundaries in dj-ai](https://mgnumx.github.io/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/): Validating audio feature caches via file size + mtime_ns with atomic JSON writes and explicit synthetic WAV boundaries.
+- [All Case Studies & Data Projects](https://mgnumx.github.io/work/)
 - [English RSS](https://mgnumx.github.io/rss.xml)
 - [Spanish RSS](https://mgnumx.github.io/es/rss.xml)
 - [About & Verified Capabilities](https://mgnumx.github.io/about/)
 - [Lab & Data Analytics](https://mgnumx.github.io/lab/)
+- [Direct Contact](https://mgnumx.github.io/contact/)

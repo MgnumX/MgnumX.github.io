@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ANALYTICS_PROJECTS, LAB_PROJECTS } from "../data/projects";
-import { UI_COPY, type Locale } from "../data/i18n";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -12,15 +13,33 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Lab — Experiments, QA & Data Sandboxes | MgnumX"
-    : "Lab — Experimentos, QA y Prototipos | MgnumX";
+    ? "Playwright E2E QA, BI Dashboards & Web Audio Lab | MgnumX"
+    : "Lab: Pruebas E2E Playwright, BI y Audio Web | MgnumX";
 const description =
   locale === "en"
-    ? "Experimental frontend work, Playwright E2E testing sandboxes, and synthetic BI visualizations by MgnumX."
-    : "Experimentos frontend, suites de pruebas E2E con Playwright y visualizaciones de datos sintéticos por MgnumX.";
+    ? "Playwright E2E testing specs, zero-server Plotly/SQLite BI dashboards on synthetic datasets, and a Web Audio Canvas synthesizer built by MgnumX."
+    : "Suites E2E en Playwright, tableros BI con Plotly y SQLite sobre datos sintéticos y un sintetizador Web Audio + Canvas desarrollados por MgnumX.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: "Lab", url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <section class="py-12 sm:py-16">
     <div class="container-page space-y-12">
       <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
@@ -50,8 +69,8 @@ const description =
                     srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
                     sizes="(min-width: 768px) 520px, 92vw"
                     alt={item.screenshotAlt?.[locale] ?? item.name}
-                    width="960"
-                    height="560"
+                    width={item.screenshotWidth ?? 960}
+                    height={item.screenshotHeight ?? 600}
                     loading="lazy"
                     decoding="async"
                     class="w-full aspect-[16/9] object-cover object-top border-b hairline"
@@ -105,8 +124,8 @@ const description =
                       srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
                       sizes="(min-width: 768px) 340px, 92vw"
                       alt={item.screenshotAlt?.[locale] ?? item.name}
-                      width="960"
-                      height="600"
+                      width={item.screenshotWidth ?? 960}
+                      height={item.screenshotHeight ?? 600}
                       loading="lazy"
                       decoding="async"
                       class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
@@ -138,6 +157,24 @@ const description =
           }
         </div>
       </section>
+
+      <nav
+        aria-label={locale === "en" ? "Explore more sections" : "Explorar más secciones"}
+        class="pt-8 border-t hairline flex flex-wrap items-center gap-3"
+      >
+        <a
+          href={localePath(locale, "/work/")}
+          class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+        >
+          {t.heroCtaWork} →
+        </a>
+        <a
+          href={localePath(locale, "/writing/")}
+          class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          {t.allWriting} →
+        </a>
+      </nav>
     </div>
   </section>
 </BaseLayout>

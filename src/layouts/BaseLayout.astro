@@ -7,13 +7,22 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
 import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl } from "../data/seo";
 
 interface Props {
   locale: Locale;
   title: string;
   description: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogType?: "website" | "article";
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    tags?: string[];
+  };
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
@@ -23,26 +32,31 @@ const {
   title,
   description,
   ogImage = "/og-default.png",
+  ogImageAlt,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
   ogType = "website",
+  articleMeta,
   jsonLd,
   noindex = false,
 } = Astro.props;
 
 const t = UI_COPY[locale];
-const siteUrl = "https://mgnumx.github.io";
 const pathname = Astro.url.pathname;
-const canonicalUrl = new URL(pathname, siteUrl).toString();
-const enUrl = new URL(alternateLocalePath(pathname, "en"), siteUrl).toString();
-const esUrl = new URL(alternateLocalePath(pathname, "es"), siteUrl).toString();
-const resolvedOgImage = new URL(ogImage, siteUrl).toString();
-const rssHref = locale === "es" ? "/es/rss.xml" : "/rss.xml";
+const canonicalUrl = absoluteUrl(pathname);
+const enUrl = absoluteUrl(alternateLocalePath(pathname, "en"));
+const esUrl = absoluteUrl(alternateLocalePath(pathname, "es"));
+const resolvedOgImage = absoluteUrl(ogImage);
+const resolvedOgAlt = ogImageAlt ?? title;
+const rssUrl = absoluteUrl(locale === "es" ? "/es/rss.xml" : "/rss.xml");
 
 const personNode = {
   "@type": "Person",
-  "@id": `${siteUrl}/#person`,
+  "@id": PERSON_ID,
   name: AUTHOR_PROFILE.fullName,
   alternateName: AUTHOR_PROFILE.alias,
-  url: siteUrl,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og-default.png`,
   email: AUTHOR_PROFILE.email,
   jobTitle:
     locale === "en"
@@ -57,6 +71,9 @@ const personNode = {
     "Progressive Web Apps",
     "Data Pipelines",
     "Playwright E2E",
+    "White-label Web Development",
+    "Astro",
+    "Tailwind CSS",
   ],
   address: {
     "@type": "PostalAddress",
@@ -69,25 +86,22 @@ const personNode = {
 
 const websiteNode = {
   "@type": "WebSite",
-  "@id": `${siteUrl}/#website`,
-  url: siteUrl,
+  "@id": WEBSITE_ID,
+  url: `${SITE_URL}/`,
   name: "MgnumX — Juan Emilio Morillo Sánchez",
+  description:
+    locale === "en"
+      ? "Official portfolio, software case studies, engineering notes, and agency white-label development by Juan Emilio Morillo Sánchez (MgnumX)."
+      : "Portafolio oficial, casos de estudio de software, notas técnicas y desarrollo web en marca blanca para agencias por Juan Emilio Morillo Sánchez (MgnumX).",
   inLanguage: ["en", "es"],
-  publisher: { "@id": `${siteUrl}/#person` },
+  publisher: { "@id": PERSON_ID },
 };
 
-const defaultGraph = {
-  "@context": "https://schema.org",
-  "@graph": [personNode, websiteNode],
-};
-
-const payload = jsonLd
-  ? Array.isArray(jsonLd)
-    ? { "@context": "https://schema.org", "@graph": [personNode, ...jsonLd] }
-    : jsonLd["@context"]
-      ? jsonLd
-      : { "@context": "https://schema.org", "@graph": [personNode, jsonLd] }
-  : defaultGraph;
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const payload =
+  jsonLd && !Array.isArray(jsonLd) && "@context" in jsonLd
+    ? jsonLd
+    : { "@context": "https://schema.org", "@graph": [personNode, websiteNode, ...extraNodes] };
 
 const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
 ---
@@ -100,35 +114,70 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="google-site-verification" content="lLNZj2LnzLrxvLwGx-AYZUJh-0JupyJeoFOCzyTpE1Q" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <>
+          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+          <meta http-equiv="content-language" content={locale} />
+        </>
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href={fontDisplayUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontSansUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontMonoUrl} crossorigin />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="es" href={esUrl} />
+          <link rel="alternate" hreflang="x-default" href={enUrl} />
+        </>
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
       title={locale === "es" ? "MgnumX — Notas de Ingeniería (ES)" : "MgnumX — Engineering Notes (EN)"}
-      href={rssHref}
+      href={rssUrl}
     />
 
+    <meta property="og:site_name" content="MgnumX" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={resolvedOgAlt} />
     <meta property="og:locale" content={locale === "es" ? "es_PE" : "en_US"} />
+    <meta property="og:locale:alternate" content={locale === "es" ? "en_US" : "es_PE"} />
+    {
+      ogType === "article" && articleMeta && (
+        <>
+          <meta property="article:published_time" content={articleMeta.publishedTime} />
+          {articleMeta.modifiedTime && (
+            <meta property="article:modified_time" content={articleMeta.modifiedTime} />
+          )}
+          <meta property="article:author" content={AUTHOR_PROFILE.links.linkedin} />
+          {articleMeta.tags?.map((tag) => (
+            <meta property="article:tag" content={tag} />
+          ))}
+        </>
+      )
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={resolvedOgAlt} />
 
-    <script type="application/ld+json" set:html={safeJsonLd} />
+    {!noindex && <script type="application/ld+json" set:html={safeJsonLd} />}
 
     <script is:inline>
       (() => {

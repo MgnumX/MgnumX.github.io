@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -12,40 +13,29 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "About Juan Emilio Morillo Sánchez (MgnumX) — Capabilities & Evidence"
-    : "Sobre Juan Emilio Morillo Sánchez (MgnumX) — Capacidades y Evidencia";
+    ? "About Juan Emilio Morillo Sánchez — Python Dev | MgnumX"
+    : "Sobre Juan Emilio Morillo Sánchez — Dev Python | MgnumX";
 const description =
   locale === "en"
-    ? "Self-taught developer in Quillabamba, Cusco, Peru. Demonstrated Python, FastAPI, SQLite, and offline PWA skills separated clearly from explored sandbox tools."
-    : "Desarrollador autodidacta en Quillabamba, Cusco, Perú. Capacidades demostradas en Python, FastAPI, SQLite y PWAs offline diferenciadas de tecnologías exploradas.";
+    ? "Self-taught software developer in Cusco, Peru. Verified Python automation, FastAPI, SQLite, and offline PWA engineering backed by 65 automated tests."
+    : "Desarrollador autodidacta en Cusco, Perú. Capacidades demostradas en automatización Python, FastAPI, SQLite y PWAs sin conexión con 65 tests.";
 
-const pageUrl = new URL(Astro.url.pathname, "https://mgnumx.github.io").toString();
+const pageUrl = absoluteUrl(Astro.url.pathname);
 const jsonLd = [
   {
     "@type": "ProfilePage",
     "@id": `${pageUrl}#profile`,
     url: pageUrl,
     name: title,
+    description,
     inLanguage: locale,
-    mainEntity: { "@id": "https://mgnumx.github.io/#person" },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": PERSON_ID },
   },
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "MgnumX",
-        item: new URL(localePath(locale, "/"), "https://mgnumx.github.io").toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: locale === "en" ? "About" : "Sobre mí",
-        item: pageUrl,
-      },
-    ],
-  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: locale === "en" ? "About" : "Sobre mí", url: pageUrl },
+  ]),
 ];
 ---
 
@@ -168,6 +158,12 @@ const jsonLd = [
           class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
         >
           {t.heroCtaWork} →
+        </a>
+        <a
+          href={localePath(locale, "/partners/")}
+          class="px-4 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          {locale === "en" ? "White-label for agencies" : "Marca blanca para agencias"} →
         </a>
         <a
           href={localePath(locale, "/contact/")}

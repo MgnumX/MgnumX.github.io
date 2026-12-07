@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -12,15 +13,43 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Writing — Engineering Notes | MgnumX"
-    : "Notas de Ingeniería | MgnumX";
+    ? "Python, Scraping & Local LLM Engineering Notes | MgnumX"
+    : "Notas de Ingeniería: Python, Scraping y LLM | MgnumX";
 const description =
   locale === "en"
-    ? "Short engineering notes documenting salary parsing guardrails, local-first LLM resilience, and atomic caches across MgnumX repositories."
-    : "Notas técnicas sobre guardarraíles salariales, resiliencia con LLM locales y caché atómica en los repositorios de MgnumX.";
+    ? "Technical engineering notes on Python salary parsing guardrails, resilient FastAPI + Ollama LLM fallbacks, and atomic JSON caching in public repos."
+    : "Artículos técnicos sobre normalización salarial en scrapers Python, resiliencia con FastAPI y Ollama en local y cachés JSON atómicas verificadas.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const writingLabel = t.nav.find((n) => n.key === "writing")?.label ?? (locale === "en" ? "Writing" : "Notas");
+const jsonLd = [
+  {
+    "@type": "Blog",
+    "@id": `${pageUrl}#blog`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    blogPost: ENGINEERING_NOTES.map((note) => ({
+      "@type": "TechArticle",
+      headline: note.title[locale],
+      url: absoluteUrl(localePath(locale, `/writing/${note.slug}/`)),
+      datePublished: note.date,
+      dateModified: note.dateModified,
+      author: { "@id": PERSON_ID },
+    })),
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: writingLabel, url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <section class="py-12 sm:py-16">
     <div class="container-page max-w-4xl space-y-10">
       <header class="space-y-3 pb-8 border-b hairline">
@@ -31,12 +60,12 @@ const description =
           <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
             {locale === "en" ? "TECHNICAL NOTES" : "APUNTES TÉCNICOS"}
           </p>
-          <span class="px-2 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] font-mono text-[11px] font-semibold uppercase tracking-[0.04em]">
+          <span class="px-2 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-mono text-[11px] font-semibold uppercase tracking-[0.04em]">
             {t.draftBadge}
           </span>
         </div>
         <p class="text-[var(--text-secondary)] text-base">{t.writingLead}</p>
-        <p class="font-mono text-xs text-[var(--status-warn-text)] bg-[var(--status-warn-bg)] px-3 py-2 rounded border hairline inline-block">
+        <p class="font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline inline-block">
           {t.draftNotice}
         </p>
       </header>
@@ -52,7 +81,7 @@ const description =
                 <span>·</span>
                 <span class="text-[var(--accent)]">{note.relatedRepo.name}</span>
                 <span>·</span>
-                <span class="px-1.5 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
+                <span class="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
                   {t.draftBadge}
                 </span>
               </div>

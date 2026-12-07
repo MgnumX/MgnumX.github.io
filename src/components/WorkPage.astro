@@ -6,6 +6,7 @@ import {
   LAB_PROJECTS,
 } from "../data/projects";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -16,15 +17,43 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Work — Case Studies, Data Pipelines & Lab | MgnumX"
-    : "Proyectos — Casos de Estudio, Datos y Lab | MgnumX";
+    ? "Python Automation, PWA & Data Case Studies | MgnumX"
+    : "Casos de Estudio: Python, Scraping, PWAs y BI | MgnumX";
 const description =
   locale === "en"
-    ? "Curated software engineering portfolio by MgnumX: 5 featured case studies, 3 Data & BI pipelines, and 2 Lab/QA projects."
-    : "Portafolio curado de MgnumX: 5 casos de estudio destacados, 3 proyectos de Datos y BI y 2 proyectos en Laboratorio y QA.";
+    ? "10 curated software projects by MgnumX: 5 case studies (Python scrapers, offline PWAs, FastAPI + LLM), 3 SQL/BI pipelines, and 2 Playwright QA builds."
+    : "10 proyectos de MgnumX: 5 casos de estudio (scrapers Python, PWAs offline, FastAPI + LLM), 3 pipelines de datos y BI, y 2 proyectos de QA Playwright.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos");
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: FEATURED_PROJECTS.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.name,
+        url: absoluteUrl(localePath(locale, `/work/${project.slug}/`)),
+      })),
+    },
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: workLabel, url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <section class="py-12 sm:py-16">
     <div class="container-page">
       <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
@@ -133,8 +162,8 @@ const description =
                       srcset={`${item.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${item.screenshot} 960w`}
                       sizes="(min-width: 768px) 340px, 92vw"
                       alt={item.screenshotAlt?.[locale] ?? item.name}
-                      width="960"
-                      height="600"
+                      width={item.screenshotWidth ?? 960}
+                      height={item.screenshotHeight ?? 600}
                       loading="lazy"
                       decoding="async"
                       class="w-full aspect-[16/10] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"
@@ -183,8 +212,8 @@ const description =
                       srcset={`${lab.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${lab.screenshot} 960w`}
                       sizes="(min-width: 768px) 520px, 92vw"
                       alt={lab.screenshotAlt?.[locale] ?? lab.name}
-                      width="960"
-                      height="560"
+                      width={lab.screenshotWidth ?? 960}
+                      height={lab.screenshotHeight ?? 600}
                       loading="lazy"
                       decoding="async"
                       class="w-full aspect-[16/9] object-cover object-center bg-[var(--bg-subtle)] border-b hairline"

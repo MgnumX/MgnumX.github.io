@@ -29,8 +29,8 @@ export const AUTHOR_PROFILE = {
     es: "Desarrollador de Software Independiente · Automatización en Python, Datos e IA Aplicada",
   },
   valueProp: {
-    en: "Practical software for messy data and offline constraints.",
-    es: "Software práctico para datos desordenados y entornos sin conexión.",
+    en: "Python automation, offline web apps, and data software.",
+    es: "Automatización en Python, apps web offline y software de datos.",
   },
   heroLead: {
     en: "I am a self-taught developer in Quillabamba, Peru. I build resilient job-market scrapers, offline-first web tools, FastAPI backends with local LLM fallback, and reproducible data pipelines backed by 65 passing automated tests.",

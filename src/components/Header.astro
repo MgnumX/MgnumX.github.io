@@ -37,7 +37,7 @@ const isActive = (href: string) => {
               href={item.href}
               aria-current={active ? "page" : undefined}
               class:list={[
-                "px-3 py-1.5 rounded text-sm font-medium transition-colors",
+                "px-2 lg:px-3 py-1.5 rounded text-sm font-medium transition-colors whitespace-nowrap",
                 active
                   ? "text-[var(--accent)] bg-[var(--accent-soft)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]",

@@ -8,6 +8,10 @@ export interface FeaturedProject {
   category: "featured";
   diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos";
   name: string;
+  seoTitle: Record<Locale, string>;
+  seoDescription: Record<Locale, string>;
+  h1Subtitle: Record<Locale, string>;
+  applicationCategory: string;
   repoUrl: string;
   demoUrl?: string;
   screenshot?: string;
@@ -35,6 +39,8 @@ export interface CompactProject {
   repoUrl: string;
   demoUrl?: string;
   screenshot?: string;
+  screenshotWidth?: number;
+  screenshotHeight?: number;
   screenshotAlt?: Record<Locale, string>;
   status: Record<Locale, string>;
   stack: string[];
@@ -49,6 +55,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "featured",
     diagramKey: "jobs-es",
     name: "jobs-es",
+    seoTitle: {
+      en: "jobs-es: Python Spanish Job Scraper Case Study | MgnumX",
+      es: "jobs-es: Scraper de Empleo España en Python | MgnumX",
+    },
+    seoDescription: {
+      en: "Python multi-source scraper normalizing pay from 9 Spanish job portals into €/h with SQLite deduplication, offline HTML report, and 16 pytest guards.",
+      es: "Scraper modular en Python que normaliza salarios de 9 portales de España a €/h en SQLite con reporte HTML offline y 16 tests pytest sin red.",
+    },
+    h1Subtitle: {
+      en: "Python Multi-Source Spanish Job Scraper",
+      es: "Scraper de Ofertas de Empleo en España con Python",
+    },
+    applicationCategory: "DeveloperApplication",
     repoUrl: "https://github.com/MgnumX/jobs-es",
     status: {
       en: "Verified · CI",
@@ -143,6 +162,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "featured",
     diagramKey: "libreta",
     name: "Libreta (Barrio Fiado)",
+    seoTitle: {
+      en: "Libreta: Offline-First Store Credit PWA | MgnumX",
+      es: "Libreta: Cuaderno de Fiado Digital Offline PWA | MgnumX",
+    },
+    seoDescription: {
+      en: "Zero-backend offline PWA replacing paper credit notebooks for local shops. Fast command parser, LATAM decimals, WhatsApp receipts, and 21 JS tests.",
+      es: "PWA sin servidor para bodegas en Perú: registra fiados y abonos con comandos rápidos, decimales LATAM, recibos WhatsApp y 21 tests sin conexión.",
+    },
+    h1Subtitle: {
+      en: "Offline-First Neighborhood Store Credit PWA",
+      es: "Cuaderno de Fiado Digital Offline (PWA)",
+    },
+    applicationCategory: "BusinessApplication",
     repoUrl: "https://github.com/MgnumX/libreta-barrio-fiado",
     demoUrl: "https://mgnumx.github.io/libreta-barrio-fiado/",
     screenshot: "/images/projects/libreta-barrio-fiado.webp",
@@ -239,6 +271,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "featured",
     diagramKey: "oniro",
     name: "oniro",
+    seoTitle: {
+      en: "oniro: FastAPI SQLite & Local LLM PWA Case Study | MgnumX",
+      es: "oniro: Diario PWA con FastAPI, SQLite y LLM Local | MgnumX",
+    },
+    seoDescription: {
+      en: "Local-first Spanish dream journal built with FastAPI, raw SQLite, and offline PWA shell using save-first Ollama/OpenAI fallback and 8 automated tests.",
+      es: "App PWA local-first con FastAPI, SQLite y respaldo LLM compatible con Ollama/OpenAI: guarda antes de interpretar y cuenta con 8 pruebas automatizadas.",
+    },
+    h1Subtitle: {
+      en: "FastAPI, SQLite & Local LLM Fallback PWA",
+      es: "Diario PWA con FastAPI, SQLite y LLM Local",
+    },
+    applicationCategory: "LifestyleApplication",
     repoUrl: "https://github.com/MgnumX/oniro",
     status: {
       en: "Verified MVP",
@@ -327,6 +372,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "featured",
     diagramKey: "dj-ai",
     name: "dj-ai",
+    seoTitle: {
+      en: "dj-ai: Python BPM & Camelot DJ Set Planner | MgnumX",
+      es: "dj-ai: Análisis de Audio BPM y Sets en Python | MgnumX",
+    },
+    seoDescription: {
+      en: "Local Python audio analyzer and 3-act DJ set planner using librosa, Camelot harmonic mapping, atomic JSON cache, and 8 pure-logic pytest tests.",
+      es: "Herramienta CLI en Python con librosa que analiza BPM y tonalidad Camelot en local, arma sets en 3 actos con caché atómica y 8 tests pytest.",
+    },
+    h1Subtitle: {
+      en: "Python BPM, Camelot Key & 3-Act DJ Set Planner",
+      es: "Analizador de Audio BPM, Clave Camelot y Sets en Python",
+    },
+    applicationCategory: "MultimediaApplication",
     repoUrl: "https://github.com/MgnumX/dj-ai",
     status: {
       en: "Prototype",
@@ -417,6 +475,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "featured",
     diagramKey: "scraper-empleos",
     name: "scraper-empleos",
+    seoTitle: {
+      en: "scraper-empleos: Cached Python ATS Job Scraper | MgnumX",
+      es: "scraper-empleos: Scraper ATS Python con Caché | MgnumX",
+    },
+    seoDescription: {
+      en: "Config-driven Python ATS job scraper separating cities and filters into JSON behind a 24h HTTP disk cache, host rate limits, and 12 pytest tests.",
+      es: "Scraper ATS en Python configurable en JSON (ciudades y filtros) con caché HTTP de 24 horas, pausas por host y 12 tests unitarios deterministas.",
+    },
+    h1Subtitle: {
+      en: "Config-Driven Python ATS Job Scraper",
+      es: "Scraper ATS Configurable en JSON con Python",
+    },
+    applicationCategory: "DeveloperApplication",
     repoUrl: "https://github.com/MgnumX/scraper-empleos",
     status: {
       en: "Verified",
@@ -509,6 +580,8 @@ export const ANALYTICS_PROJECTS: CompactProject[] = [
     repoUrl: "https://github.com/MgnumX/retail-kpi-dashboard",
     demoUrl: "https://mgnumx.github.io/retail-kpi-dashboard/",
     screenshot: "/images/projects/retail-kpi-dashboard.webp",
+    screenshotWidth: 960,
+    screenshotHeight: 600,
     screenshotAlt: {
       en: "Retail KPI Dashboard interactive Plotly view showing synthetic sales KPIs and monthly trend charts",
       es: "Vista del dashboard interactivo Retail KPI con métricas sintéticas y gráficos Plotly",
@@ -533,6 +606,8 @@ export const ANALYTICS_PROJECTS: CompactProject[] = [
     name: "Gaming BI Dashboard",
     repoUrl: "https://github.com/MgnumX/gaming-bi-dashboard",
     screenshot: "/images/projects/gaming-bi-dashboard.webp",
+    screenshotWidth: 960,
+    screenshotHeight: 960,
     screenshotAlt: {
       en: "Gaming BI Dashboard overview chart showing publisher and platform sales breakdowns",
       es: "Vista general del pipeline Gaming BI Dashboard con ventas por plataforma y publisher",
@@ -557,6 +632,8 @@ export const ANALYTICS_PROJECTS: CompactProject[] = [
     name: "E-Commerce Analytics",
     repoUrl: "https://github.com/MgnumX/portfolio_data_project",
     screenshot: "/images/projects/ecommerce-analytics.webp",
+    screenshotWidth: 960,
+    screenshotHeight: 480,
     screenshotAlt: {
       en: "Monthly revenue trend chart generated by portfolio_data_project Python pipeline",
       es: "Gráfico de tendencia mensual de ingresos generado por portfolio_data_project",
@@ -584,6 +661,8 @@ export const LAB_PROJECTS: CompactProject[] = [
     name: "QA Playwright Demo",
     repoUrl: "https://github.com/MgnumX/qa-playwright-demo",
     screenshot: "/images/projects/qa-playwright-demo.webp",
+    screenshotWidth: 960,
+    screenshotHeight: 560,
     screenshotAlt: {
       en: "Playwright test run output screenshot showing 4 passing E2E tests",
       es: "Captura de ejecución de Playwright mostrando 4 pruebas E2E en verde",

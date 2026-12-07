@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
-import { type FeaturedProject } from "../data/projects";
+import { FEATURED_PROJECTS, type FeaturedProject } from "../data/projects";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -13,59 +14,66 @@ interface Props {
 const { locale, project } = Astro.props;
 const t = UI_COPY[locale];
 
-const title = `${project.name} — ${locale === "en" ? "Case Study" : "Caso de Estudio"} | MgnumX`;
-const description = project.tagline[locale];
+const title = project.seoTitle[locale];
+const description = project.seoDescription[locale];
 const relatedNote = ENGINEERING_NOTES.find((n) => n.relatedRepo.slug === project.slug);
-const pageUrl = new URL(Astro.url.pathname, "https://mgnumx.github.io").toString();
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos");
+const homeUrl = absoluteUrl(localePath(locale, "/"));
+const workUrl = absoluteUrl(localePath(locale, "/work/"));
+
+const currentIdx = FEATURED_PROJECTS.findIndex((p) => p.slug === project.slug);
+const neighboringProjects = [
+  FEATURED_PROJECTS[(currentIdx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length],
+  FEATURED_PROJECTS[(currentIdx + 1) % FEATURED_PROJECTS.length],
+];
 
 const jsonLd = [
   {
-    "@type": "SoftwareSourceCode",
-    name: project.name,
-    description: project.tagline[locale],
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
     url: pageUrl,
+    name: title,
+    description,
     inLanguage: locale,
-    codeRepository: project.repoUrl,
-    programmingLanguage: project.stack,
-    author: { "@id": "https://mgnumx.github.io/#person" },
+    isPartOf: { "@id": WEBSITE_ID },
   },
   {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "MgnumX",
-        item: new URL(localePath(locale, "/"), "https://mgnumx.github.io").toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos"),
-        item: new URL(localePath(locale, "/work/"), "https://mgnumx.github.io").toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.name,
-        item: pageUrl,
-      },
-    ],
+    "@type": "SoftwareSourceCode",
+    name: project.name,
+    description,
+    url: pageUrl,
+    inLanguage: locale,
+    image: absoluteUrl(project.screenshot ?? "/og-default.png"),
+    applicationCategory: project.applicationCategory,
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    codeRepository: project.repoUrl,
+    programmingLanguage: project.stack,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
   },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: homeUrl },
+    { name: workLabel, url: workUrl },
+    { name: project.name, url: pageUrl },
+  ]),
 ];
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <article class="py-12 sm:py-16">
     <div class="container-page max-w-4xl">
-      <div class="mb-6">
-        <a
-          href={localePath(locale, "/work/")}
-          class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
-        >
-          ← {t.backToWork}
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+        <a href={localePath(locale, "/")} class="hover:text-[var(--accent)] transition-colors">
+          {locale === "en" ? "Home" : "Inicio"}
         </a>
-      </div>
+        <span aria-hidden="true">/</span>
+        <a href={localePath(locale, "/work/")} class="hover:text-[var(--accent)] transition-colors">
+          {workLabel}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-[var(--text-primary)] font-semibold">{project.name}</span>
+      </nav>
 
       <header class="pb-8 border-b hairline space-y-4">
         <div class="flex flex-wrap items-center gap-3">
@@ -86,6 +94,9 @@ const jsonLd = [
 
         <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] tracking-[-0.03em]">
           {project.name}
+          <span class="block mt-2 text-lg sm:text-xl font-medium tracking-[-0.01em] text-[var(--text-secondary)]">
+            {project.h1Subtitle[locale]}
+          </span>
         </h1>
 
         <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
@@ -131,7 +142,8 @@ const jsonLd = [
             alt={project.screenshotAlt?.[locale] ?? project.name}
             width="960"
             height="600"
-            loading="lazy"
+            loading="eager"
+            fetchpriority="high"
             decoding="async"
             class="w-full h-auto"
           />
@@ -275,6 +287,30 @@ const jsonLd = [
             )}
           </div>
         </section>
+
+        <nav
+          aria-label={locale === "en" ? "More case studies" : "Otros casos de estudio"}
+          class="pt-6 border-t hairline space-y-3"
+        >
+          <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            {locale === "en" ? "More case studies" : "Otros casos de estudio"}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {neighboringProjects.map((other) => (
+              <a
+                href={localePath(locale, `/work/${other.slug}/`)}
+                class="surface-card rounded-lg p-4 hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-3"
+              >
+                <div>
+                  <span class="font-mono text-[11px] text-[var(--accent)] font-semibold">{other.order}</span>
+                  <div class="font-display font-bold text-base text-[var(--text-primary)]">{other.name}</div>
+                  <div class="text-xs text-[var(--text-secondary)]">{other.h1Subtitle[locale]}</div>
+                </div>
+                <span aria-hidden="true" class="font-mono text-sm text-[var(--accent)]">→</span>
+              </a>
+            ))}
+          </div>
+        </nav>
       </div>
     </div>
   </article>

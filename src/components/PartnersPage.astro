@@ -5,6 +5,7 @@ import CopyEmailButton from "./CopyEmailButton.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
 import { PARTNERS_COPY, PARTNERS_EMAIL } from "../data/partners";
 import { localePath, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -12,7 +13,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = PARTNERS_COPY[locale];
-const pageUrl = `https://mgnumx.github.io${localePath(locale, "/partners/")}`;
+const pageUrl = absoluteUrl(localePath(locale, "/partners/"));
 const mailto = (subject: string) =>
   `mailto:${PARTNERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
@@ -21,6 +22,8 @@ const offers = t.pricing.plans.map((plan, index) =>
     ? {
         "@type": "Offer",
         name: plan.name,
+        description: plan.forWho,
+        url: `${pageUrl}#tarifas`,
         priceCurrency: "USD",
         priceSpecification: {
           "@type": "PriceSpecification",
@@ -31,6 +34,8 @@ const offers = t.pricing.plans.map((plan, index) =>
     : {
         "@type": "Offer",
         name: plan.name,
+        description: plan.forWho,
+        url: `${pageUrl}#tarifas`,
         price: index === 0 ? "250" : "450",
         priceCurrency: "USD",
       }
@@ -107,14 +112,17 @@ const jsonLd = [
     name: t.meta.title,
     description: t.meta.description,
     inLanguage: locale,
-    isPartOf: { "@id": "https://mgnumx.github.io/#website" },
+    isPartOf: { "@id": WEBSITE_ID },
   },
   {
     "@type": "Service",
     name: t.hero.h1,
+    description: t.meta.description,
+    url: pageUrl,
     serviceType: "White-label web development",
-    provider: { "@id": "https://mgnumx.github.io/#person" },
-    areaServed: ["United States", "Latin America"],
+    provider: { "@id": PERSON_ID },
+    areaServed: ["United States", "Latin America", "Spain"],
+    availableLanguage: ["en", "es"],
     offers,
   },
   {
@@ -125,6 +133,10 @@ const jsonLd = [
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: locale === "en" ? "Partners" : "Agencias", url: pageUrl },
+  ]),
 ];
 ---
 
@@ -248,8 +260,8 @@ const jsonLd = [
       </div>
     </div>
 
-    <dl class="hero-strip relative border-t border-white/10">
-      <div class="mx-auto grid w-full max-w-[1360px] grid-cols-2 px-[clamp(1rem,3vw,2rem)] lg:grid-cols-4">
+    <div class="hero-strip relative border-t border-white/10">
+      <dl class="mx-auto grid w-full max-w-[1360px] grid-cols-2 px-[clamp(1rem,3vw,2rem)] lg:grid-cols-4">
         {
           heroStrip.map((item, index) => (
             <div
@@ -268,8 +280,8 @@ const jsonLd = [
             </div>
           ))
         }
-      </div>
-    </dl>
+      </dl>
+    </div>
   </section>
 
   <section id="tarifas" class="scroll-mt-20 border-b hairline py-14 sm:py-20">

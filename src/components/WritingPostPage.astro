@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { type EngineeringNote } from "../data/writing";
+import { ENGINEERING_NOTES, type EngineeringNote } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -11,58 +12,71 @@ interface Props {
 const { locale, note } = Astro.props;
 const t = UI_COPY[locale];
 
-const title = `${note.title[locale]} | MgnumX`;
-const description = note.summary[locale];
-const pageUrl = new URL(Astro.url.pathname, "https://mgnumx.github.io").toString();
+const title = note.seoTitle[locale];
+const description = note.seoDescription[locale];
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const writingLabel = t.nav.find((n) => n.key === "writing")?.label ?? (locale === "en" ? "Writing" : "Notas");
+const wordCount = note.sections[locale]
+  .flatMap((sec) => [sec.heading, ...sec.paragraphs])
+  .join(" ")
+  .trim()
+  .split(/\s+/).length;
+const otherNotes = ENGINEERING_NOTES.filter((n) => n.slug !== note.slug);
 
 const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+  },
   {
     "@type": "TechArticle",
     headline: note.title[locale],
     datePublished: note.date,
-    description: note.summary[locale],
+    dateModified: note.dateModified,
+    description,
     url: pageUrl,
     inLanguage: locale,
+    image: `${SITE_URL}/og-default.png`,
+    wordCount,
     keywords: note.tags.join(", "),
-    author: { "@id": "https://mgnumx.github.io/#person" },
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
   },
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "MgnumX",
-        item: new URL(localePath(locale, "/"), "https://mgnumx.github.io").toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: t.nav.find((n) => n.key === "writing")?.label ?? (locale === "en" ? "Writing" : "Notas"),
-        item: new URL(localePath(locale, "/writing/"), "https://mgnumx.github.io").toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: note.title[locale],
-        item: pageUrl,
-      },
-    ],
-  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: writingLabel, url: absoluteUrl(localePath(locale, "/writing/")) },
+    { name: note.title[locale], url: pageUrl },
+  ]),
 ];
 ---
 
-<BaseLayout locale={locale} title={title} description={description} ogType="article" jsonLd={jsonLd}>
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  ogType="article"
+  articleMeta={{ publishedTime: note.date, modifiedTime: note.dateModified, tags: note.tags }}
+  jsonLd={jsonLd}
+>
   <article class="py-12 sm:py-16">
     <div class="container-page max-w-3xl space-y-8">
-      <div>
-        <a
-          href={localePath(locale, "/writing/")}
-          class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--text-secondary)] hover:text-[var(--accent)]"
-        >
-          ← {t.allWriting}
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+        <a href={localePath(locale, "/")} class="hover:text-[var(--accent)] transition-colors">
+          {locale === "en" ? "Home" : "Inicio"}
         </a>
-      </div>
+        <span aria-hidden="true">/</span>
+        <a href={localePath(locale, "/writing/")} class="hover:text-[var(--accent)] transition-colors">
+          {writingLabel}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-[var(--text-primary)] font-semibold">{note.relatedRepo.name}</span>
+      </nav>
 
       <header class="space-y-4 pb-8 border-b hairline">
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
@@ -79,7 +93,7 @@ const jsonLd = [
             {note.relatedRepo.name} ↗
           </a>
           <span>·</span>
-          <span class="px-1.5 py-0.5 rounded bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
+          <span class="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
             {t.draftBadge}
           </span>
         </div>
@@ -89,7 +103,7 @@ const jsonLd = [
         <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
           {note.summary[locale]}
         </p>
-        <p class="font-mono text-xs text-[var(--status-warn-text)] bg-[var(--status-warn-bg)] px-3 py-2 rounded border hairline">
+        <p class="font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline">
           {t.draftNotice}
         </p>
       </header>
@@ -116,21 +130,43 @@ const jsonLd = [
         }
       </div>
 
-      <footer class="pt-8 border-t hairline flex flex-wrap items-center justify-between gap-4">
-        <a
-          href={localePath(locale, `/work/${note.relatedRepo.slug}/`)}
-          class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+      <footer class="pt-8 border-t hairline space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <a
+            href={localePath(locale, `/work/${note.relatedRepo.slug}/`)}
+            class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+          >
+            {t.readCaseStudy}: {note.relatedRepo.name} →
+          </a>
+          <a
+            href={note.relatedRepo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-[var(--text-primary)] hover:text-[var(--accent)] hover:underline"
+          >
+            {t.viewRepo} ↗
+          </a>
+        </div>
+
+        <nav
+          aria-label={locale === "en" ? "More engineering notes" : "Otras notas técnicas"}
+          class="pt-6 border-t hairline space-y-3"
         >
-          {t.readCaseStudy}: {note.relatedRepo.name} →
-        </a>
-        <a
-          href={note.relatedRepo.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-mono text-xs text-[var(--text-primary)] hover:text-[var(--accent)] hover:underline"
-        >
-          {t.viewRepo} ↗
-        </a>
+          <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            {locale === "en" ? "More engineering notes" : "Otras notas técnicas"}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {otherNotes.map((other) => (
+              <a
+                href={localePath(locale, `/writing/${other.slug}/`)}
+                class="surface-card rounded-lg p-4 hover:border-[var(--accent)] transition-colors space-y-1.5"
+              >
+                <div class="font-mono text-[11px] text-[var(--accent)] font-semibold">{other.relatedRepo.name}</div>
+                <div class="font-display font-bold text-sm text-[var(--text-primary)]">{other.title[locale]}</div>
+              </a>
+            ))}
+          </div>
+        </nav>
       </footer>
     </div>
   </article>

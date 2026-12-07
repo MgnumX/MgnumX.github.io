@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CopyEmailButton from "./CopyEmailButton.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
-import { UI_COPY, type Locale } from "../data/i18n";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -13,15 +14,34 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Contact — Juan Emilio Morillo Sánchez (MgnumX)"
-    : "Contacto — Juan Emilio Morillo Sánchez (MgnumX)";
+    ? "Contact MgnumX — Python, Data & Web Projects"
+    : "Contacto MgnumX — Proyectos Python, Datos y Web";
 const description =
   locale === "en"
-    ? "Contact Juan Emilio Morillo Sánchez (MgnumX) via email, GitHub, or LinkedIn for Python automation, data pipelines, and web software."
-    : "Contacta con Juan Emilio Morillo Sánchez (MgnumX) por correo, GitHub o LinkedIn para proyectos en Python, datos y desarrollo web.";
+    ? "Hire Juan Emilio Morillo Sánchez (MgnumX) for Python automation, web scraping, offline PWAs, or white-label agency builds. Direct email, GitHub, LinkedIn."
+    : "Contacta a Juan Emilio Morillo Sánchez (MgnumX) para automatización en Python, scrapers, PWAs offline o desarrollo en marca blanca para agencias.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const contactLabel = t.nav.find((n) => n.key === "contact")?.label ?? (locale === "en" ? "Contact" : "Contacto");
+const jsonLd = [
+  {
+    "@type": "ContactPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": PERSON_ID },
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: contactLabel, url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <section class="py-12 sm:py-16">
     <div class="container-page max-w-3xl space-y-10">
       <header class="space-y-3 pb-8 border-b hairline">
@@ -82,6 +102,25 @@ const description =
             <span class="font-mono text-sm text-[var(--accent)]">↗</span>
           </a>
         </div>
+
+        <a
+          href={localePath(locale, "/partners/")}
+          class="surface-card rounded-lg p-5 hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-4"
+        >
+          <div class="space-y-1">
+            <div class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] font-semibold">
+              {locale === "en" ? "FOR AGENCIES · WHITE-LABEL" : "PARA AGENCIAS · MARCA BLANCA"}
+            </div>
+            <div class="font-display font-bold text-base text-[var(--text-primary)]">
+              {
+                locale === "en"
+                  ? "Need white-label landings, websites, or automations under your brand?"
+                  : "¿Necesitás landings, sitios web o automatizaciones en marca blanca?"
+              }
+            </div>
+          </div>
+          <span class="font-mono text-sm text-[var(--accent)] shrink-0">→</span>
+        </a>
       </div>
     </div>
   </section>

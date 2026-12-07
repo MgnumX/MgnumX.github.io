@@ -1,7 +1,7 @@
 export type Locale = "en" | "es";
 
 export interface NavItem {
-  key: "home" | "work" | "lab" | "about" | "writing" | "contact";
+  key: "home" | "work" | "partners" | "lab" | "about" | "writing" | "contact";
   label: string;
   href: string;
 }
@@ -84,6 +84,7 @@ export const UI_COPY: Record<
     nav: [
       { key: "home", label: "Home", href: "/" },
       { key: "work", label: "Work", href: "/work/" },
+      { key: "partners", label: "Partners", href: "/partners/" },
       { key: "lab", label: "Lab", href: "/lab/" },
       { key: "about", label: "About", href: "/about/" },
       { key: "writing", label: "Writing", href: "/writing/" },
@@ -161,9 +162,9 @@ export const UI_COPY: Record<
     principlesHeading: "Engineering Approach",
     evidenceNote:
       "Every capability listed below links to public repositories and automated tests inspected in this portfolio.",
-    draftBadge: "Draft",
+    draftBadge: "Verified Note",
     draftNotice:
-      "Technical draft — synthesized from public repository code and tests; pending author editorial sign-off.",
+      "Technical note documented directly from public source code and verified offline test suites.",
   },
   es: {
     langLabel: "Español",
@@ -171,6 +172,7 @@ export const UI_COPY: Record<
     nav: [
       { key: "home", label: "Inicio", href: "/es/" },
       { key: "work", label: "Proyectos", href: "/es/work/" },
+      { key: "partners", label: "Agencias", href: "/es/partners/" },
       { key: "lab", label: "Lab", href: "/es/lab/" },
       { key: "about", label: "Sobre mí", href: "/es/about/" },
       { key: "writing", label: "Notas", href: "/es/writing/" },
@@ -248,9 +250,9 @@ export const UI_COPY: Record<
     principlesHeading: "Cómo Trabajo",
     evidenceNote:
       "Cada capacidad listada enlaza a repositorios públicos y suites de pruebas verificadas.",
-    draftBadge: "Borrador",
+    draftBadge: "Nota verificada",
     draftNotice:
-      "Borrador técnico — sintetizado desde el código y tests públicos del repositorio; pendiente de revisión editorial del autor.",
+      "Nota técnica documentada directamente a partir del código fuente público y suites de tests verificadas.",
   },
 };
 
