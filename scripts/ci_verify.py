@@ -5,6 +5,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -366,6 +367,66 @@ def main():
                 except Exception as exc:
                     failures.append(f"{route} home gate error: {exc}")
 
+            # Work index: commercial cases first, technical evidence after, lab separate
+            work_routes = {"/work/": "", "/es/work/": "/es"}
+            for route, locale_path in work_routes.items():
+                try:
+                    page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                    page_html = page.content()
+                    featured_start = page_html.find('data-work-section="featured"')
+                    featured_end = page_html.find('data-work-section="analytics"', featured_start + 20)
+                    featured_html = page_html[featured_start:featured_end]
+                    expected = [
+                        f"{locale_path}/work/libreta-barrio-fiado/",
+                        f"{locale_path}/work/webfactory/",
+                        f"{locale_path}/work/international-lead-engine/",
+                        f"{locale_path}/work/oniro/",
+                        f"{locale_path}/work/retail-kpi-dashboard/",
+                        f"{locale_path}/work/jobs-es/",
+                        f"{locale_path}/work/scraper-empleos/",
+                    ]
+                    hrefs = re.findall(r'href="([^"]*/work/[^"]*)"', featured_html)
+                    ordered = []
+                    for href in hrefs:
+                        if href not in ordered:
+                            ordered.append(href)
+                    seq = [h for h in ordered if h in expected]
+                    if seq != expected:
+                        failures.append(f"{route} featured work order mismatch: {seq}")
+                    if any("dj-ai" in h for h in ordered):
+                        failures.append(f"{route} dj-ai is still presented as commercial work")
+                    orders = [
+                        re.sub(r"<[^>]+>", "", value).strip()
+                        for value in re.findall(
+                            r'<span class="font-mono text-xs font-semibold text-\[var\(--accent\)\]">(.*?)</span>',
+                            featured_html,
+                            re.S,
+                        )
+                    ]
+                    if orders != [f"0{i}" for i in range(1, 8)]:
+                        failures.append(f"{route} featured order labels mismatch: {orders}")
+
+                    lab_start = page_html.find('data-work-section="lab"')
+                    lab_html = page_html[lab_start:]
+                    if f"{locale_path}/work/dj-ai/" not in lab_html:
+                        failures.append(f"{route} lab section is missing dj-ai")
+                    if "https://marihuaneros.com" not in lab_html:
+                        failures.append(f"{route} lab section is missing marihuaneros")
+                except Exception as exc:
+                    failures.append(f"{route} work order gate error: {exc}")
+
+            # New case-study pages must use their actual publication date in RSS
+            for endpoint in ("/rss.xml", "/es/rss.xml"):
+                xml = urllib.request.urlopen(f"{BASE_URL}{endpoint}", timeout=5).read().decode("utf-8")
+                for slug in ("webfactory", "international-lead-engine", "retail-kpi-dashboard"):
+                    match = re.search(
+                        rf'<link>[^<]*{re.escape(slug)}/</link>\s*<guid>.*?</guid>\s*<pubDate>(.*?)</pubDate>',
+                        xml,
+                        re.S,
+                    )
+                    if not match or match.group(1) != "Fri, 11 Dec 2026 00:00:00 GMT":
+                        failures.append(f"{endpoint} has the wrong pubDate for {slug}: {match.group(1) if match else 'missing'}")
+
             # Inventory demo gates: fixed fictional totals plus a working CSV download
             demo_routes = {"/": "1,240", "/es/": "1.240"}
             for route, total in demo_routes.items():
@@ -376,10 +437,20 @@ def main():
                         failures.append(f"{route} demo missing formatted total {total!r}")
                     if "23" not in main_text or "8" not in main_text:
                         failures.append(f"{route} demo missing low/out totals")
-                    if page.locator("[data-inventory-download]").count() != 1:
-                        failures.append(f"{route} demo missing CSV download button")
+                    download_link = page.locator("a[data-inventory-download][download]")
+                    if download_link.count() != 1:
+                        failures.append(f"{route} demo must use a native CSV download link that works without JavaScript")
+                        continue
+                    href = download_link.get_attribute("href") or ""
+                    if not href.startswith("data:text/csv"):
+                        failures.append(f"{route} demo download is not a self-contained CSV link")
+                        continue
+                    csv_text = urllib.parse.unquote(href.split(",", 1)[1])
+                    lines = csv_text.splitlines()
+                    if lines[0] != "sku,product,current_stock,reorder_point,reorder_quantity" or len(lines) != 32:
+                        failures.append(f"{route} demo CSV content mismatch: {len(lines)} lines")
                     with page.expect_download() as download_info:
-                        page.click("[data-inventory-download]")
+                        download_link.click()
                     download = download_info.value
                     if download.suggested_filename != "mgnumx-inventory-restock-demo.csv":
                         failures.append(f"{route} demo wrong CSV filename: {download.suggested_filename}")
@@ -463,6 +534,25 @@ def main():
                     canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
                     if not canonical.endswith(route):
                         failures.append(f"{route} has the wrong canonical: {canonical}")
+
+                    ld = json.loads(page.locator('script[type="application/ld+json"]').first.text_content() or "{}")
+                    offers = {}
+                    for node in ld.get("@graph", []):
+                        for offer in node.get("offers", []) if isinstance(node, dict) else []:
+                            name = offer.get("name", "")
+                            if "Business Process Automation" in name or "Automatización de Procesos" in name:
+                                offers["business-automation"] = offer
+                            elif "Applied AI" in name or "IA Aplicada" in name:
+                                offers["applied-ai"] = offer
+                            elif "Data & System" in name or "Datos e Integración" in name:
+                                offers["data-integration"] = offer
+                    automation = offers.get("business-automation", {})
+                    if automation.get("priceSpecification", {}).get("minPrice") != "500" or automation.get("priceSpecification", {}).get("priceCurrency") != "USD":
+                        failures.append(f"{route} automation offer must expose minPrice 500 USD, got {automation}")
+                    for service_id in ("applied-ai", "data-integration"):
+                        offer = offers.get(service_id, {})
+                        if "price" in offer or "priceCurrency" in offer or "priceSpecification" in offer:
+                            failures.append(f"{route} {service_id} must not publish a non-numeric price: {offer}")
                 except Exception as exc:
                     failures.append(f"{route} service gate error: {exc}")
 
