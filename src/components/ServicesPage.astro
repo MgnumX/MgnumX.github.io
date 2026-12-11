@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CopyEmailButton from "./CopyEmailButton.astro";
+import { SERVICE_OFFERINGS } from "../data/services";
+import ProofLink from "./ProofLink.astro";
+import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+
+const title =
+  locale === "en"
+    ? "Automation, AI & Data Services | MgnumX"
+    : "Servicios de Automatización, IA y Datos | MgnumX";
+const description =
+  locale === "en"
+    ? "Business process automation from US$500, applied AI integration with human review, and data & system integration. Custom quotes for integrations."
+    : "Automatización de procesos desde US$500. Integración de IA aplicada y de datos y sistemas. Presupuesto personalizado según alcance.";
+
+const pageUrl = absoluteUrl(Astro.url.pathname);
+const mailto = (subject: string) =>
+  `mailto:juane.morillo@outlook.com?subject=${encodeURIComponent(subject)}`;
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+  },
+  {
+    "@type": "Service",
+    "@id": `${pageUrl}#services`,
+    name: "MgnumX automation, AI & data services",
+    description,
+    url: pageUrl,
+    provider: { "@id": PERSON_ID },
+    areaServed: ["United States", "Latin America", "Spain"],
+    availableLanguage: ["en", "es"],
+    offers: SERVICE_OFFERINGS.map((service) => ({
+      "@type": "Offer",
+      name: service.title[locale],
+      description: service.problem[locale],
+      price: service.price[locale],
+      priceCurrency: "USD",
+    })),
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    {
+      name: locale === "en" ? "Services" : "Servicios",
+      url: pageUrl,
+    },
+  ]),
+];
+
+
+
+---
+<BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
+  <section class="py-12 sm:py-16">
+    <div class="container-page space-y-10">
+      <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
+        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
+          {locale === "en" ? "Automation, AI & data services" : "Servicios de automatización, IA y datos"}
+        </h1>
+        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          {
+            locale === "en"
+              ? "Three services for businesses that want to eliminate repetitive work without replacing their existing software."
+              : "Tres servicios para negocios que quieren eliminar trabajo repetitivo sin reemplazar el software que ya usan."
+          }
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {
+          SERVICE_OFFERINGS.map((service, index) => (
+            <article
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+              class="reveal surface-card surface-card-interactive rounded-xl p-6 flex flex-col justify-between gap-5"
+            >
+              <div class="space-y-3">
+                <span class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+                  {service.id}
+                </span>
+                <h2 class="font-display font-bold text-2xl tracking-[-0.02em] text-[var(--text-primary)]">
+                  {service.title[locale]}
+                </h2>
+                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {service.problem[locale]}
+                </p>
+                <p class="text-sm text-[var(--text-primary)] leading-relaxed">
+                  {service.outcome[locale]}
+                </p>
+                <p class="font-mono text-xs text-[var(--text-muted)]">
+                  {service.scope[locale]}
+                </p>
+                <div class="pt-4 border-t hairline space-y-2">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-display font-bold text-lg tracking-[-0.02em] text-[var(--text-primary)]">
+                      {service.price[locale]}
+                    </span>
+                    <span class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-[0.05em]">
+                      {locale === "en" ? "scoped per project" : "según alcance"}
+                    </span>
+                  </div>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {locale === "en"
+                      ? "Starting from US$500 for Business Process Automation. Applied AI and Data & System Integration are quoted after scope review."
+                      : "Desde US$500 para Automatización de Procesos de Negocio. IA Aplicada y Datos e Integración de Sistemas se cotizan tras revisión de alcance."}
+                  </p>
+                  <ProofLink service={service} locale={locale} />
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-3 border-t hairline">
+                <a
+                  href={mailto(`${locale === "en" ? "Service enquiry" : "Consulta de servicio"} — ${service.title[locale]}`)}
+                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+                >
+                  {locale === "en" ? "Request this service" : "Pedir este servicio"}
+                </a>
+                <CopyEmailButton copyLabel={t.copyEmail} copiedLabel={t.copiedEmail} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <section class="mt-16 border-t hairline pt-10">
+        <div class="max-w-2xl space-y-4">
+          <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
+            {locale === "en" ? "How we work" : "Cómo trabajamos"}
+          </h2>
+          <ol class="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            <li class="flex gap-2">
+              <span class="shrink-0 font-mono text-xs font-semibold text-[var(--accent)]">1</span>
+              {
+                locale === "en"
+                  ? "You describe the process and share the inputs and outputs you need."
+                  : "Describís el proceso y compartís las entradas y salidas que necesitás."
+              }
+            </li>
+            <li class="flex gap-2">
+              <span class="shrink-0 font-mono text-xs font-semibold text-[var(--accent)]">2</span>
+              {
+                locale === "en"
+                  ? "We agree on a written scope before any price or date is fixed."
+                  : "Acordamos un alcance escrito antes de fijar precio o fecha."
+              }
+            </li>
+            <li class="flex gap-2">
+              <span class="shrink-0 font-mono text-xs font-semibold text-[var(--accent)]">3</span>
+              {
+                locale === "en"
+                  ? "A 50% deposit reserves the work; delivery is under your brand if you are an agency."
+                  : "Un 50 % de adelanto reserva el trabajo; la entrega va bajo tu marca si sos una agencia."
+              }
+            </li>
+            <li class="flex gap-2">
+              <span class="shrink-0 font-mono text-xs font-semibold text-[var(--accent)]">4</span>
+              {
+                locale === "en"
+                  ? "One revision round is included. Everything else is quoted before it is built."
+                  : "Incluye una ronda de revisiones. Todo lo demás se cotiza antes de construirlo."
+              }
+            </li>
+          </ol>
+          <p class="mt-4 text-xs text-[var(--text-muted)] leading-relaxed">
+            {
+              locale === "en"
+                ? "The US$450 website price assumes an approved design, copy and brand materials; it is implementation, not design."
+                : "El precio de US$450 para webs asume diseño, textos y materiales de marca aprobados; es implementación, no diseño."
+            }
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

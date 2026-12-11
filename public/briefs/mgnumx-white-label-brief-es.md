@@ -25,9 +25,11 @@ Es gratuito y no requiere registro. Sirve para cotizar con un alcance concreto a
 
 ## 4. Servicio solicitado
 
-- [ ] Landing page — US$250
-- [ ] Web profesional — US$450
-- [ ] Automatización — desde US$500
+- [ ] Piloto de automatización — desde US$500
+- [ ] Integración a medida — presupuesto por alcance
+- [ ] Implementación de landing — US$250
+- [ ] Implementación de web — US$450
+- [ ] Soporte técnico continuo — presupuesto por contrato
 
 ## 5. Alcance
 
@@ -53,8 +55,11 @@ Es gratuito y no requiere registro. Sirve para cotizar con un alcance concreto a
 ## 8. Plazo y presupuesto
 
 - Fecha ideal de entrega:
-- ¿Aplica la garantía de 48 horas? Solo para landings estándar, con el alcance aceptado antes de empezar.
 - Presupuesto aprobado:
+
+El plazo de 48 horas aplica solo a una landing estándar de hasta cinco secciones, implementada desde diseño, textos y materiales aprobados, con alcance aceptado y el 50 % de adelanto pagado. Integraciones, contenido extra, materiales faltantes o demoras de terceros pasan el plazo a la propuesta.
+
+Los precios web asumen diseño, textos, marca y accesos aprobados. Cubren implementación, no diseño. El piloto de automatización cubre un proceso documentado, una fuente de entrada, una salida y un caso de aceptación; la infraestructura e integraciones adicionales se cotizan aparte.
 
 ## 9. Confidencialidad
 

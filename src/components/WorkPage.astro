@@ -17,12 +17,12 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Python Automation, PWA & Data Case Studies | MgnumX"
-    : "Casos de Estudio: Python, Scraping, PWAs y BI | MgnumX";
+    ? "Automation, AI & Data Case Studies | MgnumX"
+    : "Casos de Estudio: Automatización, IA y Datos | MgnumX";
 const description =
   locale === "en"
-    ? "10 curated software projects by MgnumX: 5 case studies (Python scrapers, offline PWAs, FastAPI + LLM), 3 SQL/BI pipelines, and 2 Playwright QA builds."
-    : "10 proyectos de MgnumX: 5 casos de estudio (scrapers Python, PWAs offline, FastAPI + LLM), 3 pipelines de datos y BI, y 2 proyectos de QA Playwright.";
+    ? "Commercial automation cases first, then technical evidence: offline PWAs, a verified lead pipeline, applied LLM fallback, and synthetic BI demos."
+    : "Primero automatización comercial, después evidencia técnica: PWAs offline, pipeline de prospección verificado, respaldo LLM local y demos BI sintéticas.";
 
 const pageUrl = absoluteUrl(Astro.url.pathname);
 const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos");
@@ -58,16 +58,16 @@ const jsonLd = [
     <div class="container-page">
       <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
         <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
-          {locale === "en" ? "Selected Software & Data Work" : "Software y Datos Seleccionados"}
+          {locale === "en" ? "Selected Work" : "Trabajo seleccionado"}
         </h1>
         <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          {locale === "en" ? "PORTFOLIO INDEX · 10 REPOSITORIES" : "ÍNDICE DE PROYECTOS · 10 REPOSITORIOS"}
+          {locale === "en" ? "COMMERCIAL CASES · TECHNICAL EVIDENCE · EXPERIMENTS" : "CASOS COMERCIALES · EVIDENCIA TÉCNICA · EXPERIMENTOS"}
         </p>
         <p class="text-[var(--text-secondary)] text-base">
           {
             locale === "en"
-              ? "Organized by depth and purpose rather than an unfiltered repository dump: 5 full case studies, 3 Data & BI pipelines, and 2 Lab/QA builds."
-              : "Organizado por profundidad y propósito, evitando un listado indiscriminado: 5 casos de estudio completos, 3 proyectos de Datos y BI y 2 piezas de Laboratorio y QA."
+              ? "Business problems first, technical evidence second. Each case states what is live, what is a demo, and what remains unbuilt."
+              : "Primero el problema de negocio, después la evidencia técnica. Cada caso aclara qué está en producción, qué es demo y qué falta."
           }
         </p>
 
@@ -131,14 +131,16 @@ const jsonLd = [
                   >
                     {t.readCaseStudy} →
                   </a>
-                  <a
-                    href={p.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-3.5 py-1.5 rounded border hairline text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)]"
-                  >
-                    {t.viewRepo} ↗
-                  </a>
+                  {p.repoUrl && (
+                    <a
+                      href={p.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3.5 py-1.5 rounded border hairline text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)]"
+                    >
+                      {t.viewRepo} ↗
+                    </a>
+                  )}
                 </div>
               </article>
             ))
@@ -185,9 +187,11 @@ const jsonLd = [
                         Demo ↗
                       </a>
                     )}
-                    <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] hover:underline">
-                      {t.viewRepo} ↗
-                    </a>
+                    {item.repoUrl && (
+                      <a href={item.repoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] hover:underline">
+                        {t.viewRepo} ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -229,9 +233,11 @@ const jsonLd = [
                 </div>
                 <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t hairline text-xs font-mono">
                   <span class="text-[var(--text-muted)]">{lab.stack.join(" · ")}</span>
-                  <a href={lab.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
-                    {t.viewRepo} ↗
-                  </a>
+                  {lab.repoUrl && (
+                    <a href={lab.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      {t.viewRepo} ↗
+                    </a>
+                  )}
                 </div>
               </article>
             ))

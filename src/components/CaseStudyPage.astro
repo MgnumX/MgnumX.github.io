@@ -47,7 +47,7 @@ const jsonLd = [
     image: absoluteUrl(project.screenshot ?? "/og-default.png"),
     applicationCategory: project.applicationCategory,
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
-    codeRepository: project.repoUrl,
+    ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
     programmingLanguage: project.stack,
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
@@ -112,14 +112,16 @@ const jsonLd = [
         </div>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
-          >
-            {t.viewRepo} (GitHub) ↗
-          </a>
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+            >
+              {t.viewRepo} (GitHub) ↗
+            </a>
+          )}
           {project.demoUrl && (
             <a
               href={project.demoUrl}
@@ -256,17 +258,21 @@ const jsonLd = [
             <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
               {t.caseSections.links}
             </h2>
-            <p class="text-sm text-[var(--text-secondary)] mt-1">{project.repoUrl}</p>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">
+              {project.repoUrl ?? (locale === "en" ? "Private source · aggregate results only" : "Fuente privada · solo resultados agregados")}
+            </p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
-            >
-              {t.viewRepo} ↗
-            </a>
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
+              >
+                {t.viewRepo} ↗
+              </a>
+            )}
             {project.demoUrl && (
               <a
                 href={project.demoUrl}

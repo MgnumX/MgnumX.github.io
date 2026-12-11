@@ -47,6 +47,14 @@ ROUTES = [
     "/es/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
     "/es/contact/",
     "/es/partners/",
+    "/services/",
+    "/es/services/",
+    "/work/webfactory/",
+    "/es/work/webfactory/",
+    "/work/international-lead-engine/",
+    "/es/work/international-lead-engine/",
+    "/work/retail-kpi-dashboard/",
+    "/es/work/retail-kpi-dashboard/",
 ]
 
 VIEWPORTS = [
@@ -317,6 +325,67 @@ def main():
                     if ov:
                         failures.append(f"Horizontal overflow on {route} at {label}px")
 
+            # Home commercial hierarchy gates
+            home_routes = {
+                "/": ("en", ["Less manual work", "More business", "Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
+                "/es/": ("es", ["Menos trabajo manual", "Más negocio", "Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
+            }
+            for route, (lang, tokens) in home_routes.items():
+                try:
+                    page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                    if page.get_attribute("html", "lang") != lang:
+                        failures.append(f"{route} has the wrong lang attribute")
+                    main_text = page.locator("main").inner_text()
+                    for token in tokens:
+                        if token not in main_text:
+                            failures.append(f"{route} is missing home token {token!r}")
+                    locale_path = "/es" if lang == "es" else ""
+                    # Commercial order: case-study links inside the selected-work section
+                    page_html = page.content()
+                    work_start = page_html.find('id="work"')
+                    if work_start == -1:
+                        failures.append(f"{route} missing selected-work section")
+                        continue
+                    work_end = page_html.find("<section", work_start + 10)
+                    work_html = page_html[work_start:work_end] if work_end != -1 else page_html[work_start:]
+                    hrefs = re.findall(r'href="([^"]*/work/[^"]*)"', work_html)
+                    ordered = []
+                    for href in hrefs:
+                        if href and href not in ordered:
+                            ordered.append(href)
+                    expected = [
+                        f"{locale_path}/work/libreta-barrio-fiado/",
+                        f"{locale_path}/work/webfactory/",
+                        f"{locale_path}/work/international-lead-engine/",
+                        f"{locale_path}/work/oniro/",
+                        f"{locale_path}/work/retail-kpi-dashboard/",
+                    ]
+                    seq = [h for h in ordered if h in expected]
+                    if seq != expected:
+                        failures.append(f"{route} projects are not in commercial order: {seq}")
+                except Exception as exc:
+                    failures.append(f"{route} home gate error: {exc}")
+
+            # Inventory demo gates: fixed fictional totals plus a working CSV download
+            demo_routes = {"/": "1,240", "/es/": "1.240"}
+            for route, total in demo_routes.items():
+                try:
+                    page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                    main_text = page.locator("main").inner_text()
+                    if total not in main_text:
+                        failures.append(f"{route} demo missing formatted total {total!r}")
+                    if "23" not in main_text or "8" not in main_text:
+                        failures.append(f"{route} demo missing low/out totals")
+                    if page.locator("[data-inventory-download]").count() != 1:
+                        failures.append(f"{route} demo missing CSV download button")
+                    with page.expect_download() as download_info:
+                        page.click("[data-inventory-download]")
+                    download = download_info.value
+                    if download.suggested_filename != "mgnumx-inventory-restock-demo.csv":
+                        failures.append(f"{route} demo wrong CSV filename: {download.suggested_filename}")
+                except Exception as exc:
+                    failures.append(f"{route} demo gate error: {exc}")
+
             # White-label landing content gates
             partner_routes = {
                 "/partners/": ("en", "/briefs/mgnumx-white-label-brief-en.md"),
@@ -341,6 +410,61 @@ def main():
                 canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
                 if not canonical.endswith(route):
                     failures.append(f"{route} has the wrong canonical: {canonical}")
+
+                # Prices must be bound to stable plan IDs, not array position
+                ld = json.loads(page.locator('script[type="application/ld+json"]').first.text_content() or "{}")
+                offers = {}
+                for node in ld.get("@graph", []):
+                    for offer in node.get("offers", []) if isinstance(node, dict) else []:
+                        name = offer.get("name", "")
+                        if "Automation pilot" in name or "Piloto" in name:
+                            offers["automation-pilot"] = offer
+                        elif "Custom integration" in name or "Integración a medida" in name:
+                            offers["custom-integration"] = offer
+                        elif "Landing implementation" in name or "Implementación de landing" in name:
+                            offers["landing"] = offer
+                        elif "Website implementation" in name or "Implementación de web" in name:
+                            offers["website"] = offer
+                        elif "support" in name.lower() or "Soporte" in name:
+                            offers["support"] = offer
+                checks = {
+                    "automation-pilot": lambda o: o.get("priceSpecification", {}).get("minPrice") == "500",
+                    "custom-integration": lambda o: "price" not in o and "priceSpecification" not in o,
+                    "landing": lambda o: o.get("price") == "250",
+                    "website": lambda o: o.get("price") == "450",
+                    "support": lambda o: "price" not in o and "priceSpecification" not in o,
+                }
+                for plan_id, check in checks.items():
+                    offer = offers.get(plan_id)
+                    if not offer:
+                        failures.append(f"{route} JSON-LD missing offer {plan_id}")
+                    elif not check(offer):
+                        failures.append(f"{route} JSON-LD wrong price for {plan_id}: {offer}")
+                for plan_id in ("automation-pilot", "custom-integration", "landing", "website", "support"):
+                    if page.locator(f"#{plan_id}").count() != 1:
+                        failures.append(f"{route} missing stable anchor #{plan_id}")
+
+            # Services page commercial gates
+            services_routes = {
+                "/services/": ("en", ["Business Process Automation", "Applied AI Integration", "Data & System Integration", "US$500"]),
+                "/es/services/": ("es", ["Automatización de Procesos de Negocio", "Integración de IA Aplicada", "Datos e Integración de Sistemas", "US$500"]),
+            }
+            for route, (lang, tokens) in services_routes.items():
+                try:
+                    page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                    main_text = page.locator("main").inner_text()
+                    for token in tokens:
+                        if token not in main_text:
+                            failures.append(f"{route} is missing commercial token {token!r}")
+                    if "juane.morillo@outlook.com" not in page.content():
+                        failures.append(f"{route} is missing the email CTA")
+                    if page.get_attribute("html", "lang") != lang:
+                        failures.append(f"{route} has the wrong lang attribute")
+                    canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
+                    if not canonical.endswith(route):
+                        failures.append(f"{route} has the wrong canonical: {canonical}")
+                except Exception as exc:
+                    failures.append(f"{route} service gate error: {exc}")
 
             # Verify the partner language switch
             page.goto(f"{BASE_URL}/partners/", wait_until="networkidle")

@@ -1,0 +1,30 @@
+---
+import { type ServiceOffering } from "../data/services";
+import { localePath, type Locale } from "../data/i18n";
+
+interface Props {
+  service: ServiceOffering;
+  locale: Locale;
+}
+
+const { service, locale } = Astro.props;
+const proof = service.proof[0];
+const href = proof
+  ? proof.slug
+    ? localePath(locale, `/work/${proof.slug}/`)
+    : proof.url
+  : null;
+const isExternal = proof && !proof.slug;
+---
+
+{href && (
+  <a
+    href={href}
+    target={isExternal ? "_blank" : undefined}
+    rel={isExternal ? "noopener noreferrer" : undefined}
+    class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)] hover:underline"
+  >
+    {locale === "en" ? "See proof" : "Ver evidencia"}
+    <span aria-hidden="true" class="arrow-glyph">→</span>
+  </a>
+)}

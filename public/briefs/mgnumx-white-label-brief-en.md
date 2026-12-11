@@ -25,9 +25,11 @@ It is free, needs no sign-up, and lets me quote a concrete scope before work sta
 
 ## 4. Requested service
 
-- [ ] Landing page — US$250
-- [ ] Professional website — US$450
-- [ ] Automation — from US$500
+- [ ] Automation pilot — from US$500
+- [ ] Custom integration — quoted by scope
+- [ ] Landing implementation — US$250
+- [ ] Website implementation — US$450
+- [ ] Ongoing technical support — quoted by contract
 
 ## 5. Scope
 
@@ -53,8 +55,11 @@ It is free, needs no sign-up, and lets me quote a concrete scope before work sta
 ## 8. Timeline and budget
 
 - Ideal delivery date:
-- Does the 48-hour guarantee apply? Standard landing pages only, with scope accepted before work starts.
 - Approved budget:
+
+The 48-hour timeline applies only to one standard landing of up to five sections, implemented from approved design, copy and assets, with scope accepted and the 50% deposit paid. Integrations, extra content, missing assets or third-party delays move the timeline to the proposal.
+
+Web prices assume approved design, copy, brand materials and access. They cover implementation, not design. Automation pilots cover one documented process, one input source, one output and one acceptance case; infrastructure and additional integrations are quoted separately.
 
 ## 9. Confidentiality
 
