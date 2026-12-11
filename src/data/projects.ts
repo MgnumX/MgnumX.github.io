@@ -12,6 +12,7 @@ export interface FeaturedProject {
   seoDescription: Record<Locale, string>;
   h1Subtitle: Record<Locale, string>;
   applicationCategory: string;
+  publishedAt?: string;
   repoUrl?: string;
   demoUrl?: string;
   screenshot?: string;
@@ -36,8 +37,9 @@ export interface CompactProject {
   slug: string;
   category: "analytics" | "lab";
   name: string;
-  repoUrl: string;
+  repoUrl?: string;
   demoUrl?: string;
+  caseHref?: string;
   screenshot?: string;
   screenshotWidth?: number;
   screenshotHeight?: number;
@@ -51,7 +53,7 @@ export interface CompactProject {
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     slug: "jobs-es",
-    order: "07",
+    order: "06",
     category: "featured",
     diagramKey: "jobs-es",
     name: "jobs-es",
@@ -158,7 +160,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "libreta-barrio-fiado",
-    order: "02",
+    order: "01",
     category: "featured",
     diagramKey: "libreta",
     name: "Libreta (Barrio Fiado)",
@@ -284,6 +286,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Flujo de Webs de Negocio con Evidencia",
     },
     applicationCategory: "DeveloperApplication",
+    publishedAt: "2026-12-11",
     repoUrl: "https://github.com/MgnumX/webfactory",
     status: {
       en: "Open-source workflow · v1.1.0",
@@ -385,6 +388,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Pipeline Interno de Descubrimiento y Verificación",
     },
     applicationCategory: "BusinessApplication",
+    publishedAt: "2026-12-11",
     status: {
       en: "Internal MVP · 48 offline tests",
       es: "MVP interno · 48 tests offline",
@@ -590,6 +594,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       es: "Dashboard de KPI Retail sin Servidor",
     },
     applicationCategory: "BusinessApplication",
+    publishedAt: "2026-12-11",
     repoUrl: "https://github.com/MgnumX/retail-kpi-dashboard",
     demoUrl: "https://mgnumx.github.io/retail-kpi-dashboard/",
     screenshot: "/images/projects/retail-kpi-dashboard.webp",
@@ -680,7 +685,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "dj-ai",
-    order: "06",
+    order: "LAB",
     category: "featured",
     diagramKey: "dj-ai",
     name: "dj-ai",
@@ -783,7 +788,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "scraper-empleos",
-    order: "08",
+    order: "07",
     category: "featured",
     diagramKey: "scraper-empleos",
     name: "scraper-empleos",
@@ -985,6 +990,45 @@ export const LAB_PROJECTS: CompactProject[] = [
       es: "Experimento HTML/CSS/JS (requestAnimationFrame + Web Audio); sin tests automatizados.",
     },
   },
+  {
+    slug: "dj-ai",
+    category: "lab",
+    name: "dj-ai",
+    repoUrl: "https://github.com/MgnumX/dj-ai",
+    caseHref: "/work/dj-ai/",
+    status: {
+      en: "Experiment · synthetic audio",
+      es: "Experimento · audio sintético",
+    },
+    stack: ["Python", "librosa", "NumPy", "SciPy", "pytest"],
+    summary: {
+      en: "Local audio analysis and three-act DJ set planner. A lab prototype, not a commercial case study.",
+      es: "Análisis local de audio y planificador de sets DJ en tres actos. Prototipo de laboratorio, no un caso comercial.",
+    },
+    evidence: {
+      en: "8/8 pure-logic tests; synthetic WAVs only, with real-audio tuning still pending.",
+      es: "8/8 tests de lógica pura; solo WAV sintéticos, con calibración de audio real pendiente.",
+    },
+  },
+  {
+    slug: "marihuaneros",
+    category: "lab",
+    name: "marihuaneros",
+    demoUrl: "https://marihuaneros.com",
+    status: {
+      en: "Owned editorial product · Live",
+      es: "Proyecto editorial propio · En vivo",
+    },
+    stack: ["Astro", "Cloudflare Pages", "Markdown", "Editorial SEO"],
+    summary: {
+      en: "Independent Spanish-language magazine about cannabis culture, legislation and responsible use, with source-checked country guides.",
+      es: "Revista independiente en español sobre cultura, legislación y uso responsable del cannabis, con guías de país basadas en fuentes.",
+    },
+    evidence: {
+      en: "Live public editorial site; owned project, not a client engagement.",
+      es: "Sitio editorial público en vivo; proyecto propio, no un encargo de cliente.",
+    },
+  },
 ];
 
 export const HOME_FEATURED_SLUGS = [
@@ -997,6 +1041,13 @@ export const HOME_FEATURED_SLUGS = [
 
 export const TECHNICAL_EVIDENCE_SLUGS = ["jobs-es", "scraper-empleos"] as const;
 
+export const WORK_CASE_STUDY_SLUGS = [
+  ...HOME_FEATURED_SLUGS,
+  ...TECHNICAL_EVIDENCE_SLUGS,
+] as const;
+
+export const CASE_STUDY_SLUGS = [...WORK_CASE_STUDY_SLUGS, "dj-ai"] as const;
+
 export function getFeaturedBySlug(slug: string): FeaturedProject | undefined {
   return FEATURED_PROJECTS.find((p) => p.slug === slug);
 }
@@ -1005,4 +1056,8 @@ export function getProjectBySlug(slug: string): FeaturedProject {
   const project = getFeaturedBySlug(slug);
   if (!project) throw new Error(`Unknown project slug: ${slug}`);
   return project;
+}
+
+export function getCaseStudyProjects(): FeaturedProject[] {
+  return CASE_STUDY_SLUGS.map(getProjectBySlug);
 }

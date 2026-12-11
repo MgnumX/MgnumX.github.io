@@ -565,16 +565,28 @@ const proofStats =
                   <span class="font-mono text-[11px] text-[var(--text-muted)]">
                     {lab.stack.join(" · ")}
                   </span>
-                  {lab.repoUrl && (
-                    <a
-                      href={lab.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-mono text-xs text-[var(--accent)] hover:underline"
-                    >
-                      {t.viewRepo} ↗
-                    </a>
-                  )}
+                  <div class="flex flex-wrap gap-3 font-mono text-xs">
+                    {lab.caseHref && (
+                      <a href={localePath(locale, lab.caseHref)} class="text-[var(--accent)] hover:underline">
+                        {t.readCaseStudy} →
+                      </a>
+                    )}
+                    {lab.demoUrl && (
+                      <a href={lab.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                        {t.liveDemo} ↗
+                      </a>
+                    )}
+                    {lab.repoUrl && (
+                      <a
+                        href={lab.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[var(--accent)] hover:underline"
+                      >
+                        {t.viewRepo} ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))

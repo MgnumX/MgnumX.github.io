@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { ENGINEERING_NOTES } from "../../data/writing";
-import { FEATURED_PROJECTS } from "../../data/projects";
+import { getCaseStudyProjects } from "../../data/projects";
 
 function esc(str: string): string {
   return str
@@ -19,10 +19,10 @@ export const GET: APIRoute = () => {
       date: new Date(`${n.date}T00:00:00Z`).toUTCString(),
       desc: n.summary.es,
     })),
-    ...FEATURED_PROJECTS.map((p) => ({
+    ...getCaseStudyProjects().map((p) => ({
       title: `Caso de Estudio: ${p.name}`,
       link: `${site}/es/work/${p.slug}/`,
-      date: new Date("2026-11-28T00:00:00Z").toUTCString(),
+      date: new Date(`${p.publishedAt ?? "2026-11-28"}T00:00:00Z`).toUTCString(),
       desc: p.tagline.es,
     })),
   ];

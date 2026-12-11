@@ -14,9 +14,8 @@ npm run dev      # http://localhost:4321
 ## Build & Verify
 
 ```bash
-npm run build    # astro check && astro build -> dist/
+npm run build    # astro check + inventory unit tests + astro build -> dist/
 python3 scripts/ci_verify.py   # 38 routes, SEO, JSON-LD, links, a11y, responsive, demo CSV
-node --test scripts/inventory_demo.test.mjs
 ```
 
 `ci_verify.py` starts its own Astro preview server on port 4321 and requires Python `playwright` plus `google-chrome-stable` or Playwright Chromium.

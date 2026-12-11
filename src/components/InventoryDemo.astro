@@ -1,6 +1,6 @@
 ---
 import { localePath, type Locale } from "../data/i18n";
-import { createInventory, summarizeInventory } from "../scripts/inventory.mjs";
+import { createInventory, summarizeInventory, toCsv } from "../scripts/inventory.mjs";
 
 interface Props {
   locale: Locale;
@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const summary = summarizeInventory(createInventory());
 const preview = summary.queue.slice(0, 5);
-const csvQueue = summary.queue;
+const csvHref = `data:text/csv;charset=utf-8,${encodeURIComponent(toCsv(summary.queue))}`;
 
 const copy =
   locale === "en"
@@ -40,7 +40,6 @@ const copy =
         foot: "Demo ilustrativa del tipo de flujo que se construye para comercios y ferreterías.",
       };
 
-const csvData = JSON.stringify(csvQueue);
 ---
 
 <section class="border-b hairline py-12 sm:py-16">
@@ -119,13 +118,14 @@ const csvData = JSON.stringify(csvQueue);
             <p class="text-xs text-[var(--text-muted)]">{copy.foot}</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
+            <a
+              href={csvHref}
+              download="mgnumx-inventory-restock-demo.csv"
               data-inventory-download
-              class="inline-flex min-h-10 items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] cursor-pointer"
+              class="inline-flex min-h-10 items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
             >
               {copy.cta} <span aria-hidden="true">↓</span>
-            </button>
+            </a>
             <a
               href={localePath(locale, "/contact/")}
               class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)] hover:underline"
@@ -136,44 +136,8 @@ const csvData = JSON.stringify(csvQueue);
           </div>
         </div>
 
-        <p data-inventory-status aria-live="polite" class="text-xs text-[var(--status-ok-text)] min-h-[1em]"></p>
       </div>
     </div>
   </div>
-
-  <script is:inline define:vars={{ csvData }}>
-    (() => {
-      const payload = JSON.parse(csvData);
-      const header = ["sku", "product", "current_stock", "reorder_point", "reorder_quantity"];
-      const escape = (v) => {
-        const s = String(v);
-        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-      };
-      const rows = payload.map((p) =>
-        [p.sku, p.product, p.stock, p.reorderPoint, p.reorderQuantity].map(escape).join(",")
-      );
-      const csv = [header.join(","), ...rows].join("\n");
-      const button = document.querySelector("[data-inventory-download]");
-      const status = document.querySelector("[data-inventory-status]");
-      if (!button) return;
-      button.addEventListener("click", () => {
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "mgnumx-inventory-restock-demo.csv";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        if (status) {
-          status.textContent =
-            document.documentElement.lang === "es"
-              ? "CSV ficticio generado. No se envió ningún dato."
-              : "Fictional CSV generated. Nothing was sent.";
-        }
-      });
-    })();
-  </script>
 
 </section>

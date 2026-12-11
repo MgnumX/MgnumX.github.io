@@ -49,8 +49,15 @@ const jsonLd = [
       "@type": "Offer",
       name: service.title[locale],
       description: service.problem[locale],
-      price: service.price[locale],
-      priceCurrency: "USD",
+      ...(service.id === "business-automation"
+        ? {
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: "500",
+              priceCurrency: "USD",
+            },
+          }
+        : {}),
     })),
   },
   buildBreadcrumbList([
