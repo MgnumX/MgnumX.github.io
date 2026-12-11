@@ -457,6 +457,25 @@ def main():
                 except Exception as exc:
                     failures.append(f"{route} demo gate error: {exc}")
 
+            # The download must work with JavaScript disabled, not only as a data URL in the DOM
+            nojs = browser.new_context(java_script_enabled=False, accept_downloads=True)
+            nojs_page = nojs.new_page()
+            for route in demo_routes:
+                try:
+                    nojs_page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
+                    link = nojs_page.locator("a[data-inventory-download][download]")
+                    if link.count() != 1:
+                        failures.append(f"{route} no-JS demo download link missing")
+                        continue
+                    with nojs_page.expect_download() as download_info:
+                        link.click()
+                    download = download_info.value
+                    if download.suggested_filename != "mgnumx-inventory-restock-demo.csv":
+                        failures.append(f"{route} no-JS demo wrong filename: {download.suggested_filename}")
+                except Exception as exc:
+                    failures.append(f"{route} no-JS demo gate error: {exc}")
+            nojs.close()
+
             # White-label landing content gates
             partner_routes = {
                 "/partners/": ("en", "/briefs/mgnumx-white-label-brief-en.md"),
@@ -550,8 +569,10 @@ def main():
                     if automation.get("priceSpecification", {}).get("minPrice") != "500" or automation.get("priceSpecification", {}).get("priceCurrency") != "USD":
                         failures.append(f"{route} automation offer must expose minPrice 500 USD, got {automation}")
                     for service_id in ("applied-ai", "data-integration"):
-                        offer = offers.get(service_id, {})
-                        if "price" in offer or "priceCurrency" in offer or "priceSpecification" in offer:
+                        offer = offers.get(service_id)
+                        if not offer:
+                            failures.append(f"{route} JSON-LD missing offer {service_id}")
+                        elif "price" in offer or "priceCurrency" in offer or "priceSpecification" in offer:
                             failures.append(f"{route} {service_id} must not publish a non-numeric price: {offer}")
                 except Exception as exc:
                     failures.append(f"{route} service gate error: {exc}")
