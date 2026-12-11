@@ -6,13 +6,13 @@ export interface FeaturedProject {
   slug: string;
   order: string;
   category: "featured";
-  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos";
+  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail";
   name: string;
   seoTitle: Record<Locale, string>;
   seoDescription: Record<Locale, string>;
   h1Subtitle: Record<Locale, string>;
   applicationCategory: string;
-  repoUrl: string;
+  repoUrl?: string;
   demoUrl?: string;
   screenshot?: string;
   screenshotAlt?: Record<Locale, string>;
@@ -51,7 +51,7 @@ export interface CompactProject {
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     slug: "jobs-es",
-    order: "01",
+    order: "07",
     category: "featured",
     diagramKey: "jobs-es",
     name: "jobs-es",
@@ -266,8 +266,213 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
   },
   {
-    slug: "oniro",
+    slug: "webfactory",
+    order: "02",
+    category: "featured",
+    diagramKey: "webfactory",
+    name: "WebFactory",
+    seoTitle: {
+      en: "WebFactory: Evidence-Led Business Website Workflow | MgnumX",
+      es: "WebFactory: Flujo de Webs de Negocio con Evidencia | MgnumX",
+    },
+    seoDescription: {
+      en: "Reusable agent workflow for business websites: brief, evidence-based research, original design, independent QA and handoff. A process, not a template.",
+      es: "Flujo reutilizable para webs de negocio: brief, investigación con fuentes, diseño propio, QA independiente y entrega. Un proceso, no una plantilla.",
+    },
+    h1Subtitle: {
+      en: "Evidence-Led Business Website Workflow",
+      es: "Flujo de Webs de Negocio con Evidencia",
+    },
+    applicationCategory: "DeveloperApplication",
+    repoUrl: "https://github.com/MgnumX/webfactory",
+    status: {
+      en: "Open-source workflow · v1.1.0",
+      es: "Flujo open-source · v1.1.0",
+    },
+    statusTone: "ok",
+    stack: ["Python", "Agent skills", "Markdown", "CI quality gates"],
+    tagline: {
+      en: "A repeatable process for business websites: record sources and assumptions, separate design from implementation, and require independent QA before handoff.",
+      es: "Un proceso repetible para webs de negocio: registrar fuentes y supuestos, separar diseño de implementación y exigir QA independiente antes de entregar.",
+    },
+    headlineMetric: {
+      en: "v1.1.0 · CI green · comparative benchmark 0/9 pending",
+      es: "v1.1.0 · CI en verde · benchmark comparativo 0/9 pendiente",
+    },
+    problem: {
+      en: "Business websites are often built from prompts and taste alone: no source record, no independent QA, and no separation between design decisions and implementation.",
+      es: "Las webs de negocio suelen construirse solo con prompts y gusto: sin registro de fuentes, sin QA independiente y sin separar decisiones de diseño de la implementación.",
+    },
+    context: {
+      en: "Built as a reusable skill for agent-driven website work, with optional third-party tools documented but not bundled. It is a workflow, not a website framework or autonomous deployment service.",
+      es: "Construido como skill reutilizable para sitios guiados por agentes, con herramientas opcionales documentadas pero no incluidas. Es un flujo, no un framework de webs ni un servicio de despliegue autónomo.",
+    },
+    solution: {
+      en: "The workflow runs brief, evidence-based research, original design, implementation, independent QA and handoff as separate phases, with a state file and evidence gates before production approval.",
+      es: "El flujo ejecuta brief, investigación con fuentes, diseño propio, implementación, QA independiente y entrega como fases separadas, con un archivo de estado y puertas de evidencia antes de aprobar producción.",
+    },
+    architectureSummary: {
+      en: "Brief → Sources & evidence → Design system → Implementation → Independent QA → Handoff (production approval is separate).",
+      es: "Brief → Fuentes y evidencia → Sistema de diseño → Implementación → QA independiente → Entrega (la aprobación de producción es aparte).",
+    },
+    decisions: {
+      en: [
+        "Kept production publishing behind a separate, explicit approval instead of letting the agent deploy on its own.",
+        "Recorded sources and assumptions instead of presenting taste as fact.",
+        "Documented the pending 0/9 paired-site benchmark instead of claiming comparative superiority.",
+      ],
+      es: [
+        "La publicación en producción queda detrás de una aprobación explícita, en lugar de que el agente despliegue solo.",
+        "Registra fuentes y supuestos en lugar de presentar el gusto como hecho.",
+        "Documenta el benchmark de sitios pendiente 0/9 en lugar de afirmar superioridad comparativa.",
+      ],
+    },
+    implementation: {
+      en: [
+        "Python scripts initialize the project state, run quality gates, and validate evaluation fixtures with the standard library.",
+        "GitHub Actions runs unit tests and the evaluation contract on every push and pull request.",
+        "SKILL.md and references/ define the phase evidence, QA report and handoff contract.",
+      ],
+      es: [
+        "Scripts en Python inicializan el estado del proyecto, ejecutan puertas de calidad y validan fixtures de evaluación con la librería estándar.",
+        "GitHub Actions ejecuta tests unitarios y el contrato de evaluación en cada push y pull request.",
+        "SKILL.md y references/ definen la evidencia por fase, el informe de QA y el contrato de entrega.",
+      ],
+    },
+    results: {
+      en: [
+        "CI run #6 on main (commit b6718f7, 2026-12-01) completed successfully.",
+        "v1.1.0 hardens evidence-backed QA and evaluation gates; the paired site benchmark remains 0/9.",
+      ],
+      es: [
+        "La corrida CI #6 en main (commit b6718f7, 2026-12-01) terminó en verde.",
+        "v1.1.0 endurece las puertas de QA y evaluación con evidencia; el benchmark de sitios sigue en 0/9.",
+      ],
+    },
+    limitations: {
+      en: [
+        "No production client site has been delivered and documented yet.",
+        "Comparative benchmark pending: no superiority over other workflows is claimed.",
+        "Optional third-party tools are not bundled or installed by the workflow.",
+      ],
+      es: [
+        "Aún no se ha entregado y documentado un sitio de cliente en producción.",
+        "Benchmark comparativo pendiente: no se afirma superioridad sobre otros flujos.",
+        "Las herramientas opcionales no vienen incluidas ni se instalan automáticamente.",
+      ],
+    },
+    nextSteps: {
+      en: ["Complete the 9 paired site evaluations and publish the benchmark deltas."],
+      es: ["Completar los 9 pares de sitios y publicar los deltas del benchmark."],
+    },
+  },
+  {
+    slug: "international-lead-engine",
     order: "03",
+    category: "featured",
+    diagramKey: "lead-engine",
+    name: "International Lead Engine",
+    seoTitle: {
+      en: "International Lead Engine: Verified Lead Pipeline | MgnumX",
+      es: "International Lead Engine: Pipeline de Prospección | MgnumX",
+    },
+    seoDescription: {
+      en: "Internal Python pipeline that discovers, verifies and ranks white-label web opportunities: 48 tests, 87 postings re-checked, no sales claimed.",
+      es: "Pipeline interno en Python que descubre, verifica y clasifica oportunidades white-label: 48 tests, 87 publicaciones re-verificadas, sin ventas atribuidas.",
+    },
+    h1Subtitle: {
+      en: "Internal Lead Discovery & Verification Pipeline",
+      es: "Pipeline Interno de Descubrimiento y Verificación",
+    },
+    applicationCategory: "BusinessApplication",
+    status: {
+      en: "Internal MVP · 48 offline tests",
+      es: "MVP interno · 48 tests offline",
+    },
+    statusTone: "ok",
+    stack: ["Python 3.11", "httpx", "BeautifulSoup", "pydantic", "SQLite", "pytest"],
+    tagline: {
+      en: "Finding real buyers of web development and automation means opening hundreds of postings without knowing whether the buyer still exists. This pipeline re-checks every evidence URL and scores deterministically.",
+      es: "Encontrar compradores reales de desarrollo web y automatización exige abrir cientos de publicaciones sin saber si el comprador sigue activo. Este pipeline reabre cada URL de evidencia y puntúa de forma determinista.",
+    },
+    headlineMetric: {
+      en: "48/48 tests · 87 postings verified · 14 A/S prospects · 0 sales claimed",
+      es: "48/48 tests · 87 publicaciones verificadas · 14 prospectos A/S · 0 ventas atribuidas",
+    },
+    problem: {
+      en: "Public marketplaces mix real buyer requests with staffing ads, seller offers and old posts. Manual review is slow, and an LLM making the decision would be hard to audit.",
+      es: "Los marketplaces públicos mezclan pedidos reales con anuncios de staffing, ofertas de vendedores y publicaciones viejas. La revisión manual es lenta, y un LLM tomando la decisión sería difícil de auditar.",
+    },
+    context: {
+      en: "Built as an internal operations tool for MgnumX, not as a customer product. It reads public pages only, respects robots.txt and never sends outreach automatically.",
+      es: "Construido como herramienta interna de operaciones para MgnumX, no como producto para clientes. Solo lee páginas públicas, respeta robots.txt y nunca envía mensajes automáticamente.",
+    },
+    solution: {
+      en: "A reproducible DISCOVER → FETCH → EXTRACT → VERIFY → SCORE → EXPORT pipeline: deterministic 100-point scoring, SQLite persistence, and a standalone HTML dashboard with CSV/JSON export.",
+      es: "Un pipeline reproducible DISCOVER → FETCH → EXTRACT → VERIFY → SCORE → EXPORT: puntuación determinista sobre 100, persistencia SQLite y dashboard HTML autónomo con exportación CSV/JSON.",
+    },
+    architectureSummary: {
+      en: "Public sources → per-host rate limit + TTL cache → signal/classifier rules → evidence re-fetch → deterministic score → SQLite → CSV/JSON/dashboard.",
+      es: "Fuentes públicas → rate limit por host + caché TTL → reglas de señal/clasificación → re-verificación de evidencia → score determinista → SQLite → CSV/JSON/dashboard.",
+    },
+    decisions: {
+      en: [
+        "Kept the deterministic scorer in charge: the experimental model probe never feeds score.",
+        "Refused to scrape blocked directories (Clutch, DesignRush, Sortlist) instead of adding proxies.",
+        "Separated facts, inferences and unknowns in every row so the operator does not mistake a score for sales intent.",
+      ],
+      es: [
+        "El scorer determinista sigue al mando: el probe experimental de modelos nunca alimenta el score.",
+        "Se rechazó raspar directorios bloqueados (Clutch, DesignRush, Sortlist) en lugar de agregar proxies.",
+        "Cada fila separa hechos, inferencias e incógnitas para que el operador no confunda un score con intención de compra.",
+      ],
+    },
+    implementation: {
+      en: [
+        "Five public sources registered with observed yield; two produced all rows in the documented run.",
+        "Every candidate is upserted to SQLite immediately, so an interrupted run keeps what it already fetched.",
+        "48 offline tests cover scoring, extraction, verification and export without network calls.",
+      ],
+      es: [
+        "Cinco fuentes públicas registradas con rendimiento observado; dos produjeron todas las filas de la corrida documentada.",
+        "Cada candidato se guarda en SQLite de inmediato, así una corrida interrumpida conserva lo ya obtenido.",
+        "48 tests offline cubren scoring, extracción, verificación y exportación sin llamadas de red.",
+      ],
+    },
+    results: {
+      en: [
+        "48/48 tests passed (commit e1c3461, 2026-12-11, 0.59s).",
+        "Documented run on 2026-12-08: 87 public postings re-checked and 14 A/S prospects (2 S + 12 A); 10 proposals drafted without invented facts.",
+        "Verification means the quoted snippet was re-found on the evidence page. It is not proof of purchase intent or current availability.",
+      ],
+      es: [
+        "48/48 tests aprobados (commit e1c3461, 2026-12-11, 0,59 s).",
+        "Corrida documentada del 2026-12-08: 87 publicaciones públicas re-verificadas y 14 prospectos A/S (2 S + 12 A); 10 propuestas redactadas sin inventar datos.",
+        "Verificar significa que la cita se reencontró en la página de evidencia. No prueba intención de compra ni disponibilidad actual.",
+      ],
+    },
+    limitations: {
+      en: [
+        "Verification is not corroboration and does not prove the buyer is still hiring.",
+        "Blocked directories are not scraped; agency-directory prospects are a known gap.",
+        "No sales or revenue can be attributed to this tool yet.",
+        "Source is private; only aggregate, non-identifying results are published.",
+      ],
+      es: [
+        "Verificar no es corroborar y no prueba que el comprador siga contratando.",
+        "Los directorios bloqueados no se raspan; los prospectos de directorios de agencias son una brecha conocida.",
+        "Aún no se pueden atribuir ventas ni ingresos a esta herramienta.",
+        "La fuente es privada; solo se publican resultados agregados no identificatorios.",
+      ],
+    },
+    nextSteps: {
+      en: ["Run a 150-post US/Freelancer batch, then measure replies and scoped conversations."],
+      es: ["Ejecutar un lote de 150 publicaciones en US/Freelancer y medir respuestas y conversaciones con alcance."],
+    },
+  },
+  {
+    slug: "oniro",
+    order: "04",
     category: "featured",
     diagramKey: "oniro",
     name: "oniro",
@@ -367,8 +572,115 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
   },
   {
+    slug: "retail-kpi-dashboard",
+    order: "05",
+    category: "featured",
+    diagramKey: "retail",
+    name: "Retail KPI Dashboard",
+    seoTitle: {
+      en: "Retail KPI Dashboard: Zero-Server BI Demo | MgnumX",
+      es: "Retail KPI Dashboard: Demo BI sin Servidor | MgnumX",
+    },
+    seoDescription: {
+      en: "Python pipeline generating 5,000 synthetic retail orders and compiling an interactive Plotly dashboard with no server. Synthetic data, not client results.",
+      es: "Pipeline en Python con 5.000 órdenes sintéticas que compila un dashboard Plotly interactivo sin servidor. Datos sintéticos, no resultados de clientes.",
+    },
+    h1Subtitle: {
+      en: "Zero-Server Retail KPI Dashboard",
+      es: "Dashboard de KPI Retail sin Servidor",
+    },
+    applicationCategory: "BusinessApplication",
+    repoUrl: "https://github.com/MgnumX/retail-kpi-dashboard",
+    demoUrl: "https://mgnumx.github.io/retail-kpi-dashboard/",
+    screenshot: "/images/projects/retail-kpi-dashboard.webp",
+    screenshotAlt: {
+      en: "Retail KPI Dashboard interactive Plotly view showing synthetic sales KPIs and monthly trend charts",
+      es: "Vista del dashboard interactivo Retail KPI con métricas sintéticas y gráficos Plotly",
+    },
+    status: {
+      en: "Live demo · synthetic data",
+      es: "Demo en vivo · datos sintéticos",
+    },
+    statusTone: "ok",
+    stack: ["Python", "Pandas", "Plotly", "Static HTML", "GitHub Actions"],
+    tagline: {
+      en: "Raw CSVs and manual checks hide regressions until a report breaks in front of stakeholders. This pipeline generates synthetic retail orders and compiles a filterable, serverless dashboard.",
+      es: "Los CSV sin validar y las revisiones manuales ocultan regresiones hasta que un informe falla ante los responsables. Este pipeline genera órdenes sintéticas y compila un dashboard filtrable sin servidor.",
+    },
+    headlineMetric: {
+      en: "5,000 synthetic orders · zero-server Plotly HTML · CI deploy",
+      es: "5.000 órdenes sintéticas · Plotly sin servidor · deploy CI",
+    },
+    problem: {
+      en: "Small teams still review sales data in spreadsheets, so a broken formula or stale CSV surfaces only when someone presents the numbers.",
+      es: "Los equipos pequeños aún revisan ventas en hojas de cálculo, así que una fórmula rota o un CSV viejo aparece recién cuando alguien presenta los números.",
+    },
+    context: {
+      en: "Built as a public demo on synthetic data to show the pipeline shape without exposing client information. It is not a claim of savings or results for a real retailer.",
+      es: "Construido como demo pública sobre datos sintéticos para mostrar la forma del pipeline sin exponer información de clientes. No es una afirmación de ahorros ni resultados para un comercio real.",
+    },
+    solution: {
+      en: "A Python generator creates 5,000 synthetic orders, Pandas computes KPIs and monthly trends, and Plotly compiles a standalone HTML dashboard deployed on GitHub Pages.",
+      es: "Un generador en Python crea 5.000 órdenes sintéticas, Pandas calcula KPIs y tendencias mensuales, y Plotly compila un dashboard HTML autónomo desplegado en GitHub Pages.",
+    },
+    architectureSummary: {
+      en: "Synthetic order generator → Pandas ETL → KPI aggregation → Plotly figures → standalone HTML → GitHub Pages.",
+      es: "Generador de órdenes sintéticas → ETL en Pandas → agregación de KPI → figuras Plotly → HTML autónomo → GitHub Pages.",
+    },
+    decisions: {
+      en: [
+        "Used synthetic data so the demo can be public without exposing any real customer or retailer.",
+        "Compiled a static HTML file instead of running a server, so the dashboard opens without infrastructure.",
+        "Kept the deploy in GitHub Actions so a broken build is visible before publication.",
+      ],
+      es: [
+        "Se usaron datos sintéticos para que la demo sea pública sin exponer clientes ni comercios reales.",
+        "Se compiló un HTML estático en lugar de levantar un servidor, así el dashboard abre sin infraestructura.",
+        "El deploy corre en GitHub Actions para que un build roto se vea antes de publicar.",
+      ],
+    },
+    implementation: {
+      en: [
+        "Python script generates orders with explicit fields and reproducible output.",
+        "Pandas computes totals, monthly revenue and category breakdowns.",
+        "Plotly builds the interactive charts embedded in one HTML file.",
+      ],
+      es: [
+        "El script en Python genera órdenes con campos explícitos y salida reproducible.",
+        "Pandas calcula totales, ingresos mensuales y desglose por categoría.",
+        "Plotly construye los gráficos interactivos embebidos en un solo archivo HTML.",
+      ],
+    },
+    results: {
+      en: [
+        "Live demo verified: https://mgnumx.github.io/retail-kpi-dashboard/ returns HTTP 200.",
+        "Build and deployment run through GitHub Actions (deploy.yml).",
+        "All published numbers are synthetic and labeled as such.",
+      ],
+      es: [
+        "Demo en vivo verificada: https://mgnumx.github.io/retail-kpi-dashboard/ responde HTTP 200.",
+        "El build y el despliegue corren en GitHub Actions (deploy.yml).",
+        "Todas las cifras publicadas son sintéticas y están etiquetadas como tales.",
+      ],
+    },
+    limitations: {
+      en: [
+        "Synthetic dataset: it does not represent a real retailer's sales or savings.",
+        "No authentication or multi-user persistence; it is a read-only demo.",
+      ],
+      es: [
+        "Dataset sintético: no representa ventas ni ahorros de un comercio real.",
+        "Sin autenticación ni persistencia multiusuario; es una demo de solo lectura.",
+      ],
+    },
+    nextSteps: {
+      en: ["Add a documented walkthrough from raw CSV to KPI and a second dataset."],
+      es: ["Sumar un recorrido documentado de CSV crudo a KPI y un segundo dataset."],
+    },
+  },
+  {
     slug: "dj-ai",
-    order: "04",
+    order: "06",
     category: "featured",
     diagramKey: "dj-ai",
     name: "dj-ai",
@@ -471,7 +783,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "scraper-empleos",
-    order: "05",
+    order: "08",
     category: "featured",
     diagramKey: "scraper-empleos",
     name: "scraper-empleos",
@@ -574,33 +886,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const ANALYTICS_PROJECTS: CompactProject[] = [
   {
-    slug: "retail-kpi-dashboard",
-    category: "analytics",
-    name: "Retail KPI Dashboard",
-    repoUrl: "https://github.com/MgnumX/retail-kpi-dashboard",
-    demoUrl: "https://mgnumx.github.io/retail-kpi-dashboard/",
-    screenshot: "/images/projects/retail-kpi-dashboard.webp",
-    screenshotWidth: 960,
-    screenshotHeight: 600,
-    screenshotAlt: {
-      en: "Retail KPI Dashboard interactive Plotly view showing synthetic sales KPIs and monthly trend charts",
-      es: "Vista del dashboard interactivo Retail KPI con métricas sintéticas y gráficos Plotly",
-    },
-    status: {
-      en: "Live Demo · Synthetic data",
-      es: "Demo en vivo · Datos sintéticos",
-    },
-    stack: ["Python", "Pandas", "Plotly", "Static HTML", "GitHub Actions"],
-    summary: {
-      en: "Generates 5,000 synthetic retail orders in Python and compiles a zero-server interactive Plotly dashboard deployed on GitHub Pages.",
-      es: "Genera 5.000 órdenes sintéticas en Python y compila un tablero Plotly HTML sin servidor publicado en GitHub Pages.",
-    },
-    evidence: {
-      en: "Live HTTP 200 verified via deploy.yml.",
-      es: "Demo HTTP 200 verificada vía deploy.yml.",
-    },
-  },
-  {
     slug: "gaming-bi-dashboard",
     category: "analytics",
     name: "Gaming BI Dashboard",
@@ -702,6 +987,22 @@ export const LAB_PROJECTS: CompactProject[] = [
   },
 ];
 
+export const HOME_FEATURED_SLUGS = [
+  "libreta-barrio-fiado",
+  "webfactory",
+  "international-lead-engine",
+  "oniro",
+  "retail-kpi-dashboard",
+] as const;
+
+export const TECHNICAL_EVIDENCE_SLUGS = ["jobs-es", "scraper-empleos"] as const;
+
 export function getFeaturedBySlug(slug: string): FeaturedProject | undefined {
   return FEATURED_PROJECTS.find((p) => p.slug === slug);
+}
+
+export function getProjectBySlug(slug: string): FeaturedProject {
+  const project = getFeaturedBySlug(slug);
+  if (!project) throw new Error(`Unknown project slug: ${slug}`);
+  return project;
 }

@@ -25,20 +25,20 @@ export const AUTHOR_PROFILE = {
     es: "Quillabamba, Cusco, Perú",
   },
   role: {
-    en: "Independent Software Developer · Python Automation, Data & Applied AI",
-    es: "Desarrollador de Software Independiente · Automatización en Python, Datos e IA Aplicada",
+    en: "Independent Automation Developer · Peru",
+    es: "Desarrollador Independiente de Automatización · Perú",
   },
   valueProp: {
-    en: "Python automation, offline web apps, and data software.",
-    es: "Automatización en Python, apps web offline y software de datos.",
+    en: "Less manual work. More business.",
+    es: "Menos trabajo manual. Más negocio.",
   },
   heroLead: {
-    en: "I am a self-taught developer in Quillabamba, Peru. I build resilient job-market scrapers, offline-first web tools, FastAPI backends with local LLM fallback, and reproducible data pipelines backed by 65 passing automated tests.",
-    es: "Soy desarrollador autodidacta en Quillabamba, Perú. Construyo scrapers tolerantes a fallos, aplicaciones web que funcionan sin internet, servicios FastAPI con respaldo LLM local y pipelines de datos validados con 65 pruebas automatizadas.",
+    en: "I build automation systems, AI integrations and data workflows that help businesses eliminate repetitive work without replacing their existing software.",
+    es: "Construyo sistemas de automatización, integraciones de IA y flujos de datos que ayudan a empresas a eliminar trabajo repetitivo sin reemplazar su software actual.",
   },
   snapshotFocus: {
-    en: "Python, SQLite, FastAPI, Offline PWAs",
-    es: "Python, SQLite, FastAPI, PWAs Offline",
+    en: "Python · API integrations · Applied AI · Offline-first systems",
+    es: "Python · Integraciones API · IA aplicada · Sistemas offline-first",
   },
   snapshotTests: {
     en: "65/65 tests passed across 5 repos",

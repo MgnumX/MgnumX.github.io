@@ -1,55 +1,38 @@
-# MgnumX Next — Personal Engineering Portfolio
+# MgnumX — Business Automation & Applied AI
 
-Bilingual (EN / ES) static portfolio for **Juan Emilio Morillo Sánchez (`MgnumX`)**, built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable fonts. Designed to surface verifiable software engineering work—Python automation, scrapers with regression guardrails, offline-first PWAs, local LLM tooling, and audio pipelines—at **100/100/100/100** Lighthouse scores.
+Bilingual (EN / ES) static site for **Juan Emilio Morillo Sánchez (`MgnumX`)**, built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable fonts.
 
-## Quick Start (Local Review)
+The site leads with the business problem and the service, then shows technical evidence. Commercial case studies, demos, technical evidence and lab experiments are labeled separately.
+
+## Quick Start
 
 ```bash
-cd mgnumx-portfolio-next
-npm install
+npm ci
 npm run dev      # http://localhost:4321
 ```
 
 ## Build & Verify
 
 ```bash
-npm run build    # Runs astro check && astro build -> dist/
-npm run preview  # Serves production static output on http://localhost:4321
+npm run build    # astro check && astro build -> dist/
+python3 scripts/ci_verify.py   # 38 routes, SEO, JSON-LD, links, a11y, responsive, demo CSV
+node --test scripts/inventory_demo.test.mjs
 ```
 
-### Automated Playwright QA
+`ci_verify.py` starts its own Astro preview server on port 4321 and requires Python `playwright` plus `google-chrome-stable` or Playwright Chromium.
 
-Requires Python `playwright` (`1.61.0` tested) and `google-chrome-stable`:
+## Content Structure
 
-```bash
-python3 scripts/qa_audit.py final
-```
-
-## Content Structure (Typed & Centralized)
-
-All profile data, projects, engineering notes, and bilingual strings live in strictly typed TypeScript modules:
-
-- `src/data/profile.ts` — Verified author identity, principles, and skills linked to public repos
-- `src/data/projects.ts` — 5 Featured Case Studies, 3 Data & BI pipelines, 2 Lab/QA projects
-- `src/data/writing.ts` — 3 repository-backed engineering notes (marked as technical drafts until author editorial sign-off)
-- `src/data/i18n.ts` — EN/ES UI dictionary and route-pair switcher (`/` ↔ `/es/`)
+- `src/data/profile.ts` — identity, hero positioning, principles and skills.
+- `src/data/services.ts` — three commercial services with stable IDs and prices.
+- `src/data/projects.ts` — commercial cases, technical evidence and lab projects. `HOME_FEATURED_SLUGS` is the explicit home selection.
+- `src/data/partners.ts` — five white-label offers with stable IDs consumed by the JSON-LD.
+- `src/data/contact.ts` — short brief questions and the pre-filled email helper.
+- `src/data/i18n.ts` — EN/ES UI dictionary and route-pair switcher.
+- `src/scripts/inventory.mjs` — deterministic synthetic inventory logic used by the home demo and its tests.
 
 ## Deploying to GitHub Pages
 
-A ready-to-use GitHub Actions workflow is included at `.github/workflows/deploy.yml`:
+The workflow at `.github/workflows/deploy.yml` builds, runs `scripts/ci_verify.py`, and deploys `dist/` on pushes to `main`.
 
-1. Copy or merge this directory into `MgnumX/MgnumX.github.io` on `main` (only when ready to replace the legacy portfolio).
-2. In repository **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or trigger `workflow_dispatch`); the workflow builds `dist/` and deploys automatically to `https://mgnumx.github.io/`.
-
-## Research & Engineering Deliverables
-
-- [REVERSE_ENGINEERING_REPORT.md](./REVERSE_ENGINEERING_REPORT.md) — REA, Playwright & Lighthouse findings on `porfolio.dev`, `satnaing.dev`, and `mgnumx.github.io`
-- [COMPETITIVE_MATRIX.md](./COMPETITIVE_MATRIX.md) — Adopt / Adapt / Discard / Surpass matrix & positioning
-- [AUTHOR_PROFILE.md](./AUTHOR_PROFILE.md) — Verified facts + source-backed Evidence Ledger
-- [PROJECT_INVENTORY.md](./PROJECT_INVENTORY.md) — Classification of all 12 public `MgnumX` repositories
-- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) — Editorial Swiss Engineering tokens, brand mark, AA contrast
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — Astro 5 static architecture & SEO/i18n design
-- [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — File tree and acceptance gates
-- [QA_REPORT.md](./QA_REPORT.md) — Playwright, Lighthouse, and 2-cycle visual refinement log
-- [DECISIONS_AND_LIMITATIONS.md](./DECISIONS_AND_LIMITATIONS.md) — Architectural decisions and verified constraints
+Repository **Settings → Pages** must use **Source: GitHub Actions**.

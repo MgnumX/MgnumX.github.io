@@ -1,34 +1,50 @@
 # MgnumX — Juan Emilio Morillo Sánchez
 
-> Self-taught independent software developer based in Quillabamba, Cusco, Peru. Focus: Python automation, web scraping, SQLite/FastAPI backends, offline-first PWAs, and applied AI.
+> Independent automation developer based in Quillabamba, Cusco, Peru. Business process automation, applied AI integrations and data workflows, plus white-label development for agencies.
 
 - Canonical Site (EN): https://mgnumx.github.io/
 - Spanish Mirror (ES): https://mgnumx.github.io/es/
+- Services (EN): https://mgnumx.github.io/services/
+- Services (ES): https://mgnumx.github.io/es/services/
 - GitHub: https://github.com/MgnumX
 - LinkedIn: https://www.linkedin.com/in/juan-emilio-morillo-sanchez-358251274/
 - Email: juane.morillo@outlook.com
 
-## Verified Case Studies (65/65 Automated Tests Executed in Isolated Clones)
+## Services
 
-- [jobs-es](https://mgnumx.github.io/work/jobs-es/): Nine-source Spanish job-market scraper with €/h salary guardrails, SQLite deduplication, offline HTML report, and 16/16 passing pytest tests (https://github.com/MgnumX/jobs-es).
-- [Libreta (Barrio Fiado)](https://mgnumx.github.io/work/libreta-barrio-fiado/): Zero-backend offline PWA credit notebook for neighborhood stores with LATAM decimal/command parser and 21/21 passing Node tests (https://mgnumx.github.io/libreta-barrio-fiado/).
-- [oniro](https://mgnumx.github.io/work/oniro/): Spanish-first dream journal with FastAPI, local SQLite, offline PWA shell, and failure-safe OpenAI/Ollama LLM fallback (5/5 API tests + 3/3 JS tests passing, https://github.com/MgnumX/oniro).
-- [dj-ai](https://mgnumx.github.io/work/dj-ai/): Local audio analysis (BPM, Camelot key) and 3-act DJ set planner verified on synthetic WAVs (8/8 pure-logic pytest tests passing, https://github.com/MgnumX/dj-ai).
-- [scraper-empleos](https://mgnumx.github.io/work/scraper-empleos/): Config-driven ATS scraper with 24h HTTP disk cache, rate limiting, and 12/12 passing pytest tests (https://github.com/MgnumX/scraper-empleos).
+- [Business Process Automation](https://mgnumx.github.io/services/#business-automation): one documented process, one input source and one output, from US$500. Replaces repetitive reports, inventory, quotes and data transfers without replacing existing software.
+- [Applied AI Integration](https://mgnumx.github.io/services/#applied-ai): document processing, classification and assistants with human review; save-first fallback and retry; custom quote.
+- [Data & System Integration](https://mgnumx.github.io/services/#data-integration): APIs, extraction, dashboards, sync and internal tools; custom quote.
+
+## Commercial Case Studies
+
+- [Libreta (Barrio Fiado)](https://mgnumx.github.io/work/libreta-barrio-fiado/): offline-first PWA credit notebook for neighbourhood stores, own product, 21 JS tests passing.
+- [WebFactory](https://mgnumx.github.io/work/webfactory/): open-source evidence-led workflow for business websites, v1.1.0, CI green; comparative benchmark 0/9 pending.
+- [International Lead Engine](https://mgnumx.github.io/work/international-lead-engine/): internal lead discovery and verification pipeline, 48 offline tests passing; 87 public postings re-checked and 14 A/S prospects in a documented run. No sales claimed; source is private.
+- [oniro](https://mgnumx.github.io/work/oniro/): local-first dream journal with FastAPI, SQLite and save-first Ollama/OpenAI fallback; 8 automated tests.
+- [Retail KPI Dashboard](https://mgnumx.github.io/work/retail-kpi-dashboard/): 5,000 synthetic retail orders and a zero-server Plotly dashboard; synthetic data, not client results.
+
+## Technical Evidence
+
+- [jobs-es](https://mgnumx.github.io/work/jobs-es/): nine-source Spanish job scraper with €/h salary guardrails, SQLite deduplication and 16/16 offline pytest tests.
+- [scraper-empleos](https://mgnumx.github.io/work/scraper-empleos/): config-driven ATS scraper with 24h HTTP cache, rate limiting and 12/12 passing pytest tests.
+
+## Lab & Independent Projects
+
+- [Lab index](https://mgnumx.github.io/lab/): Playwright E2E sandbox, BI demos, frontend experiments and the marihuaneros editorial project.
+- [marihuaneros](https://marihuaneros.com): independent editorial magazine about cannabis culture, law and responsible use in Spanish; own product, separate from the commercial offer.
 
 ## For Agencies (White-Label)
 
-- [Agency partnerships (EN)](https://mgnumx.github.io/partners/): White-label landing pages from US$250, professional websites from US$450 and custom automations from US$500, delivered under the agency's brand with a free project brief.
-- [Agencias (ES)](https://mgnumx.github.io/es/partners/): Landings en marca blanca desde US$250, webs profesionales desde US$450 y automatizaciones desde US$500, con entrega bajo la marca de la agencia y brief gratuito.
+- [Agency partnerships (EN)](https://mgnumx.github.io/partners/): automation pilots from US$500, custom integrations, landing implementation US$250, website implementation US$450 and ongoing support, delivered under the agency's brand.
+- [Agencias (ES)](https://mgnumx.github.io/es/partners/): pilotos de automatización desde US$500, integraciones a medida, landings por US$250, webs por US$450 y soporte continuo, bajo la marca de la agencia.
 
 ## Engineering Notes & Feeds
 
-- [Why Salary Parsing Needs Regression Guardrails, Not Just Regex](https://mgnumx.github.io/writing/salary-guardrails-in-spanish-job-scrapers/): Normalizing hourly, monthly, and bonus figures across 9 Spanish job boards with MAX_HOURLY guardrails and 16 offline pytest tests.
-- [Save First, Interpret Second: Resilient Local LLMs in Oniro](https://mgnumx.github.io/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/): Persisting entries in SQLite prior to Ollama/OpenAI inference and excluding /api from Service Worker caching.
-- [Atomic JSON Caches & Honest Verification Boundaries in dj-ai](https://mgnumx.github.io/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/): Validating audio feature caches via file size + mtime_ns with atomic JSON writes and explicit synthetic WAV boundaries.
-- [All Case Studies & Data Projects](https://mgnumx.github.io/work/)
+- [Why Salary Parsing Needs Regression Guardrails, Not Just Regex](https://mgnumx.github.io/writing/salary-guardrails-in-spanish-job-scrapers/)
+- [Save First, Interpret Second: Resilient Local LLMs in Oniro](https://mgnumx.github.io/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/)
+- [Atomic JSON Caches & Honest Verification Boundaries in dj-ai](https://mgnumx.github.io/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/)
 - [English RSS](https://mgnumx.github.io/rss.xml)
 - [Spanish RSS](https://mgnumx.github.io/es/rss.xml)
-- [About & Verified Capabilities](https://mgnumx.github.io/about/)
-- [Lab & Data Analytics](https://mgnumx.github.io/lab/)
+- [About](https://mgnumx.github.io/about/)
 - [Direct Contact](https://mgnumx.github.io/contact/)

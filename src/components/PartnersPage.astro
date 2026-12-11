@@ -17,36 +17,45 @@ const pageUrl = absoluteUrl(localePath(locale, "/partners/"));
 const mailto = (subject: string) =>
   `mailto:${PARTNERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
-const offers = t.pricing.plans.map((plan, index) =>
-  index === 2
-    ? {
-        "@type": "Offer",
-        name: plan.name,
-        description: plan.forWho,
-        url: `${pageUrl}#tarifas`,
+const offerById = (plan: (typeof t.pricing.plans)[number]) => {
+  const base = {
+    "@type": "Offer",
+    name: plan.name,
+    description: plan.forWho,
+    url: `${pageUrl}#${plan.id}`,
+  };
+  switch (plan.id) {
+    case "automation-pilot":
+      return {
+        ...base,
         priceCurrency: "USD",
         priceSpecification: {
           "@type": "PriceSpecification",
           minPrice: "500",
           priceCurrency: "USD",
         },
-      }
-    : {
-        "@type": "Offer",
-        name: plan.name,
-        description: plan.forWho,
-        url: `${pageUrl}#tarifas`,
-        price: index === 0 ? "250" : "450",
-        priceCurrency: "USD",
-      }
-);
+      };
+    case "landing":
+      return { ...base, price: "250", priceCurrency: "USD" };
+    case "website":
+      return { ...base, price: "450", priceCurrency: "USD" };
+    case "custom-integration":
+    case "support":
+      return base;
+    default:
+      return base;
+  }
+};
+const offers = t.pricing.plans.map(offerById);
 
-const heroHighlight = locale === "en" ? "White-label" : "marca blanca";
+const heroHighlight = locale === "en" ? "White-label" : "white-label";
 const [h1Before, h1After] = t.hero.h1.split(heroHighlight);
 
 const heroStrip: { label: string; value: string; sub?: string }[] = [
-  ...t.pricing.plans.map((plan) => ({ label: plan.name, value: plan.price })),
-  { label: t.hero.docket[5][0], value: "48 h", sub: locale === "en" ? "standard landings" : "landings estándar" },
+  { label: t.pricing.plans[0].name, value: t.pricing.plans[0].price },
+  { label: t.pricing.plans[1].name, value: t.pricing.plans[1].price },
+  { label: t.pricing.plans[2].name, value: t.pricing.plans[2].price },
+  { label: t.pricing.plans[3].name, value: t.pricing.plans[3].price },
 ];
 
 const mock =
@@ -293,14 +302,12 @@ const jsonLd = [
         <p class="text-[var(--text-secondary)]">{t.pricing.lead}</p>
       </div>
 
-      <div class="mt-10 grid border-y hairline md:grid-cols-3">
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {
-          t.pricing.plans.map((plan, index) => (
+          t.pricing.plans.map((plan) => (
             <div
-              class:list={[
-                "flex flex-col gap-5 p-5 sm:p-6 lg:p-7",
-                index > 0 && "border-t hairline md:border-l md:border-t-0",
-              ]}
+              id={plan.id}
+              class="surface-card rounded-lg flex flex-col gap-5 p-5 sm:p-6 lg:p-7 scroll-mt-20"
             >
               <div class="min-h-[3rem] space-y-1">
                 <h3 class="font-display text-base font-bold lg:text-lg">{plan.name}</h3>

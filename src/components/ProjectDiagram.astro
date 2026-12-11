@@ -2,7 +2,7 @@
 import type { Locale } from "../data/i18n";
 
 interface Props {
-  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos";
+  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail";
   locale: Locale;
   compact?: boolean;
 }
@@ -81,6 +81,42 @@ const DIAGRAMS: Record<
       { tag: "ATS", label: "Adapters", sub: { en: "ES + Intl", es: "ES + Intl" } },
       { tag: "CORE", label: "base.py", sub: { en: "24h cache", es: "Caché 24 h" }, highlight: true },
       { tag: "OUT", label: "JSON/CSV/MD", sub: { en: "Scored rows", es: "Salida limpia" } },
+    ],
+  },
+  webfactory: {
+    title: {
+      en: "Evidence-Led Workflow — WebFactory",
+      es: "Flujo con Evidencia — WebFactory",
+    },
+    nodes: [
+      { tag: "BRIEF", label: "Brief", sub: { en: "Goal + scope", es: "Objetivo + alcance" } },
+      { tag: "RESEARCH", label: "Sources", sub: { en: "Evidence first", es: "Fuentes primero" }, highlight: true },
+      { tag: "BUILD", label: "Design + code", sub: { en: "Own identity", es: "Identidad propia" } },
+      { tag: "QA", label: "Independent QA", sub: { en: "Before handoff", es: "Antes de entregar" } },
+    ],
+  },
+  "lead-engine": {
+    title: {
+      en: "Lead Pipeline — Lead Engine",
+      es: "Pipeline de Prospección — Lead Engine",
+    },
+    nodes: [
+      { tag: "IN", label: "Public posts", sub: { en: "5 sources", es: "5 fuentes" } },
+      { tag: "VERIFY", label: "Evidence URL", sub: { en: "Re-check quote", es: "Re-verifica cita" }, highlight: true },
+      { tag: "SCORE", label: "Deterministic", sub: { en: "0–100, no LLM", es: "0–100, sin LLM" } },
+      { tag: "OUT", label: "CSV + dashboard", sub: { en: "Human sends", es: "Humano envía" } },
+    ],
+  },
+  retail: {
+    title: {
+      en: "Zero-Server BI — Retail KPI",
+      es: "BI sin Servidor — Retail KPI",
+    },
+    nodes: [
+      { tag: "DATA", label: "Synthetic orders", sub: { en: "5,000 rows", es: "5.000 filas" } },
+      { tag: "ETL", label: "Pandas", sub: { en: "Clean + derive", es: "Limpia + deriva" } },
+      { tag: "KPI", label: "Aggregation", sub: { en: "Monthly trends", es: "Tendencias" }, highlight: true },
+      { tag: "OUT", label: "Plotly HTML", sub: { en: "No server", es: "Sin servidor" } },
     ],
   },
 };

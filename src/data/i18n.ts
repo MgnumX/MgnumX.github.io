@@ -1,7 +1,7 @@
 export type Locale = "en" | "es";
 
 export interface NavItem {
-  key: "home" | "work" | "partners" | "lab" | "about" | "writing" | "contact";
+  key: "home" | "work" | "services" | "partners" | "lab" | "about" | "writing" | "contact";
   label: string;
   href: string;
 }
@@ -84,6 +84,7 @@ export const UI_COPY: Record<
     nav: [
       { key: "home", label: "Home", href: "/" },
       { key: "work", label: "Work", href: "/work/" },
+      { key: "services", label: "Services", href: "/services/" },
       { key: "partners", label: "Partners", href: "/partners/" },
       { key: "lab", label: "Lab", href: "/lab/" },
       { key: "about", label: "About", href: "/about/" },
@@ -103,16 +104,16 @@ export const UI_COPY: Record<
     snapshotTestsLabel: "Executed tests",
     snapshotContactLabel: "Email",
     audienceHeading: "Start by what you need",
-    featuredHeading: "Selected Engineering Work",
+    featuredHeading: "Selected Work",
     featuredLead:
-      "Five projects prioritized by code depth, offline test coverage, and live utility. Click any project to inspect decisions, verified outputs, and known limits.",
-    viewAllWork: "All 10 projects",
+      "Business problems first, technical evidence second. Each case states what is live, what is a demo, and what remains unbuilt.",
+    viewAllWork: "All work",
     readCaseStudy: "Case study",
     viewRepo: "Repository",
     liveDemo: "Live demo",
-    solveHeading: "Problems I Can Help Solve",
+    solveHeading: "Where I can remove manual work",
     solveLead:
-      "Each capability maps directly to shipped repositories and automated test suites you can inspect today.",
+      "Three services, priced by scope. The first step is always the same: understand the process before quoting.",
     analyticsHeading: "Data Engineering & BI",
     analyticsLead:
       "SQL window-function analysis, Pandas ETL pipelines, and Plotly dashboards built on reproducible synthetic datasets.",
@@ -147,10 +148,10 @@ export const UI_COPY: Record<
       links: "Repository & Demo",
     },
     workFilters: {
-      all: "All (10)",
-      featured: "Case Studies (5)",
-      analytics: "Data & BI (3)",
-      lab: "Lab & QA (2)",
+      all: "All",
+      featured: "Case studies",
+      analytics: "Data & BI",
+      lab: "Lab & experiments",
     },
     aboutTitle: "About Juan Emilio Morillo Sánchez",
     aboutSubtitle:
@@ -172,6 +173,7 @@ export const UI_COPY: Record<
     nav: [
       { key: "home", label: "Inicio", href: "/es/" },
       { key: "work", label: "Proyectos", href: "/es/work/" },
+      { key: "services", label: "Servicios", href: "/es/services/" },
       { key: "partners", label: "Agencias", href: "/es/partners/" },
       { key: "lab", label: "Lab", href: "/es/lab/" },
       { key: "about", label: "Sobre mí", href: "/es/about/" },
@@ -191,16 +193,16 @@ export const UI_COPY: Record<
     snapshotTestsLabel: "Tests ejecutados",
     snapshotContactLabel: "Correo",
     audienceHeading: "Elige tu recorrido",
-    featuredHeading: "Proyectos Destacados",
+    featuredHeading: "Trabajo seleccionado",
     featuredLead:
-      "Cinco sistemas priorizados por rigor técnico, pruebas sin red y utilidad práctica. Cada ficha detalla decisiones, resultados verificados y límites conocidos.",
-    viewAllWork: "Ver los 10 proyectos",
+      "Primero el problema de negocio, después la evidencia técnica. Cada caso aclara qué está en producción, qué es demo y qué falta.",
+    viewAllWork: "Ver todo el trabajo",
     readCaseStudy: "Caso de estudio",
     viewRepo: "Repositorio",
     liveDemo: "Demo en vivo",
-    solveHeading: "Problemas que puedo ayudar a resolver",
+    solveHeading: "Dónde puedo quitar trabajo manual",
     solveLead:
-      "Cada capacidad está respaldada por código público y suites de prueba que puedes revisar directamente.",
+      "Tres servicios, cotizados por alcance. El primer paso siempre es el mismo: entender el proceso antes de cotizar.",
     analyticsHeading: "Ingeniería de Datos y BI",
     analyticsLead:
       "Consultas SQL con funciones de ventana, pipelines ETL en Pandas y tableros Plotly sobre datos sintéticos reproducibles.",
@@ -235,10 +237,10 @@ export const UI_COPY: Record<
       links: "Repositorio y Demo",
     },
     workFilters: {
-      all: "Todos (10)",
-      featured: "Casos de Estudio (5)",
-      analytics: "Datos y BI (3)",
-      lab: "Lab y QA (2)",
+      all: "Todos",
+      featured: "Casos de estudio",
+      analytics: "Datos y BI",
+      lab: "Lab y experimentos",
     },
     aboutTitle: "Sobre Juan Emilio Morillo Sánchez",
     aboutSubtitle:
