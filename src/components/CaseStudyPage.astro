@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
-import { FEATURED_PROJECTS, type FeaturedProject } from "../data/projects";
+import { getCaseStudyProjects, type FeaturedProject } from "../data/projects";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
 import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
@@ -22,10 +22,11 @@ const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en"
 const homeUrl = absoluteUrl(localePath(locale, "/"));
 const workUrl = absoluteUrl(localePath(locale, "/work/"));
 
-const currentIdx = FEATURED_PROJECTS.findIndex((p) => p.slug === project.slug);
+const caseStudyProjects = getCaseStudyProjects();
+const currentIdx = caseStudyProjects.findIndex((p) => p.slug === project.slug);
 const neighboringProjects = [
-  FEATURED_PROJECTS[(currentIdx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length],
-  FEATURED_PROJECTS[(currentIdx + 1) % FEATURED_PROJECTS.length],
+  caseStudyProjects[(currentIdx - 1 + caseStudyProjects.length) % caseStudyProjects.length],
+  caseStudyProjects[(currentIdx + 1) % caseStudyProjects.length],
 ];
 
 const jsonLd = [
