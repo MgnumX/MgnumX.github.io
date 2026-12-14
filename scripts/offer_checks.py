@@ -200,6 +200,8 @@ def bounds(page):
 def check_hero(page, route, prefix, lang, partner):
     errors = []
     hero = page.locator("[data-hero]")
+    if hero.count() != 1:
+        return [f"{route} expected one hero, got {hero.count()}"]
     paths = ("#brief", "#tarifas") if partner else (prefix + "/contact/", prefix + "/partners/")
     price = price_label(lang, PARTNERS["landing"] if partner else SERVICES["business-automation"])
     if price not in hero.locator("[data-price]").inner_text():

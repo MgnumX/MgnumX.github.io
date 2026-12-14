@@ -16,7 +16,7 @@ npm run dev      # http://localhost:4321
 ## Build & Verify
 
 ```bash
-npm run build    # astro check + inventory unit tests + astro build -> dist/
+npm run build    # astro check + inventory and SVG tests + astro build -> dist/
 python3 -m pip install playwright==1.62.0 PyYAML==6.0.3
 python3 -m playwright install chromium
 python3 -m unittest discover -s scripts
@@ -26,7 +26,7 @@ npm audit --json
 
 `ci_verify.py` starts its own Astro preview server on port 4321. It checks 38 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
 
-See [the review notes](docs/phase-1.md) for dependency findings, browser coverage and release conditions. The full npm audit may exit nonzero for the documented moderate findings.
+See [the review notes](docs/phase-1.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
 
 ## Content Structure
 

@@ -1,6 +1,6 @@
 # Offer and brief review
 
-**14 December 2026 · Release on hold.** Compare baseline [b491d15](https://github.com/MgnumX/MgnumX.github.io/commit/b491d1514d334c7d9144424d424439ea205819d3) with [9e1ae35](https://github.com/MgnumX/MgnumX.github.io/commit/9e1ae355261987024a0dd451a459f373d28c0d7a). Run the commands in [README](../README.md) in a clean checkout.
+**14 December 2026 · Release review.** Compare baseline [b491d15](https://github.com/MgnumX/MgnumX.github.io/commit/b491d1514d334c7d9144424d424439ea205819d3) with [9e1ae35](https://github.com/MgnumX/MgnumX.github.io/commit/9e1ae355261987024a0dd451a459f373d28c0d7a). Run the commands in [README](../README.md) in a clean checkout.
 
 ## What changed
 
@@ -17,9 +17,9 @@
 
 ## Dependency decision (RN01)
 
-**VERIFIED** with Node 24.24.0, npm 11.21.3, Python 3.12.16, Playwright 1.62.0 and Chromium 158.0.8127.0 on Linux. Full `npm audit --json` included development dependencies. The candidate lockfile SHA-256 is `f2895050e5cb44caf466f4f450058aff271251f6a334f3c3c6447174357aed3a`.
+**VERIFIED** with Node 24.24.0, npm 11.21.3, Python 3.12.16, Playwright 1.62.0 and Chromium 158.0.8127.0 on Linux. Full `npm audit --json` included development dependencies. The initial candidate lockfile SHA-256 at `9e1ae35` was `f2895050e5cb44caf466f4f450058aff271251f6a334f3c3c6447174357aed3a`.
 
-| Dependency at baseline | Use and action | Candidate audit |
+| Dependency at baseline | Use and action | Initial candidate audit |
 | --- | --- | --- |
 | Astro 5.18.2 · critical | Static build. No server adapter or request-time image service. Upgraded separately to 7.5.1. | Moderate via SVGO only |
 | sharp 0.34.5 · high | Astro image tooling. Updated to 0.35.6 through Astro. | Clear |
@@ -32,11 +32,17 @@
 
 The 5.18.2 clean build produced eight entries. A separate 6.4.8 trial retained critical and high alerts and failed on the Tailwind/Vite resolver's `tsconfigPaths` field. The isolated 7.5.1 trial passed the original 38-route suite before the commercial changes. See the [Astro 6](https://docs.astro.build/en/guides/upgrade-to/v6/) and [Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/) migration notes. To review or revert that upgrade separately, inspect [5a1e18b](https://github.com/MgnumX/MgnumX.github.io/commit/5a1e18b4012effaff22532bc1e82cdd0ed80996e). Do not deploy the old lock as a rollback without a fresh review.
 
-**INFERRED** low exposure for the remaining build chain. The repository contains a static public favicon and project-controlled assets. Treat contributed assets as untrusted during review. Check the full audit on any lock change. The four moderate entries trace to one parser dependency. The full audit exits 1 and the high-severity gate passes. npm's proposed forced downgrade is excluded. Reassess when compatible upstream versions ship. Owner for review is the repository maintainer, MgnumX. Review by **13 January 2027** or before release, whichever comes first. Explicit acceptance of the residual risk is pending.
+### Follow-up dependency review
+
+**VERIFIED** · The first candidate retained four moderate entries from the same build dependency. The patched [css-what release](https://github.com/advisories/GHSA-4x64-245j-54h4) sits outside the selector range declared by SVGO 4.1.0. A temporary npm override restricted to that version selects css-what 8.1.0 for both paths through SVGO. Only the css-what entry changed in the lockfile. No forced downgrade was applied.
+
+The resulting lockfile SHA-256 is `7e07dbdbb0410bb2b052344930b2add7eba09cb2fa0bec0443f1a2dae3731878`. The clean trial ran the full audit, including development tools, with zero findings. Before the other review edits, the original and patched clean builds produced 72 byte-identical files. A regression fixture checks CSS selector matching in the actual SVG optimizer. CI also blocks high and critical audit findings.
+
+The override is a compatibility decision for the build toolchain. The maintainer should review it by **13 January 2027** or when SVGO changes, whichever comes first. Remove it when the native resolution supplies a patched parser, then rerun the SVG test, site build, browser suite and full audit.
 
 ## Lab comparison
 
-**VERIFIED** on a local static server with Lighthouse 13.8.0. Each side had 22 runs. The four decision pages had three mobile runs and one desktop run each. The other three pages had one per device. Results are rounded, synthetic and independent of public hosting.
+**VERIFIED** for the initial candidate `9e1ae35` on a local static server with Lighthouse 13.8.0. Each side had 22 runs. The four decision pages had three mobile runs and one desktop run each. The other three pages had one per device. Results are rounded, synthetic and independent of public hosting.
 
 | Page | Gzip HTML bytes before → after | Mobile LCP in ms before → after, median for repeated runs |
 | --- | ---: | ---: |
@@ -50,6 +56,12 @@ The 5.18.2 clean build produced eight entries. A separate 6.4.8 trial retained c
 
 Performance scores ranged from 99 to 100 after the change. SEO and accessibility scored 100 in these samples. The eight localized commercial pages use 5,224 bytes of executable JS each before compression, counting inline scripts and referenced JS, excluding JSON-LD. Axe 4.14.1 reported zero violations in 20 desktop checks. Contrast had incomplete checks. A separate review of text and computed foreground and background colors on the core pages found no obvious issue. Full WCAG certification, physical devices, native browser zoom and field performance remain NOT RUN.
 
+### Contrast follow-up
+
+**VERIFIED** · Reviewed the color-contrast cases marked incomplete in Chromium on five templates in both locales and both themes at 1440 and 390 px. The 332 desktop and 134 mobile node observations covered SVG labels on colored rectangles, decorative arrows and text in the fictional agency illustration. Computed text and background colors gave a minimum ratio of 5.09 to 1. The SVG labels were also checked against their containing rectangle. These are checks of the observed states, not certification.
+
 ## Hosting decision (RN03)
 
-**BLOCKED for release pending owner review.** Keep Astro static output and GitHub Pages configuration in this PR. The intended site is an individual portfolio with open-source work, rates and external email links. GitHub [limits commercial use of Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Confirm that the intended primary use is compatible before merging. If operating the business or facilitating transactions becomes the site's primary purpose, withhold publication on Pages pending an appropriate hosting decision. A merge to main can deploy. This review authorizes neither a merge nor a production run.
+**VERIFIED** · The build is a static personal portfolio with 38 public URLs. Of those, 18 are under Work and 8 under Writing. Pricing and scope are informational. The site links out to the visitor’s email application and includes no order submission, account, checkout, payment or visitor data service. The offline CSV report is outside the published directory.
+
+**INFERRED** · Retain GitHub Pages for this portfolio and its open-source examples. This assessment applies to the current scope and is not an individual approval from GitHub. Review the [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) before changing the primary purpose, adding online transactions or hosting commercial software. Keep contracting, payment and confidential materials off the site.
