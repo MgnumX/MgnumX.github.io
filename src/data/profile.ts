@@ -16,10 +16,12 @@ export interface ServiceOffering {
   proof: { label: string; slug?: string; url: string }[];
 }
 
+const email = "juane.morillo@outlook.com";
+
 export const AUTHOR_PROFILE = {
   fullName: "Juan Emilio Morillo Sánchez",
   alias: "MgnumX",
-  email: "juane.morillo@outlook.com",
+  email,
   location: {
     en: "Quillabamba, Cusco, Peru",
     es: "Quillabamba, Cusco, Perú",
@@ -29,12 +31,12 @@ export const AUTHOR_PROFILE = {
     es: "Desarrollador Independiente de Automatización · Perú",
   },
   valueProp: {
-    en: "Less manual work. More business.",
-    es: "Menos trabajo manual. Más negocio.",
+    en: "I automate the reports you still build by hand.",
+    es: "Automatizo los reportes que todavía haces a mano.",
   },
   heroLead: {
-    en: "I build automation systems, AI integrations and data workflows that help businesses eliminate repetitive work without replacing their existing software.",
-    es: "Construyo sistemas de automatización, integraciones de IA y flujos de datos que ayudan a empresas a eliminar trabajo repetitivo sin reemplazar su software actual.",
+    en: "I turn your spreadsheets or CSV exports into a report you can check and run again, using the tools you already have.",
+    es: "Convierto tus hojas de cálculo o archivos CSV en un reporte que puedes revisar y volver a generar con tus herramientas actuales.",
   },
   snapshotFocus: {
     en: "Python · API integrations · Applied AI · Offline-first systems",
@@ -47,7 +49,7 @@ export const AUTHOR_PROFILE = {
   links: {
     github: "https://github.com/MgnumX",
     linkedin: "https://www.linkedin.com/in/juan-emilio-morillo-sanchez-358251274/",
-    mailto: "mailto:juane.morillo@outlook.com",
+    mailto: `mailto:${email}`,
   },
   audiencePaths: {
     en: [
@@ -281,13 +283,13 @@ export const AUTHOR_PROFILE = {
       { name: "Audio MIR (librosa, SciPy, ffmpeg)", note: "Built dj-ai prototype (8 pure-logic tests passed; real-audio tuning pending)." },
       { name: "Playwright E2E Testing", note: "4 deterministic specs against SauceDemo and The Internet in qa-playwright-demo." },
       { name: "Web Audio API & HTML5 Canvas", note: "Real-time oscillator synth and oscilloscope in detroit-japolice-chrono." },
-      { name: "Astro 5 & Tailwind CSS v4", note: "Static bilingual architecture powering this portfolio." },
+      { name: "Astro 7 & Tailwind CSS v4", note: "Static bilingual architecture powering this portfolio." },
     ],
     es: [
       { name: "Audio MIR (librosa, SciPy, ffmpeg)", note: "Prototipo dj-ai (8 tests de lógica aprobados; falta ajuste con audio real)." },
       { name: "Playwright E2E", note: "4 pruebas deterministas sobre SauceDemo y The Internet en qa-playwright-demo." },
       { name: "Web Audio API y HTML5 Canvas", note: "Sintetizador de osciladores y osciloscopio en vivo en detroit-japolice-chrono." },
-      { name: "Astro 5 y Tailwind CSS v4", note: "Arquitectura estática bilingüe que impulsa este portafolio." },
+      { name: "Astro 7 y Tailwind CSS v4", note: "Arquitectura estática bilingüe que impulsa este portafolio." },
     ],
   },
 };

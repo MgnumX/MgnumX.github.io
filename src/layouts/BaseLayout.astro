@@ -231,6 +231,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
           const setOpen = (open) => {
             drawer.classList.toggle("hidden", !open);
             menuBtn.setAttribute("aria-expanded", String(open));
+            menuBtn.setAttribute("aria-label", open ? menuBtn.dataset.closeLabel : menuBtn.dataset.openLabel);
           };
           menuBtn.addEventListener("click", () => {
             const isOpen = menuBtn.getAttribute("aria-expanded") === "true";

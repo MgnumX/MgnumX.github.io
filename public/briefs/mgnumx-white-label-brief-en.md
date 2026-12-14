@@ -2,6 +2,8 @@
 
 Fill this in with your team and email it to **juane.morillo@outlook.com** with the subject `White-label brief — [your agency name]`.
 
+List required access only. Do not send passwords, customer records or sensitive data.
+
 It is free, needs no sign-up, and lets me quote a concrete scope before work starts.
 
 ## 1. Agency
@@ -25,11 +27,11 @@ It is free, needs no sign-up, and lets me quote a concrete scope before work sta
 
 ## 4. Requested service
 
-- [ ] Automation pilot — from US$500
-- [ ] Custom integration — quoted by scope
-- [ ] Landing implementation — US$250
-- [ ] Website implementation — US$450
-- [ ] Ongoing technical support — quoted by contract
+- [ ] <!-- landing --> Landing implementation — US$250
+- [ ] <!-- website --> Website implementation — from US$450
+- [ ] <!-- automation-pilot --> Automation pilot — from US$500
+- [ ] <!-- custom-integration --> Custom integration — quoted by scope
+- [ ] <!-- support --> Ongoing technical support — quoted by contract
 
 ## 5. Scope
 
@@ -54,12 +56,16 @@ It is free, needs no sign-up, and lets me quote a concrete scope before work sta
 
 ## 8. Timeline and budget
 
-- Ideal delivery date:
+- Ideal delivery date and time zone:
 - Approved budget:
 
-The 48-hour timeline applies only to one standard landing of up to five sections, implemented from approved design, copy and assets, with scope accepted and the 50% deposit paid. Integrations, extra content, missing assets or third-party delays move the timeline to the proposal.
+The landing covers one page with up to 5 sections in one language. The first preview takes 48 consecutive hours from the confirmed start, after availability and scope are agreed, approved design, copy, assets and access are complete and the 50% deposit has been received.
 
-Web prices assume approved design, copy, brand materials and access. They cover implementation, not design. Automation pilots cover one documented process, one input source, one output and one acceptance case; infrastructure and additional integrations are quoted separately.
+The website covers up to 3 static pages in one language with a shared template. Both web offers require approved materials. Design, copywriting, CMS, hosting and integrations are separate.
+
+For automation, specify one process, one input, one output and a sample with the expected result. For support, specify the response window and hours cap.
+
+A 50% deposit reserves the work. One consolidated revision is included. The remaining 50% is due after approval and before handoff.
 
 ## 9. Confidentiality
 

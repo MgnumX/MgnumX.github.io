@@ -1,6 +1,8 @@
 # Brief para proyectos white-label — MgnumX
 
-Completá este documento con tu equipo y enviálo a **juane.morillo@outlook.com** con el asunto `Brief white-label — [nombre de tu agencia]`.
+Completa este documento con tu equipo y envíalo a **juane.morillo@outlook.com** con el asunto `Brief white-label — [nombre de tu agencia]`.
+
+Indica los accesos necesarios. Omite contraseñas, registros de clientes y datos sensibles.
 
 Es gratuito y no requiere registro. Sirve para cotizar con un alcance concreto antes de empezar.
 
@@ -25,11 +27,11 @@ Es gratuito y no requiere registro. Sirve para cotizar con un alcance concreto a
 
 ## 4. Servicio solicitado
 
-- [ ] Piloto de automatización — desde US$500
-- [ ] Integración a medida — presupuesto por alcance
-- [ ] Implementación de landing — US$250
-- [ ] Implementación de web — US$450
-- [ ] Soporte técnico continuo — presupuesto por contrato
+- [ ] <!-- landing --> Implementación de landing — US$250
+- [ ] <!-- website --> Implementación de web — desde US$450
+- [ ] <!-- automation-pilot --> Piloto de automatización — desde US$500
+- [ ] <!-- custom-integration --> Integración a medida — presupuesto por alcance
+- [ ] <!-- support --> Soporte técnico continuo — presupuesto por contrato
 
 ## 5. Alcance
 
@@ -54,16 +56,20 @@ Es gratuito y no requiere registro. Sirve para cotizar con un alcance concreto a
 
 ## 8. Plazo y presupuesto
 
-- Fecha ideal de entrega:
+- Fecha ideal de entrega y zona horaria:
 - Presupuesto aprobado:
 
-El plazo de 48 horas aplica solo a una landing estándar de hasta cinco secciones, implementada desde diseño, textos y materiales aprobados, con alcance aceptado y el 50 % de adelanto pagado. Integraciones, contenido extra, materiales faltantes o demoras de terceros pasan el plazo a la propuesta.
+La landing incluye una página de hasta 5 secciones en un idioma. La primera versión para revisión toma 48 horas corridas desde el inicio confirmado, una vez acordados disponibilidad y alcance, con diseño, textos, materiales y accesos aprobados y el 50 % de adelanto recibido.
 
-Los precios web asumen diseño, textos, marca y accesos aprobados. Cubren implementación, no diseño. El piloto de automatización cubre un proceso documentado, una fuente de entrada, una salida y un caso de aceptación; la infraestructura e integraciones adicionales se cotizan aparte.
+La web incluye hasta 3 páginas estáticas en un idioma con una plantilla compartida. Ambas ofertas web requieren materiales aprobados. Diseño, redacción, CMS, alojamiento e integraciones se cotizan aparte.
+
+Para el piloto indica un proceso, una entrada, una salida y un ejemplo con el resultado esperado. Para soporte indica la ventana de atención y el tope de horas.
+
+El 50 % de adelanto reserva el trabajo. Incluye una ronda consolidada de cambios. Tras la aprobación, pagas el 50 % restante antes de la entrega final.
 
 ## 9. Confidencialidad
 
-- ¿Tu agencia usa un NDA? Adjuntalo.
+- ¿Tu agencia usa un NDA? Adjúntalo.
 - ¿Hay materiales que no deban salir del proyecto?
 
 ## 10. Notas
@@ -72,4 +78,4 @@ Los precios web asumen diseño, textos, marca y accesos aprobados. Cubren implem
 
 ---
 
-**Siguiente paso:** enviá este brief por correo. Si falta información, te respondo con preguntas concretas antes de cotizar.
+**Siguiente paso:** envía este brief por correo. Si falta información, te respondo con preguntas concretas antes de cotizar.

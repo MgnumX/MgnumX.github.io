@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
-import CopyEmailButton from "./CopyEmailButton.astro";
+import { rateLabel } from "../data/offers";
+import { buildContactMailto, subjects } from "../data/contact";
 import ProofLink from "./ProofLink.astro";
 import InventoryDemo from "./InventoryDemo.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
@@ -22,6 +23,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
+const pilotPrice = rateLabel("business-automation", locale);
+const draft = buildContactMailto(locale, "workflow", subjects.workflow[locale]);
 
 const title =
   locale === "en"
@@ -81,7 +84,7 @@ const proofStats =
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   {/* HERO — business outcome first */}
-  <section class="border-b hairline py-10 sm:py-14 lg:py-16">
+  <section data-hero class="border-b hairline py-10 sm:py-14 lg:py-16">
     <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class="lg:col-span-8 space-y-4">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--text-muted)]">
@@ -100,19 +103,25 @@ const proofStats =
           {AUTHOR_PROFILE.heroLead[locale]}
         </p>
 
+        <p data-price class="font-semibold text-[var(--text-primary)]">
+          {locale === "en"
+            ? `Pilots ${pilotPrice} · One workflow, one input, one output.`
+            : `Piloto ${pilotPrice} · Un proceso, una entrada y una salida.`}
+        </p>
+
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
           <a
             href={localePath(locale, "/contact/")}
-            class="link-arrow-shift inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
+            class="link-arrow-shift inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
           >
-            {locale === "en" ? "Discuss your workflow" : "Conversemos sobre tu proceso"}
+            {locale === "en" ? "Describe my workflow" : "Describir mi proceso"}
             <span aria-hidden="true" class="arrow-glyph">→</span>
           </a>
           <a
-            href={localePath(locale, "/work/")}
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded border hairline bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-sm font-medium transition-colors"
+            href={localePath(locale, "/partners/")}
+            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded border hairline bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-sm font-medium transition-colors"
           >
-            {locale === "en" ? "Explore my work" : "Explorar mi trabajo"}
+            {locale === "en" ? "See agency rates" : "Ver tarifas para agencias"}
           </a>
           <a
             href={localePath(locale, "/services/")}
@@ -132,19 +141,19 @@ const proofStats =
         class="hidden lg:block lg:col-span-4 surface-card rounded-xl p-6 space-y-4"
       >
         <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
-          {locale === "en" ? "Start with the process" : "Empezá por el proceso"}
+          {locale === "en" ? "Start with the process" : "Empieza por el proceso"}
         </p>
         <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
           {
             locale === "en"
               ? "Describe the manual work you want to remove. I reply with concrete questions or a scoped proposal — no generic pitch."
-              : "Describí el trabajo manual que querés eliminar. Te respondo con preguntas concretas o una propuesta con alcance — sin pitch genérico."
+              : "Describe la tarea que quieres automatizar. Te responderé con preguntas concretas o una propuesta con alcance."
           }
         </p>
         <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
           <li class="flex gap-2">
             <span aria-hidden="true" class="text-[var(--accent)]">→</span>
-            {locale === "en" ? "Automation pilots from US$500" : "Pilotos de automatización desde US$500"}
+            {locale === "en" ? "Report and inventory automation" : "Automatización de reportes e inventarios"}
           </li>
           <li class="flex gap-2">
             <span aria-hidden="true" class="text-[var(--accent)]">→</span>
@@ -156,7 +165,7 @@ const proofStats =
           </li>
         </ul>
         <a
-          href={AUTHOR_PROFILE.links.mailto}
+          href={draft}
           class="font-mono text-xs text-[var(--accent)] hover:underline break-all"
         >
           {AUTHOR_PROFILE.email}
@@ -199,9 +208,6 @@ const proofStats =
               class="reveal surface-card surface-card-interactive rounded-lg p-5 flex flex-col justify-between gap-4"
             >
               <div class="space-y-2.5">
-                <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-                  {service.id}
-                </span>
                 <h3 class="font-display font-bold text-lg text-[var(--text-primary)]">
                   {service.title[locale]}
                 </h3>
@@ -212,12 +218,12 @@ const proofStats =
                   {service.outcome[locale]}
                 </p>
                 <p class="font-mono text-xs text-[var(--text-muted)] pt-1">
-                  {service.price[locale]} · {service.scope[locale]}
+                  {rateLabel(service.id, locale)} · {service.scope[locale]}
                 </p>
                 <ProofLink service={service} locale={locale} />
               </div>
               <a
-                href={localePath(locale, "/contact/")}
+                href={localePath(locale, "/services/") + "#" + service.id}
                 class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)] hover:underline"
               >
                 {locale === "en" ? "Discuss this service" : "Conversar sobre este servicio"}
@@ -520,7 +526,7 @@ const proofStats =
         {
           locale === "en"
             ? "Work at an agency? White-label development and automation delivered under your brand."
-            : "¿Trabajás en una agencia? Desarrollo y automatización white-label bajo tu marca."
+            : "¿Trabajas en una agencia? Desarrollo y automatización white-label bajo tu marca."
         }
       </p>
       <a
@@ -654,18 +660,20 @@ const proofStats =
             {
               locale === "en"
                 ? "Tell me the manual process and the tools you already use. If automation is not the right answer, I will say so."
-                : "Contame el proceso manual y las herramientas que ya usás. Si la automatización no es la respuesta, te lo digo."
+                : "Cuéntame qué haces a mano y qué herramientas usas. Si la automatización no es la respuesta, te lo digo."
             }
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <a
-            href={AUTHOR_PROFILE.links.mailto}
+            href={draft}
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
           >
             {t.openMail}
           </a>
-          <CopyEmailButton copyLabel={t.copyEmail} copiedLabel={t.copiedEmail} />
+          <a class="py-3 text-sm font-semibold underline" href={localePath(locale, "/contact/")}>
+            {locale === "en" ? "View or copy questions" : "Ver o copiar preguntas"}
+          </a>
         </div>
       </div>
     </div>

@@ -1,0 +1,45 @@
+---
+import CopyEmailButton from "./CopyEmailButton.astro";
+import { buildContactMailto, QUESTIONS } from "../data/contact";
+import { AUTHOR_PROFILE } from "../data/profile";
+import type { Locale } from "../data/i18n";
+import type { Brief } from "../data/offers";
+
+interface Props {
+  locale: Locale;
+  brief: Brief;
+  name: string;
+  action?: string;
+}
+
+const { locale, brief, name, action } = Astro.props;
+const href = buildContactMailto(locale, brief, name);
+---
+
+<details data-draft={brief} open={!action} class="min-w-0 text-sm [overflow-wrap:anywhere]">
+  <summary class="min-h-11 cursor-pointer py-3 font-semibold text-[var(--accent)] hover:underline">
+    {action ?? (locale === "en" ? "Five questions for your email" : "Cinco preguntas para tu correo")}
+  </summary>
+  <div class="space-y-3 pt-1">
+    <div data-source="address" class="select-text font-mono text-sm">{AUTHOR_PROFILE.email}</div>
+    <ol data-source="questions" class="list-decimal space-y-2 pl-5 leading-relaxed">
+      {QUESTIONS[brief][locale].map((question) => <li>{question}</li>)}
+    </ol>
+    <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+      {locale === "en"
+        ? "Edit the draft in your email app. Only you can send it. Leave out passwords and personal data."
+        : "Edita el borrador en tu aplicación de correo. Solo tú puedes enviarlo. Omite contraseñas y datos personales."}
+    </p>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={href}
+        class="inline-flex min-h-11 items-center rounded bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+      >
+        {locale === "en" ? "Open email draft" : "Abrir borrador"}
+      </a>
+      <CopyEmailButton target="address" locale={locale} />
+      <CopyEmailButton target="questions" locale={locale} />
+    </div>
+    <p role="status" aria-live="polite" class="font-medium"></p>
+  </div>
+</details>

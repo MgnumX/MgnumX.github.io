@@ -85,7 +85,7 @@ export const UI_COPY: Record<
       { key: "home", label: "Home", href: "/" },
       { key: "work", label: "Work", href: "/work/" },
       { key: "services", label: "Services", href: "/services/" },
-      { key: "partners", label: "Partners", href: "/partners/" },
+      { key: "partners", label: "Agencies", href: "/partners/" },
       { key: "lab", label: "Lab", href: "/lab/" },
       { key: "about", label: "About", href: "/about/" },
       { key: "writing", label: "Writing", href: "/writing/" },

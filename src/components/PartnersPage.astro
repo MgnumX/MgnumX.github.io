@@ -1,9 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PartnersHeader from "./PartnersHeader.astro";
-import CopyEmailButton from "./CopyEmailButton.astro";
+import EmailDraft from "./EmailDraft.astro";
+import { OFFERS, PLAN_ORDER, offerSchema, rateLabel } from "../data/offers";
+import { buildContactMailto, subjects } from "../data/contact";
+import { AUTHOR_PROFILE } from "../data/profile";
 import ProjectDiagram from "./ProjectDiagram.astro";
-import { PARTNERS_COPY, PARTNERS_EMAIL } from "../data/partners";
+import { PARTNERS_COPY } from "../data/partners";
 import { localePath, type Locale } from "../data/i18n";
 import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
@@ -14,54 +17,15 @@ interface Props {
 const { locale } = Astro.props;
 const t = PARTNERS_COPY[locale];
 const pageUrl = absoluteUrl(localePath(locale, "/partners/"));
-const mailto = (subject: string) =>
-  `mailto:${PARTNERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
-
-const offerById = (plan: (typeof t.pricing.plans)[number]) => {
-  const base = {
-    "@type": "Offer",
-    name: plan.name,
-    description: plan.forWho,
-    url: `${pageUrl}#${plan.id}`,
-  };
-  switch (plan.id) {
-    case "automation-pilot":
-      return {
-        ...base,
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: "500",
-          priceCurrency: "USD",
-        },
-      };
-    case "landing":
-      return { ...base, price: "250", priceCurrency: "USD" };
-    case "website":
-      return { ...base, price: "450", priceCurrency: "USD" };
-    case "custom-integration":
-    case "support":
-      return base;
-    default:
-      return base;
-  }
-};
-const offers = t.pricing.plans.map(offerById);
-
-const heroHighlight = locale === "en" ? "White-label" : "white-label";
-const [h1Before, h1After] = t.hero.h1.split(heroHighlight);
-
-const heroStrip: { label: string; value: string; sub?: string }[] = [
-  { label: t.pricing.plans[0].name, value: t.pricing.plans[0].price },
-  { label: t.pricing.plans[1].name, value: t.pricing.plans[1].price },
-  { label: t.pricing.plans[2].name, value: t.pricing.plans[2].price },
-  { label: t.pricing.plans[3].name, value: t.pricing.plans[3].price },
-];
+const mailto = buildContactMailto(locale, "agency", subjects.agency[locale]);
+const plans = PLAN_ORDER.map((id) => ({ id, ...t.pricing.plans[id], price: rateLabel(id, locale) }));
+const offers = plans.map((plan) => offerSchema(plan.id, plan.name, plan.forWho, pageUrl));
+const [h1Before, h1After] = t.hero.h1.split(t.hero.highlight);
 
 const mock =
   locale === "en"
     ? {
-        label: "Example: the same website delivered under four different agency brands",
+        label: "Illustration with a fictional agency brand",
         nav: ["Work", "About", "Contact"],
         cta: "Book a call",
         cards: ["Strategy", "Design", "Launch"],
@@ -71,7 +35,7 @@ const mock =
         tagNone: "None",
       }
     : {
-        label: "Ejemplo: el mismo sitio entregado bajo cuatro marcas de agencia distintas",
+        label: "Ejemplo con una marca de agencia ficticia",
         nav: ["Trabajo", "Nosotros", "Contacto"],
         cta: "Agendar",
         cards: ["Estrategia", "Diseño", "Lanzamiento"],
@@ -81,37 +45,13 @@ const mock =
         tagNone: "Ninguno",
       };
 
-const brands = [
-  {
-    name: "Northwind",
-    domain: "northwind.studio",
-    color: "#3d63dd",
-    ink: "#ffffff",
-    headline: locale === "en" ? "Campaigns that actually land." : "Campañas que sí convierten.",
-  },
-  {
-    name: "Clínica Sol",
-    domain: "clinicasol.pe",
-    color: "#e08a2c",
-    ink: "#1b1206",
-    headline: locale === "en" ? "Care that starts with a smile." : "Cuidado que empieza con una sonrisa.",
-  },
-  {
-    name: "Brava",
-    domain: "brava.agency",
-    color: "#c23b6b",
-    ink: "#ffffff",
-    headline: locale === "en" ? "Bold brands, shipped fast." : "Marcas valientes, en días.",
-  },
-  {
-    name: "Verde Café",
-    domain: "verdecafe.co",
-    color: "#2e8a57",
-    ink: "#ffffff",
-    headline: locale === "en" ? "Coffee roasted every morning." : "Café tostado cada mañana.",
-  },
-];
-const firstBrand = brands[0];
+const firstBrand = {
+  name: "Northwind",
+  domain: "northwind.example",
+  color: "#3d63dd",
+  ink: "#ffffff",
+  headline: locale === "en" ? "Launch your next campaign." : "Lanza tu próxima campaña.",
+};
 
 const jsonLd = [
   {
@@ -157,20 +97,22 @@ const jsonLd = [
 >
   <PartnersHeader slot="header" locale={locale} currentPath={Astro.url.pathname} />
 
-  <section class="partners-hero relative isolate overflow-hidden bg-[#111418] text-[#f3f5f7]">
-    <div class="hero-wrap mx-auto grid w-full max-w-[1360px] items-center gap-14 px-[clamp(1rem,3vw,2rem)] pb-12 pt-12 sm:pt-16 lg:min-h-[calc(100svh-4rem-7.5rem)] lg:grid-cols-12 lg:gap-8 lg:py-12">
-      <div class="relative z-10 lg:col-span-6">
+  <section data-hero class="partners-hero relative isolate overflow-hidden bg-[#111418] text-[#f3f5f7]">
+    <div class="hero-wrap mx-auto grid grid-cols-1 w-full max-w-[1360px] items-center gap-14 px-[clamp(1rem,3vw,2rem)] pb-12 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:py-12">
+      <div class="relative z-10 min-w-0 lg:col-span-6">
         <h1 class="hero-title font-display font-bold text-[#f3f5f7]">
-          {h1Before}<span class="hero-label">{heroHighlight}</span>{h1After}
+          {h1Before}<span class="hero-label">{t.hero.highlight}</span>{h1After}
         </h1>
         <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-[#aab4bf]">
           {t.hero.lead}
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-3">
+        <p data-price class="mt-5 text-base font-semibold text-[#f3f5f7] sm:text-lg">{t.hero.price}</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
           <a
-            href={mailto(t.contact.subject)}
-            class="hero-cta inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-md bg-[#f2744b] px-6 text-[0.95rem] font-semibold text-[#111418]"
+            href="#brief"
+            class="hero-cta inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-md bg-[#f2744b] px-4 text-[0.95rem] font-semibold text-[#111418]"
           >
             {t.hero.ctaPrimary}
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" class="cta-arrow">
@@ -179,117 +121,95 @@ const jsonLd = [
           </a>
           <a
             href="#tarifas"
-            class="inline-flex min-h-[3.25rem] items-center justify-center rounded-md border border-white/20 px-6 text-[0.95rem] font-medium text-[#f3f5f7] transition-colors hover:border-[#f2744b] hover:text-[#ff9a78]"
+            class="inline-flex min-h-[3.25rem] items-center justify-center rounded-md border border-white/20 px-4 text-[0.95rem] font-medium text-[#f3f5f7] transition-colors hover:border-[#f2744b] hover:text-[#ff9a78]"
           >
             {t.hero.ctaSecondary}
           </a>
         </div>
         <p class="mt-4 text-sm text-[#8f9ba8]">
           <a
-            href={mailto(t.contact.subject)}
+            href={mailto}
             class="underline decoration-white/25 underline-offset-[5px] transition-colors hover:text-[#ff9a78] hover:decoration-current"
           >
-            {PARTNERS_EMAIL}
+            {locale === "en" ? "Already have a brief? Email it directly" : "Ya tengo mi brief. Enviar por correo"}
           </a>
         </p>
       </div>
 
-      <div class="mock-stage relative lg:col-span-6" role="img" aria-label={mock.label}>
-        <div
-          class="mock"
-          data-brand-root
-          data-brands={JSON.stringify(brands)}
-          style={`--brand:${firstBrand.color};--brand-ink:${firstBrand.ink};`}
-        >
-          <div class="mock-chrome" aria-hidden="true">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">
-              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" class="mock-lock">
-                <rect x="2.5" y="5.5" width="7" height="5" rx="1" stroke="currentColor" />
-                <path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor" />
-              </svg>
-              <span data-b="domain">{firstBrand.domain}</span>
-            </span>
+      <figure class="min-w-0 lg:col-span-6">
+        <div class="mock-stage relative" aria-hidden="true">
+          <div
+            class="mock"
+            style={`--brand:${firstBrand.color};--brand-ink:${firstBrand.ink};`}
+          >
+            <div class="mock-chrome" aria-hidden="true">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+              <span class="mock-url">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" class="mock-lock">
+                  <rect x="2.5" y="5.5" width="7" height="5" rx="1" stroke="currentColor" />
+                  <path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor" />
+                </svg>
+                <span>{firstBrand.domain}</span>
+              </span>
+            </div>
+
+            <div class="mock-site" aria-hidden="true">
+              <div class="mock-nav">
+                <span class="mock-logo">
+                  <span class="mock-logo-mark">{firstBrand.name.charAt(0)}</span>
+                  <span>{firstBrand.name}</span>
+                </span>
+                <span class="mock-links">
+                  {mock.nav.map((item) => <span>{item}</span>)}
+                </span>
+                <span class="mock-btn mock-btn-sm">{mock.cta}</span>
+              </div>
+
+              <div class="mock-hero">
+                <div class="mock-copy">
+                  <p class="mock-headline">{firstBrand.headline}</p>
+                  <span class="mock-line"></span>
+                  <span class="mock-line mock-line-short"></span>
+                  <span class="mock-btn">{mock.cta}</span>
+                </div>
+                <div class="mock-art">
+                  <span class="mock-art-sun"></span>
+                  <span class="mock-art-block"></span>
+                  <span class="mock-art-bar"></span>
+                </div>
+              </div>
+
+              <div class="mock-cards">
+                {
+                  mock.cards.map((card) => (
+                    <div class="mock-card">
+                      <span class="mock-card-dot"></span>
+                      <span class="mock-card-title">{card}</span>
+                      <span class="mock-line"></span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
           </div>
 
-          <div class="mock-site" aria-hidden="true">
-            <div class="mock-nav">
-              <span class="mock-logo">
-                <span class="mock-logo-mark" data-b="initial">{firstBrand.name.charAt(0)}</span>
-                <span data-b="name">{firstBrand.name}</span>
+          <div class="tag-wrap">
+            <div class="tag">
+              <span class="tag-hole"></span>
+              <span class="tag-title">{mock.tagTitle}</span>
+              <span class="tag-row">
+                <span class="tag-key">{mock.tagBrand}</span>
+                <span class="tag-val">{firstBrand.name}</span>
               </span>
-              <span class="mock-links">
-                {mock.nav.map((item) => <span>{item}</span>)}
+              <span class="tag-row">
+                <span class="tag-key">{mock.tagCredit}</span>
+                <span class="tag-val">{mock.tagNone}</span>
               </span>
-              <span class="mock-btn mock-btn-sm">{mock.cta}</span>
-            </div>
-
-            <div class="mock-hero">
-              <div class="mock-copy">
-                <p class="mock-headline" data-b="headline">{firstBrand.headline}</p>
-                <span class="mock-line"></span>
-                <span class="mock-line mock-line-short"></span>
-                <span class="mock-btn">{mock.cta}</span>
-              </div>
-              <div class="mock-art">
-                <span class="mock-art-sun"></span>
-                <span class="mock-art-block"></span>
-                <span class="mock-art-bar"></span>
-              </div>
-            </div>
-
-            <div class="mock-cards">
-              {
-                mock.cards.map((card) => (
-                  <div class="mock-card">
-                    <span class="mock-card-dot"></span>
-                    <span class="mock-card-title">{card}</span>
-                    <span class="mock-line"></span>
-                  </div>
-                ))
-              }
             </div>
           </div>
         </div>
-
-        <div class="tag-wrap" aria-hidden="true">
-        <div class="tag">
-          <span class="tag-hole"></span>
-          <span class="tag-title">{mock.tagTitle}</span>
-          <span class="tag-row">
-            <span class="tag-key">{mock.tagBrand}</span>
-            <span class="tag-val" data-b="name">{firstBrand.name}</span>
-          </span>
-          <span class="tag-row">
-            <span class="tag-key">{mock.tagCredit}</span>
-            <span class="tag-val">{mock.tagNone}</span>
-          </span>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-strip relative border-t border-white/10">
-      <dl class="mx-auto grid w-full max-w-[1360px] grid-cols-2 px-[clamp(1rem,3vw,2rem)] lg:grid-cols-4">
-        {
-          heroStrip.map((item, index) => (
-            <div
-              class:list={[
-                "flex flex-col gap-1 py-5 lg:py-6",
-                index % 2 === 1 && "border-l border-white/10 pl-5 lg:pl-8",
-                index === 2 && "border-t border-white/10 lg:border-l lg:border-t-0 lg:pl-8",
-                index === 3 && "border-t border-white/10 lg:border-t-0",
-              ]}
-            >
-              <dt class="text-[0.8rem] text-[#8f9ba8]">{item.label}</dt>
-              <dd class="font-display text-[clamp(1.35rem,2.2vw,1.9rem)] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#f3f5f7]">
-                {item.value}
-                {item.sub && <span class="ml-1.5 font-sans text-[0.8rem] font-normal tracking-normal text-[#aab4bf]">{item.sub}</span>}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+        <figcaption class="relative mt-4 text-right text-xs text-[#aab4bf] lg:mt-12">{mock.label}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -300,22 +220,18 @@ const jsonLd = [
           {t.pricing.heading}
         </h2>
         <p class="text-[var(--text-secondary)]">{t.pricing.lead}</p>
+        <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{t.pricing.note}</p>
       </div>
 
       <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {
-          t.pricing.plans.map((plan) => (
+          plans.map((plan) => (
             <div
               id={plan.id}
-              class="surface-card rounded-lg flex flex-col gap-5 p-5 sm:p-6 lg:p-7 scroll-mt-20"
+              class="surface-card min-w-0 rounded-lg flex flex-col gap-5 p-5 sm:p-6 lg:p-7 scroll-mt-20"
             >
-              <div class="min-h-[3rem] space-y-1">
-                <h3 class="font-display text-base font-bold lg:text-lg">{plan.name}</h3>
-                <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                  {plan.qualifier}
-                </p>
-              </div>
-              <p class="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums lg:text-4xl">
+              <h3 class="font-display text-base font-bold lg:text-lg">{plan.name}</h3>
+              <p data-price class="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums first-letter:uppercase lg:text-4xl">
                 {plan.price}
               </p>
               <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{plan.forWho}</p>
@@ -330,20 +246,43 @@ const jsonLd = [
                   </li>
                 ))}
               </ul>
-              <a
-                href={mailto(`${t.contact.subject} — ${plan.name}`)}
-                class="link-arrow-shift mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
-              >
-                {plan.cta}
-                <span aria-hidden="true" class="arrow-glyph">→</span>
-              </a>
+              <div class="mt-auto">
+                <EmailDraft locale={locale} brief={OFFERS[plan.id].brief} name={plan.name} action={plan.cta} />
+              </div>
             </div>
           ))
         }
       </div>
-      <p class="mt-5 max-w-[75ch] text-xs leading-relaxed text-[var(--text-muted)]">
-        {t.pricing.note}
-      </p>
+    </div>
+  </section>
+
+  <section id="brief" class="scroll-mt-20 border-b hairline bg-[var(--bg-surface)] py-14 sm:py-20">
+    <div class="container-page grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div class="space-y-3 lg:col-span-7">
+        <h2 class="max-w-[24ch] font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em] text-[var(--text-primary)]">
+          {t.brief.heading}
+        </h2>
+        <p class="max-w-[58ch] text-[var(--text-secondary)]">{t.brief.lead}</p>
+        <EmailDraft locale={locale} brief="agency" name={subjects.agency[locale]} />
+      </div>
+      <div class="space-y-3 lg:col-span-5">
+        <a
+          href={locale === "en" ? "/briefs/mgnumx-white-label-brief-en.md" : "/briefs/mgnumx-white-label-brief-es.md"}
+          download
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          {t.brief.cta}
+          <span aria-hidden="true">↓</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+          {t.brief.fileMeta}
+        </p>
+        <p class="text-sm text-[var(--text-secondary)]">
+          <a href={t.brief.altHref} download class="underline underline-offset-4 hover:text-[var(--text-primary)]">
+            {t.brief.altCta}
+          </a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -448,36 +387,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="brief" class="scroll-mt-20 band-inverted border-b border-[var(--band-inv-border)] py-14 sm:py-20">
-    <div class="container-page grid gap-8 lg:grid-cols-12 lg:items-center">
-      <div class="space-y-3 lg:col-span-7">
-        <h2 class="max-w-[24ch] font-display text-[clamp(1.65rem,3vw,2.4rem)] font-bold tracking-[-0.025em] text-[var(--band-inv-text)]">
-          {t.brief.heading}
-        </h2>
-        <p class="max-w-[58ch] text-[var(--band-inv-muted)]">{t.brief.lead}</p>
-      </div>
-      <div class="space-y-3 lg:col-span-5">
-        <a
-          href={locale === "en" ? "/briefs/mgnumx-white-label-brief-en.md" : "/briefs/mgnumx-white-label-brief-es.md"}
-          download
-          class="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
-        >
-          {t.brief.cta}
-          <span aria-hidden="true">↓</span>
-        </a>
-        <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--band-inv-muted)]">
-          {t.brief.fileMeta}
-        </p>
-        <p class="text-sm text-[var(--band-inv-muted)]">
-          <a href={t.brief.altHref} class="underline underline-offset-4 hover:text-[var(--band-inv-text)]">
-            {t.brief.altCta}
-          </a>
-        </p>
-        <p class="text-xs leading-relaxed text-[var(--band-inv-muted)]">{t.brief.note}</p>
-      </div>
-    </div>
-  </section>
-
   <section id="faq" class="scroll-mt-20 border-b hairline py-14 sm:py-20">
     <div class="container-page grid gap-8 lg:grid-cols-12">
       <div class="lg:col-span-4">
@@ -510,12 +419,14 @@ const jsonLd = [
           <p class="max-w-[56ch] text-[var(--text-secondary)]">{t.contact.lead}</p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href={mailto(t.contact.subject)}
-              class="inline-flex min-h-12 items-center justify-center rounded bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+              href={mailto}
+              class="inline-flex min-w-0 [overflow-wrap:anywhere] min-h-12 items-center justify-center rounded bg-[var(--accent)] px-5 py-3 text-center text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
             >
-              {t.contact.button}
+              {AUTHOR_PROFILE.email}
             </a>
-            <CopyEmailButton copyLabel={t.contact.copyLabel} copiedLabel={t.contact.copiedLabel} />
+            <a href="#brief" class="py-3 text-sm font-semibold underline">
+              {locale === "en" ? "View or copy questions" : "Ver o copiar preguntas"}
+            </a>
           </div>
         </div>
 
@@ -539,69 +450,6 @@ const jsonLd = [
       </div>
     </div>
   </section>
-  <script>
-    (() => {
-      const root = document.querySelector<HTMLElement>("[data-brand-root]");
-      if (!root) return;
-      const stage = root.closest<HTMLElement>(".mock-stage");
-      if (!stage) return;
-
-      type Brand = { name: string; domain: string; color: string; ink: string; headline: string };
-      let brands: Brand[] = [];
-      try {
-        brands = JSON.parse(root.dataset.brands ?? "[]");
-      } catch {
-        return;
-      }
-      if (brands.length < 2) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const slots = stage.querySelectorAll<HTMLElement>("[data-b]");
-      let index = 0;
-      let timer = 0;
-      let visible = true;
-
-      const apply = (brand: Brand) => {
-        slots.forEach((slot) => {
-          const key = slot.dataset.b;
-          if (key === "initial") slot.textContent = brand.name.charAt(0);
-          else if (key && key in brand) slot.textContent = brand[key as keyof Brand];
-        });
-        root.style.setProperty("--brand", brand.color);
-        root.style.setProperty("--brand-ink", brand.ink);
-      };
-
-      const next = () => {
-        index = (index + 1) % brands.length;
-        stage.classList.add("is-swapping");
-        window.setTimeout(() => {
-          apply(brands[index]);
-          stage.classList.remove("is-swapping");
-        }, 260);
-      };
-
-      const start = () => {
-        if (timer || !visible || document.hidden) return;
-        timer = window.setInterval(next, 3200);
-      };
-      const stop = () => {
-        window.clearInterval(timer);
-        timer = 0;
-      };
-
-      new IntersectionObserver(
-        ([entry]) => {
-          visible = entry.isIntersecting;
-          if (visible) start();
-          else stop();
-        },
-        { threshold: 0.2 }
-      ).observe(stage);
-
-      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-      start();
-    })();
-  </script>
 </BaseLayout>
 
 <style>
@@ -615,11 +463,6 @@ const jsonLd = [
     text-wrap: balance;
   }
 
-  @property --brand {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: #3d63dd;
-  }
 
   .partners-hero :focus-visible {
     outline-color: #f2744b;
@@ -631,10 +474,11 @@ const jsonLd = [
   }
 
   .hero-title {
-    font-size: clamp(2.7rem, 4.2vw + 1.2rem, 5.6rem);
+    font-size: clamp(2rem, 5vw + 1rem, 5rem);
     line-height: 1;
     letter-spacing: -0.04em;
-    max-width: 12ch;
+    max-width: 15ch;
+    overflow-wrap: anywhere;
   }
 
   .hero-label {
@@ -646,7 +490,7 @@ const jsonLd = [
     border-radius: 0.08em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .hero-cta {
@@ -693,7 +537,6 @@ const jsonLd = [
       0 20px 40px -20px rgba(0, 0, 0, 0.6);
     transform: rotateY(-7deg) rotateX(4deg);
     transform-origin: 30% 50%;
-    transition: --brand 700ms cubic-bezier(0.16, 1, 0.3, 1);
     animation: mock-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
@@ -709,7 +552,7 @@ const jsonLd = [
       max-width: none;
     }
     .mock {
-      width: 128%;
+      width: 100%;
       transform: rotateY(-16deg) rotateX(7deg) rotateZ(0.6deg);
       transform-origin: 0% 50%;
     }
@@ -907,30 +750,13 @@ const jsonLd = [
     height: 0.8cqi;
   }
 
-  [data-b] {
-    transition:
-      opacity 260ms ease,
-      filter 260ms ease,
-      transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .is-swapping [data-b] {
-    opacity: 0;
-    filter: blur(3px);
-    transform: translateY(0.3em);
-  }
-  .mock-url [data-b],
-  .mock-logo > [data-b="name"],
-  .tag-val[data-b] {
-    display: inline-block;
-  }
-
   /* ---------- The white label tag ---------- */
 
   .tag-wrap {
     position: absolute;
     left: 4%;
     bottom: 0;
-    width: min(15.5rem, 62%);
+    width: min(15.5rem, 95%);
     filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.5)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   }
   @media (min-width: 1024px) {
