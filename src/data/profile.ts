@@ -281,13 +281,13 @@ export const AUTHOR_PROFILE = {
       { name: "Audio MIR (librosa, SciPy, ffmpeg)", note: "Built dj-ai prototype (8 pure-logic tests passed; real-audio tuning pending)." },
       { name: "Playwright E2E Testing", note: "4 deterministic specs against SauceDemo and The Internet in qa-playwright-demo." },
       { name: "Web Audio API & HTML5 Canvas", note: "Real-time oscillator synth and oscilloscope in detroit-japolice-chrono." },
-      { name: "Astro 5 & Tailwind CSS v4", note: "Static bilingual architecture powering this portfolio." },
+      { name: "Astro 7 & Tailwind CSS v4", note: "Static bilingual architecture powering this portfolio." },
     ],
     es: [
       { name: "Audio MIR (librosa, SciPy, ffmpeg)", note: "Prototipo dj-ai (8 tests de lógica aprobados; falta ajuste con audio real)." },
       { name: "Playwright E2E", note: "4 pruebas deterministas sobre SauceDemo y The Internet en qa-playwright-demo." },
       { name: "Web Audio API y HTML5 Canvas", note: "Sintetizador de osciladores y osciloscopio en vivo en detroit-japolice-chrono." },
-      { name: "Astro 5 y Tailwind CSS v4", note: "Arquitectura estática bilingüe que impulsa este portafolio." },
+      { name: "Astro 7 y Tailwind CSS v4", note: "Arquitectura estática bilingüe que impulsa este portafolio." },
     ],
   },
 };

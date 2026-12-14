@@ -1,6 +1,6 @@
 # MgnumX — Business Automation & Applied AI
 
-Bilingual (EN / ES) static site for **Juan Emilio Morillo Sánchez (`MgnumX`)**, built with **Astro 5**, **Tailwind CSS v4**, and self-hosted variable fonts.
+Bilingual (EN / ES) static site for **Juan Emilio Morillo Sánchez (`MgnumX`)**, built with **Astro 7**, **Tailwind CSS v4**, and self-hosted variable fonts.
 
 The site leads with the business problem and the service, then shows technical evidence. Commercial case studies, demos, technical evidence and lab experiments are labeled separately.
 
