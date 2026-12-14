@@ -89,16 +89,16 @@ const jsonLd = [
                   </p>
                 </div>
               </div>
-              <div class="px-6 py-4 border-t hairline flex items-center justify-between gap-2 text-xs font-mono">
+              <div class="px-6 py-4 border-t hairline flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 <span class="text-[var(--text-secondary)]">{item.stack.join(" · ")}</span>
-                <div class="flex flex-wrap gap-3 shrink-0">
+                <div class="flex max-w-full flex-wrap gap-x-3">
                   {item.caseHref && (
-                    <a href={localePath(locale, item.caseHref)} class="text-[var(--accent)] hover:underline">
+                    <a href={localePath(locale, item.caseHref)} class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                       {t.readCaseStudy} →
                     </a>
                   )}
                   {item.demoUrl && (
-                    <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                    <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                       Demo ↗
                     </a>
                   )}
@@ -107,7 +107,7 @@ const jsonLd = [
                       href={item.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[var(--accent)] hover:underline"
+                      class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline"
                     >
                       {t.viewRepo} ↗
                     </a>
@@ -157,7 +157,7 @@ const jsonLd = [
                   <span class="text-[var(--text-muted)]">{item.stack.slice(0, 2).join(" · ")}</span>
                   <div class="flex gap-3">
                     {item.demoUrl && (
-                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                         Demo ↗
                       </a>
                     )}

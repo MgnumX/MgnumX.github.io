@@ -1,4 +1,5 @@
 ---
+import HandoffExample from "./HandoffExample.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PartnersHeader from "./PartnersHeader.astro";
 import EmailDraft from "./EmailDraft.astro";
@@ -246,6 +247,11 @@ const jsonLd = [
                   </li>
                 ))}
               </ul>
+              {plan.id === "landing" && (
+                <a href="#handoff" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] underline underline-offset-4">
+                  {locale === "en" ? "See a sample handoff and QA checklist" : "Ver una entrega de ejemplo y sus pruebas"}
+                </a>
+              )}
               <div class="mt-auto">
                 <EmailDraft locale={locale} brief={OFFERS[plan.id].brief} name={plan.name} action={plan.cta} />
               </div>
@@ -310,6 +316,8 @@ const jsonLd = [
       </ol>
     </div>
   </section>
+
+  <HandoffExample locale={locale} />
 
   <section id="trabajo" class="scroll-mt-20 border-b hairline py-14 sm:py-20">
     <div class="container-page">
@@ -537,14 +545,8 @@ const jsonLd = [
       0 20px 40px -20px rgba(0, 0, 0, 0.6);
     transform: rotateY(-7deg) rotateX(4deg);
     transform-origin: 30% 50%;
-    animation: mock-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  @keyframes mock-in {
-    from {
-      transform: rotateY(-22deg) rotateX(12deg) translate3d(40px, 30px, 0);
-    }
-  }
 
   @media (min-width: 1024px) {
     .mock-stage {
@@ -555,11 +557,6 @@ const jsonLd = [
       width: 100%;
       transform: rotateY(-16deg) rotateX(7deg) rotateZ(0.6deg);
       transform-origin: 0% 50%;
-    }
-    @keyframes mock-in {
-      from {
-        transform: rotateY(-30deg) rotateX(14deg) rotateZ(0.6deg) translate3d(80px, 40px, 0);
-      }
     }
   }
 
@@ -777,12 +774,6 @@ const jsonLd = [
     clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 1.1rem 100%, 0 calc(100% - 1.1rem), 0 1.1rem);
     transform: rotate(-4deg);
     transform-origin: 0 50%;
-    animation: tag-in 1300ms 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  @keyframes tag-in {
-    from {
-      transform: rotate(-14deg) translateY(-16px);
-    }
   }
   .tag-hole {
     position: absolute;
@@ -817,15 +808,5 @@ const jsonLd = [
   .tag-val {
     font-weight: 600;
     white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mock,
-    .tag {
-      animation: none;
-    }
-    .mock {
-      transition: none;
-    }
   }
 </style>

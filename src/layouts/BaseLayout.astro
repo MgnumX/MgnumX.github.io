@@ -180,6 +180,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
 
     <script is:inline>
       (() => {
+        document.documentElement.classList.add("js");
         try {
           const saved = localStorage.getItem("mgnumx-theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -192,11 +193,11 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
   </head>
   <body class="flex flex-col min-h-screen">
     <a href="#main-content" class="skip-link">{t.skipToContent}</a>
-    {Astro.slots.has("header") ? <slot name="header" /> : <Header locale={locale} currentPath={pathname} />}
-    <main id="main-content" class="flex-1">
+    {Astro.slots.has("header") ? <slot name="header" /> : <Header locale={locale} currentPath={pathname} showLanguageSwitch={!noindex} />}
+    <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} showLanguageSwitch={!noindex} />
 
     <script is:inline>
       (() => {
@@ -225,6 +226,20 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
           });
         });
 
+        const languages = document.querySelectorAll("[data-switch-lang]");
+        if (languages.length) {
+          const keepSection = () => {
+            const id = location.hash.slice(1);
+            const section = id && document.getElementById(id)?.matches("section,article,#tarifas [id]") ? id : "";
+            languages.forEach(link => {
+              const path = link.getAttribute("href").split("#")[0];
+              link.setAttribute("href", section ? path + "#" + section : path);
+            });
+          };
+          keepSection();
+          window.addEventListener("hashchange", keepSection);
+        }
+
         const menuBtn = document.querySelector("[data-mobile-menu-toggle]");
         const drawer = document.querySelector("[data-mobile-drawer]");
         if (menuBtn && drawer) {
@@ -237,6 +252,13 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
             const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
             setOpen(!isOpen);
           });
+          drawer.addEventListener("click", (e) => {
+            if (e.target.closest("a")) setOpen(false);
+          });
+          document.addEventListener("focusin", (e) => {
+            if (e.target !== menuBtn && !drawer.contains(e.target)) setOpen(false);
+          });
+          window.matchMedia("(min-width: 64rem)").addEventListener("change", () => setOpen(false));
           document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
               setOpen(false);
@@ -247,7 +269,6 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
 
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const revealNodes = document.querySelectorAll("[data-reveal]");
-        const counterNodes = document.querySelectorAll("[data-count-to]");
 
         const animateReveal = (el) => {
           if (el.dataset.revealed === "1") return;
@@ -269,26 +290,6 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
           );
         };
 
-        const animateCounter = (el) => {
-          if (el.dataset.counted === "1") return;
-          el.dataset.counted = "1";
-          const target = Number(el.dataset.countTo || "0");
-          const suffix = el.dataset.countSuffix || "";
-          if (reducedMotion || Number.isNaN(target) || target === 0) {
-            el.textContent = `${target}${suffix}`;
-            return;
-          }
-          const duration = 650;
-          const start = performance.now();
-          const tick = (now) => {
-            const p = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = `${Math.round(target * eased)}${suffix}`;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        };
-
         if (!reducedMotion && "IntersectionObserver" in window) {
           const io = new IntersectionObserver(
             (entries) => {
@@ -296,14 +297,12 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
                 if (!entry.isIntersecting) return;
                 const el = entry.target;
                 if (el.hasAttribute("data-reveal")) animateReveal(el);
-                if (el.hasAttribute("data-count-to")) animateCounter(el);
                 io.unobserve(el);
               });
             },
             { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
           );
           revealNodes.forEach((el) => io.observe(el));
-          counterNodes.forEach((el) => io.observe(el));
         }
       })();
     </script>

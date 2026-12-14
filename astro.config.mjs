@@ -29,7 +29,6 @@ export default defineConfig({
             : item.links;
         return {
           ...item,
-          lastmod: "2026-12-11",
           ...(links ? { links } : {}),
         };
       },

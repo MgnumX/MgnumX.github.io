@@ -11,8 +11,8 @@ interface Plan {
 export const PARTNERS_COPY = {
   en: {
     meta: {
-      title: "White-label Development & Automation | MgnumX",
-      description: `White-label development for agencies. Landing pages ${rateLabel("landing", "en")}, websites ${rateLabel("website", "en")} and automation pilots ${rateLabel("automation-pilot", "en")}. You manage your client.`,
+      title: "White-label Landing Pages for Agencies · MgnumX",
+      description: `Landing pages for ${rateLabel("landing", "en")} with approved designs and copy, websites ${rateLabel("website", "en")} and automation ${rateLabel("automation-pilot", "en")}. See scope and a sample handoff.`,
     },
     hero: {
       h1: "White-label development for agencies",
@@ -186,8 +186,8 @@ export const PARTNERS_COPY = {
   },
   es: {
     meta: {
-      title: "Desarrollo de marca blanca para agencias | MgnumX",
-      description: `Desarrollo de marca blanca para agencias. Landing por ${rateLabel("landing", "es")}, web ${rateLabel("website", "es")} y piloto de automatización ${rateLabel("automation-pilot", "es")}. Tú mantienes la relación con el cliente.`,
+      title: "Landings de marca blanca para agencias · MgnumX",
+      description: `Landing por ${rateLabel("landing", "es")} con diseño y textos aprobados, web ${rateLabel("website", "es")} y automatización ${rateLabel("automation-pilot", "es")}. Revisa el alcance y una entrega de ejemplo.`,
     },
     hero: {
       h1: "Desarrollo de marca blanca para agencias",
@@ -269,14 +269,14 @@ export const PARTNERS_COPY = {
         },
         {
           title: "Entrega",
-          body: "Recibes los archivos y accesos bajo la marca de tu agencia. Tu cliente no recibe contacto ni crédito mío.",
+          body: "Recibes los archivos y accesos bajo la marca de tu agencia. Tu agencia conserva el crédito y el contacto con el cliente.",
         },
       ],
     },
     work: {
       heading: "Trabajo propio como prueba",
       lead:
-        "Estos proyectos son míos y están públicos. En un encargo white-label, el crédito es de tu agencia.",
+        "Estos proyectos propios son públicos. En un encargo white-label, el crédito es de tu agencia.",
       items: [
         {
           kind: "image" as const,
@@ -342,13 +342,13 @@ export const PARTNERS_COPY = {
           a: payment.es,
         },
         {
-          q: "¿En qué idiomas trabajás?",
+          q: "¿En qué idiomas trabajas?",
           a: "Español e inglés. Esta página y el brief están disponibles en los dos.",
         },
       ],
     },
     contact: {
-      heading: "Contame qué necesita tu agencia",
+      heading: "Cuéntame qué necesita tu agencia",
       lead: "Envía tus respuestas o adjunta tu brief. Te responderé con preguntas o una propuesta con alcance.",
       checklistTitle: "Para que la primera respuesta sea útil",
       checklist: [

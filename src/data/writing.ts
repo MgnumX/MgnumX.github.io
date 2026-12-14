@@ -1,3 +1,4 @@
+import type { CaseSlug } from "./projects";
 import type { Locale } from "./i18n";
 
 export interface EngineeringNote {
@@ -5,7 +6,7 @@ export interface EngineeringNote {
   date: string;
   dateModified: string;
   readingTime: Record<Locale, string>;
-  relatedRepo: { name: string; slug: string; url: string };
+  relatedRepo: { name: string; slug: CaseSlug; url: string };
   title: Record<Locale, string>;
   seoTitle: Record<Locale, string>;
   summary: Record<Locale, string>;
@@ -122,7 +123,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
     dateModified: "2026-12-07",
     readingTime: { en: "3 min read", es: "3 min de lectura" },
     relatedRepo: {
-      name: "oniro",
+      name: "Oniro",
       slug: "oniro",
       url: "https://github.com/MgnumX/oniro",
     },
@@ -198,7 +199,7 @@ export const ENGINEERING_NOTES: EngineeringNote[] = [
     dateModified: "2026-12-07",
     readingTime: { en: "3 min read", es: "3 min de lectura" },
     relatedRepo: {
-      name: "dj-ai",
+      name: "DJ-AI",
       slug: "dj-ai",
       url: "https://github.com/MgnumX/dj-ai",
     },
