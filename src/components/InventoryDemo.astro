@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 import EmailDraft from "./EmailDraft.astro";
 import { subjects } from "../data/contact";
 import type { Locale } from "../data/i18n";
@@ -16,9 +17,9 @@ const csvHref = `data:text/csv;charset=utf-8,${encodeURIComponent(toCsv(summary.
 const copy =
   locale === "en"
     ? {
-        eyebrow: "Fictional demo · inventory automation",
-        heading: "From 1,240 SKUs to a restock list in one step",
-        lead: "This is the shape of a small automation: read stock, flag what is low or out, and produce an actionable list. The data is fictional and labeled as such.",
+        eyebrow: "Inventory demo",
+        heading: "What needs restocking?",
+        lead: "The script checks every item against its minimum and lists only the products that need reordering. Download the full list to check the quantities.",
         total: "Products",
         low: "Low stock",
         out: "Out of stock",
@@ -26,12 +27,11 @@ const copy =
         columns: ["SKU", "Product", "Stock", "Minimum", "Reorder"],
         cta: "Download restock CSV",
         note: "Fictional data. No orders were sent and no client results are claimed.",
-        foot: "Illustrative demo of the type of workflow built for shops and hardware stores.",
       }
     : {
-        eyebrow: "Demo ficticia · automatización de inventario",
-        heading: "De 1.240 SKU a una lista de reposición en un paso",
-        lead: "Esta es la forma de una automatización pequeña: leer stock, marcar lo bajo o agotado y producir una lista accionable. Los datos son ficticios y están etiquetados como tales.",
+        eyebrow: "Demo de inventario",
+        heading: "¿Qué hace falta reponer?",
+        lead: "El programa compara cada producto con su mínimo y separa los que requieren reposición. Descarga la lista completa para revisar las cantidades.",
         total: "Productos",
         low: "Stock bajo",
         out: "Sin stock",
@@ -39,37 +39,30 @@ const copy =
         columns: ["SKU", "Producto", "Stock", "Mínimo", "Reponer"],
         cta: "Descargar CSV de reposición",
         note: "Datos ficticios. No se enviaron pedidos ni se atribuyen resultados de clientes.",
-        foot: "Demo ilustrativa del tipo de flujo que se construye para comercios y ferreterías.",
       };
 
 ---
 
-<section id="inventory-demo" class="scroll-mt-20 border-b hairline py-12 sm:py-16">
-  <div class="container-page">
-    <div class="mgx-grid-rule rounded-xl p-2.5 border hairline">
-      <div class="surface-card rounded-lg p-5 sm:p-8 space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="space-y-2 max-w-2xl">
-            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-              {copy.eyebrow}
-            </p>
-            <h2 class="font-display font-bold text-[clamp(1.5rem,2.8vw,2.2rem)] tracking-[-0.025em]">
-              {copy.heading}
-            </h2>
-            <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              {copy.lead}
-            </p>
-          </div>
-          <span class="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--status-warn-text)] bg-[var(--status-warn-bg)] px-2.5 py-1 rounded">
-            {locale === "en" ? "Fictional data" : "Datos ficticios"}
-          </span>
-        </div>
-
-        <dl class="grid grid-cols-3 gap-4 sm:gap-6 border-y hairline py-5">
+<section id="inventory-demo" class="inventory">
+  <div class="container-page inventory-layout">
+    <div>
+      <p class="eyebrow">03 / {copy.eyebrow}</p>
+      <h2>{copy.heading}</h2>
+      <p>{copy.lead}</p>
+      <p class="demo-disclosure">{copy.note}</p>
+      <a href={csvHref} download="mgnumx-inventory-restock-demo.csv" data-inventory-download class="button">
+        {copy.cta} <Arrow direction="down"/>
+      </a>
+      <EmailDraft locale={locale} brief="workflow" name={subjects.inventory[locale]}
+        action={locale === "en" ? "Discuss this workflow" : "Consultar por este proceso"} />
+    </div>
+    <div class="ledger">
+      <div class="tiny-label">{locale === "en" ? "Sample report" : "Informe de ejemplo"} <span>CSV</span></div>
+      <dl class="grid grid-cols-3 gap-4 sm:gap-6 border-y hairline py-5">
           <div class="space-y-1">
             <dt class="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">{copy.total}</dt>
             <dd class="font-display font-bold text-[clamp(1.8rem,3.5vw,2.8rem)] leading-none tracking-[-0.03em] font-mono">
-              {summary.total.toLocaleString(locale === "es" ? "es-PE" : "en-US")}
+              {summary.total.toLocaleString(locale === "es" ? "es-ES" : "en-US", { useGrouping: "always" })}
             </dd>
           </div>
           <div class="space-y-1">
@@ -90,7 +83,7 @@ const copy =
           <h3 class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)] font-semibold">
             {copy.tableTitle}
           </h3>
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto" role="region" aria-label={copy.tableTitle} tabindex="0">
             <table class="w-full text-left text-sm">
               <thead>
                 <tr class="border-b hairline text-[11px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
@@ -113,32 +106,6 @@ const copy =
             </table>
           </div>
         </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t hairline">
-          <div class="space-y-1">
-            <p class="text-xs text-[var(--text-muted)]">{copy.note}</p>
-            <p class="text-xs text-[var(--text-muted)]">{copy.foot}</p>
-          </div>
-          <div class="flex min-w-0 flex-wrap items-center gap-3 sm:max-w-md">
-            <a
-              href={csvHref}
-              download="mgnumx-inventory-restock-demo.csv"
-              data-inventory-download
-              class="inline-flex min-h-10 items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              {copy.cta} <span aria-hidden="true">↓</span>
-            </a>
-            <EmailDraft
-              locale={locale}
-              brief="workflow"
-              name={subjects.inventory[locale]}
-              action={locale === "en" ? "Discuss this workflow" : "Consultar por este proceso"}
-            />
-          </div>
-        </div>
-
-      </div>
     </div>
   </div>
-
 </section>

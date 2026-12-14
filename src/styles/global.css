@@ -3,6 +3,16 @@
 @import "@fontsource-variable/public-sans";
 @import "@fontsource-variable/jetbrains-mono";
 
+@import "./journal.css";
+
+@font-face {
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-500-italic.woff2") format("woff2");
+}
+
 @theme {
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
@@ -10,56 +20,53 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1ede6;
-  --text-primary: #14181c;
-  --text-secondary: #434b56;
-  --text-muted: #58616c;
-  --accent: #b93815;
-  --accent-hover: #962b0e;
-  --accent-ink: #ffffff;
-  --accent-soft: #fceee9;
+  --flame: #f43d11;
+  --editorial: #d4320c;
+  --rule: #c6c4ba;
+  --gutter: clamp(1.25rem, 5.7vw, 6rem);
+  --folio: 78rem;
+  --serif: Newsreader, Georgia, serif;
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", monospace;
+  --bg-canvas: #faf8f0;
+  --bg-surface: #fffef9;
+  --bg-subtle: #f0eee5;
+  --text-primary: #191914;
+  --text-secondary: #43433c;
+  --text-muted: #605f55;
+  --accent: #b52b0a;
+  --accent-hover: #9e2207;
+  --accent-ink: #fffef9;
+  --accent-soft: #fce7d9;
   --status-ok-text: #14532d;
   --status-ok-bg: #dcfce7;
   --status-warn-text: #7c2d12;
   --status-warn-bg: #ffedd5;
-  --border-hairline: #ddd6ca;
-  --border-strong: #b9b0a0;
-  --grid-dot: rgba(20, 24, 28, 0.24);
-  --band-inv-bg: #14181c;
-  --band-inv-surface: #1c2229;
-  --band-inv-text: #f3f5f7;
-  --band-inv-muted: #b0bac5;
-  --band-inv-border: #2c3540;
-  --band-inv-accent: #f2744b;
+  --border-hairline: #d5d3c9;
+  --border-strong: #959287;
   color-scheme: light;
 }
 
 html.dark {
-  --bg-canvas: #0f1317;
-  --bg-surface: #161b21;
-  --bg-subtle: #1e252d;
-  --text-primary: #f3f5f7;
-  --text-secondary: #b0bac5;
-  --text-muted: #8f9ba8;
-  --accent: #f2744b;
+  --flame: #ff6335;
+  --editorial: #ff6945;
+  --rule: #47463e;
+  --bg-canvas: #171814;
+  --bg-surface: #20211c;
+  --bg-subtle: #292a23;
+  --text-primary: #f9f7eb;
+  --text-secondary: #d0cfc3;
+  --text-muted: #afaea2;
+  --accent: #ff805a;
   --accent-hover: #ff8e69;
-  --accent-ink: #0f1317;
+  --accent-ink: #171814;
   --accent-soft: #2c1b16;
   --status-ok-text: #86efac;
   --status-ok-bg: #112b1c;
   --status-warn-text: #fdba74;
   --status-warn-bg: #2e1b10;
-  --border-hairline: #28313b;
-  --border-strong: #3e4b59;
-  --grid-dot: rgba(243, 245, 247, 0.22);
-  --band-inv-bg: #171d24;
-  --band-inv-surface: #1f2731;
-  --band-inv-text: #f3f5f7;
-  --band-inv-muted: #b0bac5;
-  --band-inv-border: #323e4b;
-  --band-inv-accent: #ff8e69;
+  --border-hairline: #41413a;
+  --border-strong: #747366;
   color-scheme: dark;
 }
 
@@ -80,7 +87,6 @@ html.dark {
     font-size: 1rem;
     line-height: 1.65;
     min-height: 100vh;
-    overflow-x: hidden;
   }
 
   ::selection {
@@ -115,26 +121,14 @@ html.dark {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-property: none !important;
     }
   }
 }
 
-.band-inverted {
-  background-color: var(--band-inv-bg);
-  color: var(--band-inv-text);
-}
-
-.band-inverted-card {
-  background-color: var(--band-inv-surface);
-  border: 1px solid var(--band-inv-border);
-}
-
 .container-page {
-  width: 100%;
-  max-width: 1120px;
+  width: min(var(--folio), 100% - 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 .hairline {
@@ -148,15 +142,6 @@ html.dark {
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.surface-card-interactive:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 8px 24px -14px rgba(20, 24, 28, 0.16);
-}
-
-html.dark .surface-card-interactive:hover {
-  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
-}
-
 .link-arrow-shift .arrow-glyph {
   display: inline-block;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -164,12 +149,6 @@ html.dark .surface-card-interactive:hover {
 
 .link-arrow-shift:hover .arrow-glyph {
   transform: translateX(3px);
-}
-
-/* Signature architectural coordinate rule */
-.mgx-grid-rule {
-  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
-  background-size: 16px 16px;
 }
 
 .skip-link {
@@ -191,7 +170,7 @@ html.dark .surface-card-interactive:hover {
 
 /* Allow room for the sticky header when tabbing backwards or following a fragment. */
 :where(main, footer, main :is(a, button, summary, [id]), footer a) {
-  scroll-margin-block-start: 5rem;
+  scroll-margin-block-start: 6rem;
 }
 
 html:not(.js) :is(.filter-btn, [data-theme-toggle], [data-mobile-menu-toggle]) {

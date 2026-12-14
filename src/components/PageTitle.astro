@@ -1,0 +1,16 @@
+---
+import Plate from "./Plate.astro";
+interface Props { index: number; label: string; title: string; italic: string; intro: string }
+const { index, label, title, italic, intro } = Astro.props;
+---
+<header class="plate-head">
+  <div>
+    <p class="eyebrow">{label}</p>
+    <h1>{title} <em>{italic}</em></h1>
+    <p class="opening">{intro}</p>
+    <slot />
+  </div>
+  <div class="specimen-frame">
+    <Plate index={index} />
+  </div>
+</header>

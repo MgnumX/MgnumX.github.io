@@ -31,12 +31,12 @@ export const AUTHOR_PROFILE = {
     es: "Desarrollador Independiente de Automatización · Perú",
   },
   valueProp: {
-    en: "I automate the reports you still build by hand.",
-    es: "Automatizo los reportes que todavía haces a mano.",
+    en: { lead: "I automate", emphasis: "the busywork." },
+    es: { lead: "Automatizo", emphasis: "lo repetitivo." },
   },
   heroLead: {
-    en: "I turn your spreadsheets or CSV exports into a report you can check and run again, using the tools you already have.",
-    es: "Convierto tus hojas de cálculo o archivos CSV en un reporte que puedes revisar y volver a generar con tus herramientas actuales.",
+    en: "I build software that turns spreadsheets into reports, keeps stock in check and connects the tools your team already uses.",
+    es: "Desarrollo software que genera reportes, controla inventarios y conecta las herramientas que ya usa tu equipo.",
   },
   snapshotFocus: {
     en: "Python · API integrations · Applied AI · Offline-first systems",

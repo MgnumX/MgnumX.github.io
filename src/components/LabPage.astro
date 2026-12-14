@@ -1,4 +1,5 @@
 ---
+import PageTitle from "./PageTitle.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ANALYTICS_PROJECTS, LAB_PROJECTS } from "../data/projects";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
@@ -40,23 +41,12 @@ const jsonLd = [
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
-  <section class="py-12 sm:py-16">
-    <div class="container-page space-y-12">
-      <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
-        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
-          {t.labHeading}
-        </h1>
-        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          LAB &amp; SANDBOXES
-        </p>
-        <p class="text-[var(--text-secondary)] text-base">
-          {
-            locale === "en"
-              ? "Creative web experiments, automated QA suites, and synthetic analytics prototypes kept separate from core software products."
-              : "Experimentos web creativos, suites de QA automatizado y prototipos de analítica sintética separados del software principal."
-          }
-        </p>
-      </header>
+  <section class="container-page index-page">
+    <PageTitle index={3} label={locale === "en" ? "Lab" : "Laboratorio"}
+      title={locale === "en" ? "Open" : "Ideas en"} italic={locale === "en" ? "experiments." : "pruebas."}
+      intro={locale === "en" ? "A place for side projects, test suites and creative experiments. Each entry explains what you can try today." : "Aquí reúno proyectos personales, pruebas de software y experimentos creativos. Cada ficha indica qué puedes probar hoy."}
+    ></PageTitle>
+    <div class="index-body">
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {

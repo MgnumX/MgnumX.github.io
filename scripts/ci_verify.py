@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from design_checks import check_design
 from offer_checks import check_journeys, check_links
 from evidence_checks import check_discovery, check_evidence, check_navigation, check_sizes, expected_links
 
@@ -493,6 +494,7 @@ def main():
             # Card identity, scope and prices are independent of headings and positions.
             failures.extend(check_journeys(browser, BASE_URL))
             failures.extend(check_navigation(browser, BASE_URL))
+            failures.extend(check_design(browser, BASE_URL))
 
             # Verify the partner language switch
             page.goto(f"{BASE_URL}/partners/", wait_until="networkidle")

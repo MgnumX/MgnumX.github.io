@@ -1,4 +1,5 @@
 ---
+import PageTitle from "./PageTitle.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmailDraft from "./EmailDraft.astro";
 import { OFFERS, offerSchema, payment, rateLabel } from "../data/offers";
@@ -55,62 +56,40 @@ const jsonLd = [
 ];
 ---
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
-  <section class="py-12 sm:py-16">
-    <div class="container-page space-y-10">
-      <header class="max-w-3xl space-y-3 pb-8 border-b hairline">
-        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
-          {locale === "en" ? "Automation, AI & data services" : "Servicios de automatización, IA y datos"}
-        </h1>
-        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-          {
-            locale === "en"
-              ? "Three services for businesses that want to eliminate repetitive work without replacing their existing software."
-              : "Tres servicios para negocios que quieren eliminar trabajo repetitivo sin reemplazar el software que ya usan."
-          }
-        </p>
-      </header>
+  <section class="container-page index-page">
+    <PageTitle index={0} label={locale === "en" ? "Services" : "Servicios"}
+      title={locale === "en" ? "Less manual" : "Menos trabajo"} italic={locale === "en" ? "work." : "manual."}
+      intro={locale === "en" ? "Choose a task you repeat. We’ll agree on the input, the output and a sample you can use to check my work." : "Elige una tarea que se repite. Acordamos qué datos necesitas, qué recibes y con qué ejemplo comprobarás el resultado."}
+    ></PageTitle>
+    <div class="index-body">
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {
-          SERVICE_OFFERINGS.map((service, index) => (
-            <article
-              id={service.id}
-              data-reveal
-              style={`--reveal-delay: ${index * 70}ms`}
-              class="scroll-mt-24 min-w-0 [overflow-wrap:anywhere] reveal surface-card surface-card-interactive rounded-xl p-6 flex flex-col justify-between gap-5"
-            >
-              <div class="space-y-3">
-                <h2 class="font-display font-bold text-2xl tracking-[-0.02em] text-[var(--text-primary)]">
-                  {service.title[locale]}
-                </h2>
-                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {service.problem[locale]}
-                </p>
-                <p class="text-sm text-[var(--text-primary)] leading-relaxed">
-                  {service.outcome[locale]}
-                </p>
-                <p class="font-mono text-xs text-[var(--text-muted)]">
-                  {service.scope[locale]}
-                </p>
-                <div class="pt-4 border-t hairline space-y-2">
-                  <p data-price class="font-display font-bold text-xl first-letter:uppercase">
-                    {rateLabel(service.id, locale)}
-                  </p>
-                  <ProofLink service={service} locale={locale} />
-                </div>
-              </div>
+      <div class="offer-list">
+        {SERVICE_OFFERINGS.map((service, index) => (
+          <article id={service.id} class="offer-line">
+            <div>
+              <span class="tiny-label">0{index+1}</span>
+              <h2>{service.title[locale]}</h2>
+            </div>
+            <div class="offer-info">
+              <p>{service.problem[locale]}</p>
+              <p>{service.outcome[locale]}</p>
+              <p>{service.scope[locale]}</p>
+              <ProofLink service={service} locale={locale} />
+            </div>
+            <div class="offer-action">
+              <p data-price>{rateLabel(service.id, locale)}</p>
               <EmailDraft
                 locale={locale}
                 brief={OFFERS[service.id].brief}
                 name={service.title[locale]}
                 action={locale === "en" ? "Request this service" : "Pedir este servicio"}
               />
-            </article>
-          ))
-        }
+            </div>
+          </article>
+        ))}
       </div>
 
-      <section class="mt-16 border-t hairline pt-10">
+      <section class="work-steps">
         <div class="max-w-2xl space-y-4">
           <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
             {locale === "en" ? "How we work" : "Cómo trabajamos"}

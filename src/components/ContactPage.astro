@@ -1,7 +1,8 @@
 ---
+import Plate from "./Plate.astro";
+import Arrow from "./Arrow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmailDraft from "./EmailDraft.astro";
-import { AUTHOR_PROFILE } from "../data/profile";
 import { subjects } from "../data/contact";
 import { localePath, type Locale } from "../data/i18n";
 import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
@@ -40,84 +41,23 @@ const jsonLd = [
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
-  <section class="py-12 sm:py-16">
-    <div class="container-page max-w-3xl space-y-10">
-      <header class="space-y-3 pb-8 border-b hairline">
-        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
-          {locale === "en" ? "What repeats in your business?" : "¿Qué se repite en tu negocio?"}
-        </h1>
-        <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          {AUTHOR_PROFILE.location[locale]}
-        </p>
-        <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-          {
-            locale === "en"
-              ? "Tell me the manual process and the tools you already use. If automation is not the right answer, I will say so."
-              : "Cuéntame qué haces a mano y qué herramientas usas. Si la automatización no es la respuesta, te lo digo."
-          }
-        </p>
-      </header>
-
-      <div class="surface-card rounded-lg p-5 sm:p-6">
+  <section class="container-page letter">
+    <div>
+      <p class="eyebrow">{locale === "en" ? "Contact" : "Contacto"}</p>
+      <h1>{locale === "en" ? "What do you do" : "¿Qué haces"} <em>{locale === "en" ? "by hand?" : "a mano?"}</em></h1>
+      <p class="opening">{locale === "en"
+        ? "Tell me about one recurring task and the tools you use. I’ll reply with next steps or let you know if automation is a poor fit."
+        : "Cuéntame qué tarea repites y qué herramientas usas. Te diré por dónde empezar o si conviene dejarla como está."}</p>
+      <div class="letter-bird"><Plate index={0}/></div>
+    </div>
+    <div>
+      <div class="letter-sheet">
+        <p class="tiny-label">{locale === "en" ? "Project enquiry" : "Consulta de proyecto"} <Arrow/></p>
         <EmailDraft locale={locale} name={subjects.workflow[locale]} brief="workflow" />
       </div>
-
-      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a
-          href={localePath(locale, "/services/")}
-          class="surface-card rounded-lg p-5 hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-3"
-        >
-          <div class="space-y-1">
-            <div class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] font-semibold">
-              {locale === "en" ? "SERVICES" : "SERVICIOS"}
-            </div>
-            <div class="font-display font-bold text-base text-[var(--text-primary)]">
-              {locale === "en" ? "Automation, AI and data integration" : "Automatización, IA e integración de datos"}
-            </div>
-          </div>
-          <span aria-hidden="true" class="font-mono text-sm text-[var(--accent)] shrink-0">→</span>
-        </a>
-        <a
-          href={localePath(locale, "/partners/")}
-          class="surface-card rounded-lg p-5 hover:border-[var(--accent)] transition-colors flex items-center justify-between gap-3"
-        >
-          <div class="space-y-1">
-            <div class="font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] font-semibold">
-              {locale === "en" ? "FOR AGENCIES · WHITE-LABEL" : "PARA AGENCIAS · MARCA BLANCA"}
-            </div>
-            <div class="font-display font-bold text-base text-[var(--text-primary)]">
-              {locale === "en" ? "White-label development and automation" : "Desarrollo y automatización white-label"}
-            </div>
-          </div>
-          <span aria-hidden="true" class="font-mono text-sm text-[var(--accent)] shrink-0">→</span>
-        </a>
-      </section>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <a
-          href={AUTHOR_PROFILE.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="surface-card rounded-lg p-5 hover:border-[var(--accent)] transition-colors flex items-center justify-between"
-        >
-          <div>
-            <div class="font-mono text-xs text-[var(--text-muted)]">GitHub</div>
-            <div class="font-display font-bold text-lg mt-0.5">@MgnumX</div>
-          </div>
-          <span class="font-mono text-sm text-[var(--accent)]">↗</span>
-        </a>
-        <a
-          href={AUTHOR_PROFILE.links.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="surface-card rounded-lg p-5 hover:border-[var(--accent)] transition-colors flex items-center justify-between"
-        >
-          <div>
-            <div class="font-mono text-xs text-[var(--text-muted)]">LinkedIn</div>
-            <div class="font-display font-bold text-lg mt-0.5">Juan Emilio Morillo</div>
-          </div>
-          <span class="font-mono text-sm text-[var(--accent)]">↗</span>
-        </a>
+      <div class="letter-links">
+        <a class="underline-link" href={localePath(locale,"/services/")}>{locale === "en" ? "Services" : "Servicios"} <Arrow size={16}/></a>
+        <a class="underline-link" href={localePath(locale,"/partners/#brief")}>{locale === "en" ? "Agency brief" : "Brief de agencia"} <Arrow size={16}/></a>
       </div>
     </div>
   </section>
