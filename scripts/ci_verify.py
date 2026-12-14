@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import subprocess
 import sys
@@ -10,6 +9,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+from offer_checks import check_journeys, check_links
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "http://127.0.0.1:4321"
@@ -94,7 +95,7 @@ def collect_id_refs(obj, is_graph_root_node=False):
 
 def main():
     proc = subprocess.Popen(
-        ["npx", "astro", "preview", "--host", "127.0.0.1", "--port", "4321"],
+        [str(ROOT / "node_modules/.bin/astro"), "preview", "--host", "127.0.0.1", "--port", "4321"],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -102,6 +103,7 @@ def main():
     failures = []
     try:
         wait_server()
+        failures.extend(check_links(ROOT / "dist"))
 
         # 1. Verify 404 handling & dist/404.html SEO hygiene
         try:
@@ -162,13 +164,8 @@ def main():
         except Exception as ex:
             failures.append(f"Failed parsing /sitemap-0.xml: {ex}")
 
-        chrome_bin = "/usr/bin/google-chrome-stable"
-        launch_opts = {"headless": True, "args": ["--no-sandbox", "--disable-gpu"]}
-        if os.path.exists(chrome_bin):
-            launch_opts["executable_path"] = chrome_bin
-
         with sync_playwright() as p:
-            browser = p.chromium.launch(**launch_opts)
+            browser = p.chromium.launch()
             ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
 
@@ -328,8 +325,8 @@ def main():
 
             # Home commercial hierarchy gates
             home_routes = {
-                "/": ("en", ["Less manual work", "More business", "Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
-                "/es/": ("es", ["Menos trabajo manual", "Más negocio", "Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
+                "/": ("en", ["Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
+                "/es/": ("es", ["Libreta", "WebFactory", "International Lead Engine", "Oniro", "Retail KPI"]),
             }
             for route, (lang, tokens) in home_routes.items():
                 try:
@@ -501,81 +498,8 @@ def main():
                 if not canonical.endswith(route):
                     failures.append(f"{route} has the wrong canonical: {canonical}")
 
-                # Prices must be bound to stable plan IDs, not array position
-                ld = json.loads(page.locator('script[type="application/ld+json"]').first.text_content() or "{}")
-                offers = {}
-                for node in ld.get("@graph", []):
-                    for offer in node.get("offers", []) if isinstance(node, dict) else []:
-                        name = offer.get("name", "")
-                        if "Automation pilot" in name or "Piloto" in name:
-                            offers["automation-pilot"] = offer
-                        elif "Custom integration" in name or "Integración a medida" in name:
-                            offers["custom-integration"] = offer
-                        elif "Landing implementation" in name or "Implementación de landing" in name:
-                            offers["landing"] = offer
-                        elif "Website implementation" in name or "Implementación de web" in name:
-                            offers["website"] = offer
-                        elif "support" in name.lower() or "Soporte" in name:
-                            offers["support"] = offer
-                checks = {
-                    "automation-pilot": lambda o: o.get("priceSpecification", {}).get("minPrice") == "500",
-                    "custom-integration": lambda o: "price" not in o and "priceSpecification" not in o,
-                    "landing": lambda o: o.get("price") == "250",
-                    "website": lambda o: o.get("price") == "450",
-                    "support": lambda o: "price" not in o and "priceSpecification" not in o,
-                }
-                for plan_id, check in checks.items():
-                    offer = offers.get(plan_id)
-                    if not offer:
-                        failures.append(f"{route} JSON-LD missing offer {plan_id}")
-                    elif not check(offer):
-                        failures.append(f"{route} JSON-LD wrong price for {plan_id}: {offer}")
-                for plan_id in ("automation-pilot", "custom-integration", "landing", "website", "support"):
-                    if page.locator(f"#{plan_id}").count() != 1:
-                        failures.append(f"{route} missing stable anchor #{plan_id}")
-
-            # Services page commercial gates
-            services_routes = {
-                "/services/": ("en", ["Business Process Automation", "Applied AI Integration", "Data & System Integration", "US$500"]),
-                "/es/services/": ("es", ["Automatización de Procesos de Negocio", "Integración de IA Aplicada", "Datos e Integración de Sistemas", "US$500"]),
-            }
-            for route, (lang, tokens) in services_routes.items():
-                try:
-                    page.goto(f"{BASE_URL}{route}", wait_until="networkidle")
-                    main_text = page.locator("main").inner_text()
-                    for token in tokens:
-                        if token not in main_text:
-                            failures.append(f"{route} is missing commercial token {token!r}")
-                    if "juane.morillo@outlook.com" not in page.content():
-                        failures.append(f"{route} is missing the email CTA")
-                    if page.get_attribute("html", "lang") != lang:
-                        failures.append(f"{route} has the wrong lang attribute")
-                    canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
-                    if not canonical.endswith(route):
-                        failures.append(f"{route} has the wrong canonical: {canonical}")
-
-                    ld = json.loads(page.locator('script[type="application/ld+json"]').first.text_content() or "{}")
-                    offers = {}
-                    for node in ld.get("@graph", []):
-                        for offer in node.get("offers", []) if isinstance(node, dict) else []:
-                            name = offer.get("name", "")
-                            if "Business Process Automation" in name or "Automatización de Procesos" in name:
-                                offers["business-automation"] = offer
-                            elif "Applied AI" in name or "IA Aplicada" in name:
-                                offers["applied-ai"] = offer
-                            elif "Data & System" in name or "Datos e Integración" in name:
-                                offers["data-integration"] = offer
-                    automation = offers.get("business-automation", {})
-                    if automation.get("priceSpecification", {}).get("minPrice") != "500" or automation.get("priceSpecification", {}).get("priceCurrency") != "USD":
-                        failures.append(f"{route} automation offer must expose minPrice 500 USD, got {automation}")
-                    for service_id in ("applied-ai", "data-integration"):
-                        offer = offers.get(service_id)
-                        if not offer:
-                            failures.append(f"{route} JSON-LD missing offer {service_id}")
-                        elif "price" in offer or "priceCurrency" in offer or "priceSpecification" in offer:
-                            failures.append(f"{route} {service_id} must not publish a non-numeric price: {offer}")
-                except Exception as exc:
-                    failures.append(f"{route} service gate error: {exc}")
+            # Card identity, scope and prices are independent of headings and positions.
+            failures.extend(check_journeys(browser, BASE_URL))
 
             # Verify the partner language switch
             page.goto(f"{BASE_URL}/partners/", wait_until="networkidle")
@@ -599,6 +523,9 @@ def main():
                 failures.append("Theme toggle did not change html.dark")
 
             browser.close()
+        axe = subprocess.run([sys.executable, str(ROOT / "scripts/axe_audit.py"), BASE_URL])
+        if axe.returncode:
+            failures.append("Axe checks failed. See the log and .astro/axe-results.json.")
     finally:
         proc.terminate()
         proc.wait(timeout=5)

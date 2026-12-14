@@ -1,52 +1,84 @@
-import type { Locale } from "./i18n";
 import { AUTHOR_PROFILE } from "./profile";
+import type { Locale } from "./i18n";
+import type { Brief } from "./offers";
 
-export const CONTACT_BRIEF = {
-  en: {
-    heading: "A short brief, then a concrete reply",
-    lead: "Send these five lines by email. No form, no account, no tracking.",
-    questions: [
-      "Service: automation, applied AI, data integration, or web implementation",
-      "The manual process you want to remove",
-      "The tools you already use",
-      "The result you need",
-      "Your ideal date",
+type Questions = [string, string, string, string, string];
+
+export const QUESTIONS: Record<Brief, Record<Locale, Questions>> = {
+  workflow: {
+    en: [
+      "What do you do by hand, and how often?",
+      "Which tool or file supplies the data?",
+      "What should the result look like?",
+      "Which exception needs special handling?",
+      "When do you need it?",
     ],
-    cta: "Open pre-filled email",
-    subject: "Business automation enquiry",
-    body: [
-      "Service:",
-      "Manual process to remove:",
-      "Tools currently used:",
-      "Desired result:",
-      "Ideal date:",
+    es: [
+      "¿Qué haces a mano y con qué frecuencia?",
+      "¿De qué herramienta o archivo vienen los datos?",
+      "¿Qué resultado necesitas?",
+      "¿Qué excepción requiere atención especial?",
+      "¿Para qué fecha lo necesitas?",
     ],
   },
-  es: {
-    heading: "Un brief corto y una respuesta concreta",
-    lead: "Enviá estas cinco líneas por correo. Sin formulario, sin cuenta, sin rastreo.",
-    questions: [
-      "Servicio: automatización, IA aplicada, datos o implementación web",
-      "El proceso manual que querés eliminar",
-      "Las herramientas que ya usás",
-      "El resultado que necesitás",
-      "Tu fecha ideal",
+  agency: {
+    en: [
+      "What do you need built, with how many pages or sections?",
+      "Are the design, copy and assets approved?",
+      "Which platform should it run on?",
+      "What is the deadline and time zone?",
+      "Who approves the work at your agency?",
     ],
-    cta: "Abrir correo prellenado",
-    subject: "Consulta de automatización",
-    body: [
-      "Servicio:",
-      "Proceso manual a eliminar:",
-      "Herramientas actuales:",
-      "Resultado esperado:",
-      "Fecha ideal:",
+    es: [
+      "¿Qué pieza necesitas y cuántas páginas o secciones tiene?",
+      "¿Ya están aprobados el diseño, los textos y los materiales?",
+      "¿En qué plataforma debe funcionar?",
+      "¿Cuál es la fecha límite y en qué zona horaria?",
+      "¿Quién aprueba el trabajo en tu agencia?",
     ],
   },
-} as const satisfies Record<Locale, unknown>;
+  integration: {
+    en: [
+      "Which systems need to work together?",
+      "What volume do you process and how often?",
+      "What output do you expect and who reviews it?",
+      "What data restrictions apply?",
+      "What is your target date?",
+    ],
+    es: [
+      "¿Qué sistemas necesitas conectar?",
+      "¿Qué volumen procesas y con qué frecuencia?",
+      "¿Qué salida esperas y quién la revisa?",
+      "¿Qué restricciones tienen los datos?",
+      "¿Cuál es tu fecha objetivo?",
+    ],
+  },
+  support: {
+    en: [
+      "Which system needs support?",
+      "What issue are you seeing?",
+      "Who is affected and how?",
+      "What response window do you need?",
+      "What is the hours cap?",
+    ],
+    es: [
+      "¿Qué sistema requiere soporte?",
+      "¿Qué incidencia observas?",
+      "¿A quién afecta y cómo?",
+      "¿Qué ventana de atención necesitas?",
+      "¿Cuál es el tope de horas?",
+    ],
+  },
+};
 
-export function buildContactMailto(locale: Locale): string {
-  const copy = CONTACT_BRIEF[locale];
-  const subject = encodeURIComponent(copy.subject);
-  const body = encodeURIComponent(copy.body.join("\n"));
+export const subjects = {
+  workflow: { en: "Workflow enquiry", es: "Consulta sobre mi proceso" },
+  inventory: { en: "Inventory replenishment", es: "Reposición de inventario" },
+  agency: { en: "Agency brief", es: "Brief de agencia" },
+};
+
+export function buildContactMailto(locale: Locale, brief: Brief, name: string) {
+  const subject = encodeURIComponent(`[${locale.toUpperCase()}] ${name}`);
+  const body = encodeURIComponent(QUESTIONS[brief][locale].join("\r\n"));
   return `mailto:${AUTHOR_PROFILE.email}?subject=${subject}&body=${body}`;
 }

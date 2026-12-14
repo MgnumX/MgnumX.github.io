@@ -16,10 +16,12 @@ export interface ServiceOffering {
   proof: { label: string; slug?: string; url: string }[];
 }
 
+const email = "juane.morillo@outlook.com";
+
 export const AUTHOR_PROFILE = {
   fullName: "Juan Emilio Morillo Sánchez",
   alias: "MgnumX",
-  email: "juane.morillo@outlook.com",
+  email,
   location: {
     en: "Quillabamba, Cusco, Peru",
     es: "Quillabamba, Cusco, Perú",
@@ -29,12 +31,12 @@ export const AUTHOR_PROFILE = {
     es: "Desarrollador Independiente de Automatización · Perú",
   },
   valueProp: {
-    en: "Less manual work. More business.",
-    es: "Menos trabajo manual. Más negocio.",
+    en: "I automate the reports you still build by hand.",
+    es: "Automatizo los reportes que todavía haces a mano.",
   },
   heroLead: {
-    en: "I build automation systems, AI integrations and data workflows that help businesses eliminate repetitive work without replacing their existing software.",
-    es: "Construyo sistemas de automatización, integraciones de IA y flujos de datos que ayudan a empresas a eliminar trabajo repetitivo sin reemplazar su software actual.",
+    en: "I turn your spreadsheets or CSV exports into a report you can check and run again, using the tools you already have.",
+    es: "Convierto tus hojas de cálculo o archivos CSV en un reporte que puedes revisar y volver a generar con tus herramientas actuales.",
   },
   snapshotFocus: {
     en: "Python · API integrations · Applied AI · Offline-first systems",
@@ -47,7 +49,7 @@ export const AUTHOR_PROFILE = {
   links: {
     github: "https://github.com/MgnumX",
     linkedin: "https://www.linkedin.com/in/juan-emilio-morillo-sanchez-358251274/",
-    mailto: "mailto:juane.morillo@outlook.com",
+    mailto: `mailto:${email}`,
   },
   audiencePaths: {
     en: [

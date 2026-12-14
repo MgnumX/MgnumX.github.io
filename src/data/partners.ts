@@ -1,111 +1,80 @@
 import type { Locale } from "./i18n";
-import { AUTHOR_PROFILE } from "./profile";
+import { landingTime, payment, pilotScope, rateLabel, type PartnerId } from "./offers";
 
-export const PARTNERS_EMAIL = AUTHOR_PROFILE.email;
+interface Plan {
+  name: string;
+  forWho: string;
+  includes: readonly string[];
+  cta: string;
+}
 
 export const PARTNERS_COPY = {
   en: {
     meta: {
       title: "White-label Development & Automation | MgnumX",
-      description:
-        "White-label web development and automation for agencies. Pilots from US$500, landing pages US$250, websites US$450, delivered under your brand.",
+      description: `White-label development for agencies. Landing pages ${rateLabel("landing", "en")}, websites ${rateLabel("website", "en")} and automation pilots ${rateLabel("automation-pilot", "en")}. You manage your client.`,
     },
     hero: {
-      h1: "White-label development & automation for agencies",
-      lead:
-        "I build landing pages, websites and automations that your agency ships as its own. You keep the client relationship; I stay behind the code.",
-      prices: "Automation pilot from US$500 · Landing page US$250 · Professional website US$450",
-      ctaPrimary: "Email MgnumX",
+      h1: "White-label development for agencies",
+      highlight: "White-label",
+      lead: "I build from your approved design and copy, under your brand. You manage the client relationship and approvals.",
+      price: `Landing page ${rateLabel("landing", "en")} · Up to 5 sections · 1 revision`,
+      ctaPrimary: "Prepare my brief",
       ctaSecondary: "See rates",
-      docketTitle: "Delivery sheet",
-      docket: [
-        ["Visible brand", "Your agency's"],
-        ["MgnumX credit", "None"],
-        ["Brief", "Free download"],
-        ["Deposit", "50%"],
-        ["Revisions", "One round"],
-        ["48 h", "Standard landings, materials complete before start"],
-      ],
-      note: "No contact with your client. No public mention without your permission.",
     },
     pricing: {
-      heading: "Clear rates. Scope in the brief.",
-      lead:
-        "Five ways to start. Scope is confirmed before work begins, so the proposal and the price do not move halfway through.",
-      note:
-        "Every project includes delivery under your agency's brand, commercial confidentiality and one revision round. The 50% deposit reserves the work. Web prices assume approved design, copy, brand materials and access.",
-      plans: [
-        {
-          id: "automation-pilot" as const,
-          name: "Automation pilot",
-          price: "From US$500",
-          qualifier: "Scoped per project",
-          forWho: "One documented manual process replaced by a flow that runs on its own.",
-          includes: [
-            "Review of the current process",
-            "One input source, one output",
-            "One acceptance case",
-            "One revision round",
-          ],
-          cta: "Describe my process",
-        },
-        {
-          id: "custom-integration" as const,
-          name: "Custom integration",
-          price: "Quoted by scope",
-          qualifier: "Scoped per project",
-          forWho: "APIs, data sync or an internal tool that does not fit a fixed package.",
-          includes: [
-            "Source and destination review",
-            "Written scope before quoting",
-            "Implementation and handoff",
-            "One revision round",
-          ],
-          cta: "Describe the integration",
-        },
-        {
-          id: "landing" as const,
+      heading: "Agency rates and scope",
+      lead: "I deliver under your brand and keep the work confidential. We agree on scope and timing in writing before I start.",
+      note: payment.en,
+      plans: {
+        landing: {
           name: "Landing implementation",
-          price: "US$250",
-          qualifier: "Fixed price",
-          forWho: "For a campaign or launch with design and copy approved.",
+          forWho: "One responsive page for a campaign, built from your approved design and copy.",
           includes: [
-            "One landing page, up to five sections",
-            "Responsive implementation of supplied design",
-            "One revision round",
-            "48 h once materials are complete",
+            "Up to 5 sections in one language. Supply brand assets and access.",
+            "Source, preview and QA checklist. Check the layout, links and CTA at 390 and 1440 px. One consolidated revision.",
+            landingTime.en,
+            "Design, copywriting, CMS, hosting and integrations are separate.",
           ],
           cta: "Request this landing",
         },
-        {
-          id: "website" as const,
+        website: {
           name: "Website implementation",
-          price: "US$450",
-          qualifier: "Fixed price",
-          forWho: "For a complete site with approved design, copy and brand materials.",
+          forWho: "Up to 3 static pages in one language using a shared template.",
           includes: [
-            "Site structure and page count fixed in the brief",
-            "Responsive implementation of supplied design",
-            "One revision round",
-            "Delivery under your agency's brand",
+            "Supply approved design, copy, brand assets and access.",
+            "Review links, metadata and calls to action on mobile and desktop. Includes handoff notes and one consolidated revision.",
+            "Additional pages, CMS, hosting and integrations are separate.",
           ],
           cta: "Request a website",
         },
-        {
-          id: "support" as const,
-          name: "Ongoing technical support",
-          price: "Quoted by contract",
-          qualifier: "Monthly or per incident",
-          forWho: "For agencies that need a technical partner after delivery.",
+        "automation-pilot": {
+          name: "Automation pilot",
+          forWho: "For a recurring task with a clear expected result.",
+          includes: [pilotScope.en, "A working flow and run instructions. One consolidated revision."],
+          cta: "Describe my workflow",
+        },
+        "custom-integration": {
+          name: "Custom integration",
+          forWho: "For agencies connecting APIs, data sources or internal tools.",
           includes: [
-            "Maintenance and fixes",
-            "Agreed response window",
-            "Scope and limits in writing",
-            "Confidentiality included",
+            "Supply system specs and test access. We agree on a sample transfer.",
+            "I deliver a connector and validate its output with you. One consolidated revision.",
+            "Extra systems and provider fees are separate.",
+          ],
+          cta: "Scope an integration",
+        },
+        support: {
+          name: "Ongoing technical support",
+          forWho: "Maintenance and fixes for an existing system under contract.",
+          includes: [
+            "Supply the incident details and access. We agree on a response window and hours cap.",
+            "Review the fix with a repeatable check and a change log.",
+            "New features and hours above the cap require a separate agreement.",
           ],
           cta: "Discuss support",
         },
-      ],
+      } satisfies Record<PartnerId, Plan>,
     },
     process: {
       heading: "From your brief to delivery",
@@ -164,13 +133,11 @@ export const PARTNERS_COPY = {
     },
     brief: {
       heading: "The brief first. The quote second.",
-      lead:
-        "Download the brief, fill it in with your team and email it over. It is free, needs no sign-up, and lets me give you a concrete scope.",
+      lead: "Answer five questions by email or download the full brief for your team.",
       cta: "Download the English brief",
       fileMeta: "Markdown · Free · No sign-up",
       altCta: "Descargar el brief en español",
       altHref: "/briefs/mgnumx-white-label-brief-es.md",
-      note: "If you prefer to start by email, write to me and I will send the questions.",
     },
     faq: {
       heading: "What we should settle first",
@@ -189,7 +156,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "What does the 48-hour timeline cover?",
-          a: "One standard landing of up to five sections, implemented from approved design, copy and assets, with scope accepted and the 50% deposit paid. Integrations, extra content or missing assets move the timeline to the proposal.",
+          a: landingTime.en,
         },
         {
           q: "How many revisions are included?",
@@ -197,7 +164,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "How does payment work?",
-          a: "A 50% deposit reserves the work. The full terms are set out in the proposal.",
+          a: payment.en,
         },
         {
           q: "Which languages do you work in?",
@@ -207,11 +174,7 @@ export const PARTNERS_COPY = {
     },
     contact: {
       heading: "Tell me what your agency needs",
-      lead:
-        "Email juane.morillo@outlook.com with the service, the timeline and the brief if you already have one. I reply with concrete questions or a scope proposal.",
-      button: "Email juane.morillo@outlook.com",
-      copyLabel: "Copy email",
-      copiedLabel: "Copied",
+      lead: "Send your answers or attach your brief. I will follow up with questions or a scoped proposal.",
       checklistTitle: "To make the first reply useful",
       checklist: [
         "Service: landing, website or automation",
@@ -219,111 +182,74 @@ export const PARTNERS_COPY = {
         "Whether you already have a brief or brand materials",
         "Who approves on your agency's side",
       ],
-      subject: "White-label enquiry",
     },
   },
   es: {
     meta: {
-      title: "Desarrollo y Automatización White-label | MgnumX",
-      description:
-        "Desarrollo web y automatización de negocio en marca blanca para agencias. Pilotos desde US$500, landings por US$250 y webs por US$450, bajo tu marca.",
+      title: "Desarrollo de marca blanca para agencias | MgnumX",
+      description: `Desarrollo de marca blanca para agencias. Landing por ${rateLabel("landing", "es")}, web ${rateLabel("website", "es")} y piloto de automatización ${rateLabel("automation-pilot", "es")}. Tú mantienes la relación con el cliente.`,
     },
     hero: {
-      h1: "Desarrollo y automatización white-label para agencias",
-      lead:
-        "Construyo landings, sitios y automatizaciones que tu agencia entrega como propios. Tú mantienes la relación con el cliente; yo me quedo detrás del código.",
-      prices: "Piloto de automatización desde US$500 · Landing US$250 · Web profesional US$450",
-      ctaPrimary: "Escribir a MgnumX",
+      h1: "Desarrollo de marca blanca para agencias",
+      highlight: "marca blanca",
+      lead: "Implemento tu diseño y tus textos aprobados bajo tu marca. Tú mantienes la relación con el cliente y gestionas las aprobaciones.",
+      price: `Landing ${rateLabel("landing", "es")} · Hasta 5 secciones · 1 revisión`,
+      ctaPrimary: "Preparar mi brief",
       ctaSecondary: "Ver tarifas",
-      docketTitle: "Ficha de entrega",
-      docket: [
-        ["Marca visible", "La de tu agencia"],
-        ["Crédito a MgnumX", "Ninguno"],
-        ["Brief", "Gratuito y descargable"],
-        ["Adelanto", "50 %"],
-        ["Revisiones", "Una ronda"],
-        ["48 h", "Landings estándar, materiales completos antes de empezar"],
-      ],
-      note: "Sin contacto con tu cliente. Sin mención pública sin tu permiso.",
     },
     pricing: {
-      heading: "Tarifas claras. Alcance en el brief.",
-      lead:
-        "Cinco formas de empezar. El alcance se confirma antes de trabajar, para que la propuesta y el precio no cambien a mitad del proyecto.",
-      note:
-        "Todos los trabajos incluyen entrega bajo la marca de tu agencia, confidencialidad comercial y una ronda de revisiones. El 50 % de adelanto reserva el trabajo. Los precios web asumen diseño, textos, marca y accesos aprobados.",
-      plans: [
-        {
-          id: "automation-pilot" as const,
-          name: "Piloto de automatización",
-          price: "Desde US$500",
-          qualifier: "Según alcance",
-          forWho: "Un proceso manual documentado reemplazado por un flujo que corre solo.",
-          includes: [
-            "Análisis del proceso actual",
-            "Una fuente de entrada y una salida",
-            "Un caso de aceptación",
-            "Una ronda de revisiones",
-          ],
-          cta: "Contar mi proceso",
-        },
-        {
-          id: "custom-integration" as const,
-          name: "Integración a medida",
-          price: "Presupuesto por alcance",
-          qualifier: "Según alcance",
-          forWho: "APIs, sincronización o una herramienta interna que no entra en un paquete fijo.",
-          includes: [
-            "Revisión de origen y destino",
-            "Alcance escrito antes de cotizar",
-            "Implementación y entrega",
-            "Una ronda de revisiones",
-          ],
-          cta: "Describir la integración",
-        },
-        {
-          id: "landing" as const,
+      heading: "Tarifas y alcance para agencias",
+      lead: "Entrego bajo tu marca y mantengo la confidencialidad. Acordamos el alcance y los plazos por escrito antes de empezar.",
+      note: payment.es,
+      plans: {
+        landing: {
           name: "Implementación de landing",
-          price: "US$250",
-          qualifier: "Precio fijo",
-          forWho: "Para una campaña o lanzamiento con diseño y textos aprobados.",
+          forWho: "Una página adaptable para tu campaña, a partir de tu diseño y textos aprobados.",
           includes: [
-            "Una landing de hasta cinco secciones",
-            "Implementación responsive del diseño entregado",
-            "Una ronda de revisiones",
-            "48 h cuando los materiales están completos",
+            "Hasta 5 secciones en un idioma. Aportas materiales de marca y accesos.",
+            "Entrego código, vista previa y lista de pruebas. Revisas diseño, enlaces y CTA a 390 y 1440 px. Una ronda consolidada de cambios.",
+            landingTime.es,
+            "Diseño, redacción, CMS, alojamiento e integraciones se cotizan aparte.",
           ],
-          cta: "Pedir esta landing",
+          cta: "Solicitar esta landing",
         },
-        {
-          id: "website" as const,
+        website: {
           name: "Implementación de web",
-          price: "US$450",
-          qualifier: "Precio fijo",
-          forWho: "Para un sitio completo con diseño, textos y marca aprobados.",
+          forWho: "Hasta 3 páginas estáticas en un idioma con una plantilla compartida.",
           includes: [
-            "Estructura y cantidad de páginas fijadas en el brief",
-            "Implementación responsive del diseño entregado",
-            "Una ronda de revisiones",
-            "Entrega bajo la marca de tu agencia",
+            "Aportas diseño, textos, materiales de marca y accesos aprobados.",
+            "Revisas enlaces, metadatos y llamadas a la acción en móvil y escritorio. Incluye instrucciones y una ronda consolidada de cambios.",
+            "Páginas adicionales, CMS, alojamiento e integraciones se cotizan aparte.",
           ],
-          cta: "Pedir una web",
+          cta: "Solicitar una web",
         },
-        {
-          id: "support" as const,
+        "automation-pilot": {
+          name: "Piloto de automatización",
+          forWho: "Para una tarea recurrente con un resultado esperado claro.",
+          includes: [pilotScope.es, "Entrego el flujo y las instrucciones de ejecución. Una ronda consolidada de cambios."],
+          cta: "Describir mi proceso",
+        },
+        "custom-integration": {
+          name: "Integración a medida",
+          forWho: "Para conectar APIs, fuentes de datos o herramientas internas.",
+          includes: [
+            "Aportas documentación y accesos de prueba. Acordamos una transferencia de ejemplo.",
+            "Entrego el conector y validamos la salida. Una ronda consolidada de cambios.",
+            "Otros sistemas y tarifas del proveedor se cotizan aparte.",
+          ],
+          cta: "Definir mi integración",
+        },
+        support: {
           name: "Soporte técnico continuo",
-          price: "Presupuesto por contrato",
-          qualifier: "Mensual o por incidencia",
-          forWho: "Para agencias que necesitan un socio técnico después de la entrega.",
+          forWho: "Mantenimiento y correcciones por contrato para un sistema existente.",
           includes: [
-            "Mantenimiento y correcciones",
-            "Ventana de respuesta acordada",
-            "Alcance y límites por escrito",
-            "Confidencialidad incluida",
+            "Aportas la incidencia y los accesos. Pactamos ventana de atención y tope de horas.",
+            "Revisas la corrección con una prueba repetible y el registro de cambios.",
+            "Nuevas funciones y horas adicionales requieren otro acuerdo.",
           ],
-          cta: "Conversar sobre soporte",
+          cta: "Consultar por soporte",
         },
-      ],
+      } satisfies Record<PartnerId, Plan>,
     },
     process: {
       heading: "De tu brief a la entrega",
@@ -331,7 +257,7 @@ export const PARTNERS_COPY = {
       steps: [
         {
           title: "Brief",
-          body: "Completás el brief con objetivo, alcance y materiales. Si falta algo, lo resolvemos antes de cotizar.",
+          body: "Completas el brief con objetivo, alcance y materiales. Si falta algo, lo resolvemos antes de cotizar.",
         },
         {
           title: "Propuesta y adelanto",
@@ -343,7 +269,7 @@ export const PARTNERS_COPY = {
         },
         {
           title: "Entrega",
-          body: "Recibís los archivos y accesos bajo la marca de tu agencia. Tu cliente no recibe contacto ni crédito mío.",
+          body: "Recibes los archivos y accesos bajo la marca de tu agencia. Tu cliente no recibe contacto ni crédito mío.",
         },
       ],
     },
@@ -382,13 +308,11 @@ export const PARTNERS_COPY = {
     },
     brief: {
       heading: "El brief primero. La cotización después.",
-      lead:
-        "Descargá el brief, completalo con tu equipo y enviámelo. Es gratuito, no requiere registro y me permite darte un alcance concreto.",
+      lead: "Responde cinco preguntas por correo o descarga el brief completo para tu equipo.",
       cta: "Descargar el brief en español",
       fileMeta: "Markdown · Gratis · Sin registro",
       altCta: "Download the English brief",
       altHref: "/briefs/mgnumx-white-label-brief-en.md",
-      note: "Si preferís empezar por correo, escribime y te envío las preguntas.",
     },
     faq: {
       heading: "Lo que conviene acordar antes",
@@ -407,7 +331,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "¿Qué cubre el plazo de 48 horas?",
-          a: "Una landing estándar de hasta cinco secciones, implementada desde diseño, textos y materiales aprobados, con alcance aceptado y el 50 % de adelanto pagado. Integraciones, contenido extra o materiales faltantes pasan el plazo a la propuesta.",
+          a: landingTime.es,
         },
         {
           q: "¿Cuántas revisiones incluye?",
@@ -415,7 +339,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "¿Cómo se paga?",
-          a: "50 % de adelanto para reservar el trabajo. Las condiciones completas quedan en la propuesta.",
+          a: payment.es,
         },
         {
           q: "¿En qué idiomas trabajás?",
@@ -425,19 +349,14 @@ export const PARTNERS_COPY = {
     },
     contact: {
       heading: "Contame qué necesita tu agencia",
-      lead:
-        "Escribí a juane.morillo@outlook.com con el servicio, el plazo y el brief si ya lo tenés. Te respondo con preguntas concretas o una propuesta de alcance.",
-      button: "Escribir a juane.morillo@outlook.com",
-      copyLabel: "Copiar correo",
-      copiedLabel: "Copiado",
+      lead: "Envía tus respuestas o adjunta tu brief. Te responderé con preguntas o una propuesta con alcance.",
       checklistTitle: "Para que la primera respuesta sea útil",
       checklist: [
         "Servicio: landing, web o automatización",
         "Plazo ideal",
-        "Si ya tenés brief o materiales de marca",
+        "Si ya tienes brief o materiales de marca",
         "Quién aprueba del lado de tu agencia",
       ],
-      subject: "Consulta white-label",
     },
   },
 } satisfies Record<Locale, unknown>;

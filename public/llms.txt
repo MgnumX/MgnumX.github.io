@@ -12,7 +12,7 @@
 
 ## Services
 
-- [Business Process Automation](https://mgnumx.github.io/services/#business-automation): one documented process, one input source and one output, from US$500. Replaces repetitive reports, inventory, quotes and data transfers without replacing existing software.
+- [Business Process Automation](https://mgnumx.github.io/services/#business-automation): one documented process, one input source, one output and one acceptance sample, from US$500. Replaces repetitive reports, inventory, quotes and data transfers without replacing existing software.
 - [Applied AI Integration](https://mgnumx.github.io/services/#applied-ai): document processing, classification and assistants with human review; save-first fallback and retry; custom quote.
 - [Data & System Integration](https://mgnumx.github.io/services/#data-integration): APIs, extraction, dashboards, sync and internal tools; custom quote.
 
@@ -36,8 +36,8 @@
 
 ## For Agencies (White-Label)
 
-- [Agency partnerships (EN)](https://mgnumx.github.io/partners/): automation pilots from US$500, custom integrations, landing implementation US$250, website implementation US$450 and ongoing support, delivered under the agency's brand.
-- [Agencias (ES)](https://mgnumx.github.io/es/partners/): pilotos de automatización desde US$500, integraciones a medida, landings por US$250, webs por US$450 y soporte continuo, bajo la marca de la agencia.
+- [Agency partnerships (EN)](https://mgnumx.github.io/partners/): automation pilots from US$500, custom integrations, landing implementation US$250, website implementation from US$450 and ongoing support, delivered under the agency's brand.
+- [Agencias (ES)](https://mgnumx.github.io/es/partners/): pilotos de automatización desde US$500, integraciones a medida, landings por US$250, webs desde US$450 y soporte continuo, bajo la marca de la agencia.
 
 ## Engineering Notes & Feeds
 

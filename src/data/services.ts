@@ -1,11 +1,11 @@
+import { pilotScope, type ServiceId } from "./offers";
 import type { Locale } from "./i18n";
 
 export interface ServiceOffering {
-  id: string;
+  id: ServiceId;
   title: Record<Locale, string>;
   problem: Record<Locale, string>;
   outcome: Record<Locale, string>;
-  price: Record<Locale, string>;
   scope: Record<Locale, string>;
   proof: { label: string; slug?: string; url?: string }[];
 }
@@ -29,14 +29,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       es:
         "Un flujo repetible que funciona sin intervención manual diaria, conservando el software que ya usas.",
     },
-    price: {
-      en: "From US$500",
-      es: "Desde US$500",
-    },
-    scope: {
-      en: "Subject to a written scope covering one process, one input source and one output.",
-      es: "Sujeto a un alcance escrito que cubra un proceso, una fuente de entrada y una salida.",
-    },
+    scope: pilotScope,
     proof: [
       { label: "Libreta (Barrio Fiado)", slug: "libreta-barrio-fiado" },
       { label: "International Lead Engine", url: "/work/international-lead-engine/" },
@@ -60,13 +53,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       es:
         "Procesamiento documental, clasificación y asistentes con revisión humana, guardando las entradas primero y reintentando la inferencia de forma segura.",
     },
-    price: {
-      en: "Custom quote",
-      es: "Presupuesto personalizado",
-    },
     scope: {
-      en: "Priced after reviewing the documents, volume and required accuracy.",
-      es: "Presupuesto tras revisar documentos, volumen y precisión requerida.",
+      en: "Provide an anonymized sample, volume and accuracy target. We check the output against reviewed examples. Provider fees are separate.",
+      es: "Aportas una muestra anonimizada, volumen y precisión requerida. Validamos la salida con ejemplos revisados. Las tarifas del proveedor van aparte.",
     },
     proof: [{ label: "oniro", slug: "oniro" }],
   },
@@ -88,13 +77,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       es:
         "APIs, extracción de datos, tableros y herramientas internas sobre pipelines reproducibles con pruebas verificables.",
     },
-    price: {
-      en: "Custom quote",
-      es: "Presupuesto personalizado",
-    },
     scope: {
-      en: "Priced after reviewing sources, destinations and sync frequency.",
-      es: "Presupuesto tras revisar orígenes, destinos y frecuencia de sincronización.",
+      en: "Specify sources, destinations and sync frequency. We reconcile a test batch with the source. Additional connectors are quoted separately.",
+      es: "Defines orígenes, destinos y frecuencia de sincronización. Comparamos un lote de prueba con el origen. Cada conector extra se cotiza aparte.",
     },
     proof: [
       { label: "Retail KPI Dashboard", slug: "retail-kpi-dashboard" },
