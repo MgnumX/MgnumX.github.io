@@ -11,7 +11,8 @@ OUT_JSON = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".astro/axe-result
 TARGETS = [
     (f"{lang}-{route.strip('/') or 'home'}-{theme}", f"{BASE_URL}{prefix}/{route}", theme)
     for lang, prefix in (("en", ""), ("es", "/es"))
-    for route in ("", "partners/", "services/", "contact/", "work/jobs-es/", "work/webfactory/", "lab/", "work/")
+    for route in ("", "partners/", "services/", "contact/", "work/jobs-es/", "work/webfactory/",
+                  "lab/", "work/", "writing/salary-guardrails-in-spanish-job-scrapers/")
     for theme in ("light", "dark")
 ]
 

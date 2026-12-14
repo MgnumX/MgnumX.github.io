@@ -47,6 +47,11 @@ def check_design(browser, base):
                     page.evaluate("performance.getEntriesByType('resource').some(r => r.name.endsWith('/art/atlas.webp'))")):
                 errors.append(f"{tag} agency hero fetches the atlas or lacks high priority")
 
+            page.goto(base + prefix + "/writing/salary-guardrails-in-spanish-job-scrapers/")
+            page.evaluate("document.fonts.ready")
+            if page.locator("pre").evaluate("el => el.scrollWidth > el.clientWidth + 1"):
+                errors.append(f"{tag} salary examples require horizontal scrolling")
+
             page.goto(base + prefix + "/work/")
             groups = ["featured", "analytics", "lab"]
             for key in [*groups, "all"]:

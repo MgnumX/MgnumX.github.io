@@ -122,9 +122,10 @@ const jsonLd = [
                 </p>
               ))}
               {sec.code && (
-                <pre class="surface-card rounded-lg p-4 overflow-x-auto text-xs sm:text-sm font-mono text-[var(--text-primary)]">
-                  <code>{sec.code}</code>
-                </pre>
+                <pre
+                  class="surface-card rounded-lg p-4 text-xs sm:text-sm font-mono text-[var(--text-primary)]"
+                  style="white-space: pre-wrap; overflow-wrap: anywhere"
+                ><code>{sec.code}</code></pre>
               )}
             </section>
           ))
