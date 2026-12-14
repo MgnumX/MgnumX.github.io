@@ -40,6 +40,13 @@ def check_design(browser, base):
             if len(positions) != 6:
                 errors.append(f"{tag} expected six distinct atlas illustrations")
 
+            page.goto(base + prefix + "/partners/")
+            puma = page.locator(".agency-art img")
+            puma.evaluate("img => img.decode()")
+            if (puma.get_attribute("fetchpriority") != "high" or
+                    page.evaluate("performance.getEntriesByType('resource').some(r => r.name.endsWith('/art/atlas.webp'))")):
+                errors.append(f"{tag} agency hero fetches the atlas or lacks high priority")
+
             page.goto(base + prefix + "/work/")
             groups = ["featured", "analytics", "lab"]
             for key in [*groups, "all"]:

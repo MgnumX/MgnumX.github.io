@@ -1,7 +1,6 @@
 ---
 import HandoffExample from "./HandoffExample.astro";
 import Arrow from "./Arrow.astro";
-import Plate from "./Plate.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PartnersHeader from "./PartnersHeader.astro";
 import EmailDraft from "./EmailDraft.astro";
@@ -85,7 +84,7 @@ const jsonLd = [
       <div class="agency-frame" aria-hidden="true">
         <div class="agency-print">
           <div><b>Altura</b><span>{en ? "Expeditions" : "Expediciones"}　 /　 Cusco</span></div>
-          <Plate index={2} />
+          <img src="/art/puma.webp" alt="" width="432" height="432" fetchpriority="high" />
           <div><strong>{en ? "Into the wild." : "Tierra salvaje."}</strong><Arrow size={28} /></div>
         </div>
       </div>
