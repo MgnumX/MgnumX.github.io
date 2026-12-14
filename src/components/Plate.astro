@@ -1,0 +1,5 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+---
+<span aria-hidden="true" class="engraving specimen" style={`--x:${(index % 3)*50}%;--y:${index > 2 ? 100 : 0}%`}></span>

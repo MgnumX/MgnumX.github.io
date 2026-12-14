@@ -1,0 +1,33 @@
+---
+import Arrow from "./Arrow.astro";
+import { HOME_FEATURED_SLUGS, WORK_CASE_STUDY_SLUGS, getProjectBySlug } from "../data/projects";
+import { localePath, type Locale } from "../data/i18n";
+interface Props {locale: Locale; compact?: boolean}
+const {locale, compact = false} = Astro.props;
+const selected = (compact ? HOME_FEATURED_SLUGS : WORK_CASE_STUDY_SLUGS).map(getProjectBySlug);
+const captions = {
+  "libreta-barrio-fiado": ["A credit ledger that works offline", "Una libreta de fiados sin conexión"],
+  "webfactory": ["A repeatable workflow for website delivery", "Un proceso repetible para entregar sitios web"],
+  "international-lead-engine": ["Ranking opportunities for manual review", "Clasificación de oportunidades para revisión manual"],
+  "oniro": ["A journal that saves entries even if AI fails", "Un diario que guarda tus notas aunque falle la IA"],
+  "retail-kpi-dashboard": ["An interactive report from simulated sales", "Un informe interactivo de ventas simuladas"],
+  "jobs-es": ["Comparing salaries across job boards", "Comparación de salarios entre portales de empleo"],
+  "scraper-empleos": ["Cleaning job titles and salary data", "Limpieza de puestos de trabajo e importes"],
+  "dj-ai": ["A local music experiment", "Un experimento musical"],
+};
+---
+<div class="project-index">
+  {selected.map((project, i) => (
+    <article>
+      <a class="project-line" href={localePath(locale, `/work/${project.slug}/`)}>
+        <span class="font-mono text-xs font-semibold text-[var(--accent)]">{`0${i+1}`}</span>
+        <div>
+          <h3>{project.name}</h3>
+          <p>{captions[project.slug][locale === "en" ? 0 : 1]}</p>
+        </div>
+        <div class="project-tech">{project.stack.slice(0, 2).join(" / ")}</div>
+        <span class="project-arrow"><Arrow size={23}/></span>
+      </a>
+    </article>
+  ))}
+</div>

@@ -1,4 +1,6 @@
 ---
+import PageTitle from "./PageTitle.astro";
+import NotesList from "./NotesList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
@@ -10,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
+
 
 const title =
   locale === "en"
@@ -50,71 +53,11 @@ const jsonLd = [
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
-  <section class="py-12 sm:py-16">
-    <div class="container-page max-w-4xl space-y-10">
-      <header class="space-y-3 pb-8 border-b hairline">
-        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3rem)] leading-tight tracking-[-0.03em]">
-          {t.writingHeading}
-        </h1>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-            {locale === "en" ? "TECHNICAL NOTES" : "APUNTES TÉCNICOS"}
-          </p>
-          <span class="px-2 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-mono text-[11px] font-semibold uppercase tracking-[0.04em]">
-            {t.draftBadge}
-          </span>
-        </div>
-        <p class="text-[var(--text-secondary)] text-base">{t.writingLead}</p>
-        <p class="font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-subtle)] px-3 py-2 rounded border hairline inline-block">
-          {t.draftNotice}
-        </p>
-      </header>
-
-      <div class="divide-y hairline border-b hairline">
-        {
-          ENGINEERING_NOTES.map((note) => (
-            <article class="py-7 space-y-3">
-              <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
-                <time datetime={note.date}>{note.date}</time>
-                <span>·</span>
-                <span>{note.readingTime[locale]}</span>
-                <span>·</span>
-                <span class="text-[var(--accent)]">{note.relatedRepo.name}</span>
-                <span>·</span>
-                <span class="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
-                  {t.draftBadge}
-                </span>
-              </div>
-              <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
-                <a
-                  href={localePath(locale, `/writing/${note.slug}/`)}
-                  class="hover:text-[var(--accent)] transition-colors"
-                >
-                  {note.title[locale]}
-                </a>
-              </h2>
-              <p class="text-[var(--text-secondary)] leading-relaxed">
-                {note.summary[locale]}
-              </p>
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div class="flex flex-wrap gap-1.5">
-                  {note.tags.map((tag) => (
-                    <span class="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--text-secondary)]">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={localePath(locale, `/writing/${note.slug}/`)}
-                  class="font-mono text-xs text-[var(--accent)] hover:underline"
-                >
-                  {t.readNote} →
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
+  <section class="container-page index-page">
+    <PageTitle index={4} label={locale === "en" ? "Writing" : "Publicaciones"}
+      title={locale === "en" ? "Engineering" : "Notas"} italic={locale === "en" ? "notes." : "técnicas."}
+      intro={locale === "en" ? "Decisions from my own projects, with code, tests and a record of what went wrong." : "Decisiones de ingeniería en mis proyectos, con código, pruebas y un registro de lo que salió mal."}
+    ></PageTitle>
+    <NotesList locale={locale} />
   </section>
 </BaseLayout>

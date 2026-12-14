@@ -1,20 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectDiagram from "./ProjectDiagram.astro";
+import FieldGuide from "./FieldGuide.astro";
+import Arrow from "./Arrow.astro";
+import ProjectIndex from "./ProjectIndex.astro";
+import NotesList from "./NotesList.astro";
 import { rateLabel } from "../data/offers";
-import { buildContactMailto, subjects } from "../data/contact";
 import ProofLink from "./ProofLink.astro";
 import InventoryDemo from "./InventoryDemo.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
 import { SERVICE_OFFERINGS } from "../data/services";
 import {
-  LAB_PROJECTS,
-  TECHNICAL_EVIDENCE_SLUGS,
   HOME_FEATURED_SLUGS,
   getProjectBySlug,
 } from "../data/projects";
-import { ENGINEERING_NOTES } from "../data/writing";
-import { localePath, UI_COPY, type Locale } from "../data/i18n";
+import { localePath, type Locale } from "../data/i18n";
 import { PERSON_ID, WEBSITE_ID, absoluteUrl } from "../data/seo";
 
 interface Props {
@@ -22,9 +21,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const t = UI_COPY[locale];
+const en = locale === "en";
 const pilotPrice = rateLabel("business-automation", locale);
-const draft = buildContactMailto(locale, "workflow", subjects.workflow[locale]);
 
 const title = locale === "en" ? "Business Process Automation in Python · MgnumX" : "Automatización de procesos con Python · MgnumX";
 const description =
@@ -59,620 +57,78 @@ const jsonLd = [
   },
 ];
 
-const flagshipProjects = HOME_FEATURED_SLUGS.slice(0, 2).map(getProjectBySlug);
-const compactProjects = HOME_FEATURED_SLUGS.slice(2).map(getProjectBySlug);
-const technicalEvidence = TECHNICAL_EVIDENCE_SLUGS.map(getProjectBySlug);
-
-const proofStats =
-  locale === "en"
-    ? [
-        { count: "65", suffix: "", label: "Checks passed across five projects in November 2026" },
-        { count: "48", suffix: "", label: "Lead Engine offline tests in December 2026" },
-        { count: "9", suffix: "", label: "Sources registered in the jobs-es test version" },
-        { count: "0", suffix: "", label: "Third-party analytics or trackers" },
-      ]
-    : [
-        { count: "65", suffix: "", label: "Comprobaciones superadas en cinco proyectos en noviembre de 2026" },
-        { count: "48", suffix: "", label: "Pruebas sin conexión de Lead Engine en diciembre de 2026" },
-        { count: "9", suffix: "", label: "Fuentes registradas en la versión probada de jobs-es" },
-        { count: "0", suffix: "", label: "Rastreadores o servicios externos de analítica" },
-      ];
+const descriptions = en ? [
+  "Turn a spreadsheet into a report or a stock alert that runs on your schedule.",
+  "Read documents and route requests, with a person checking the decisions.",
+  "Connect APIs, files and dashboards so you only have to enter data once.",
+] : [
+  "Recibe reportes o alertas de stock a partir de una hoja de cálculo, con la frecuencia que elijas.",
+  "Extrae datos de documentos y clasifica solicitudes con revisión humana.",
+  "Conecta API, archivos y paneles para que solo tengas que ingresar los datos una vez.",
+];
+const names = en ? ["Workflow automation", "Applied AI", "Data integration"] : ["Automatización", "IA aplicada", "Integración de datos"];
+const headline = AUTHOR_PROFILE.valueProp[locale];
 ---
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
-  {/* HERO — business outcome first */}
-  <section data-hero class="border-b hairline py-10 sm:py-14 lg:py-16">
-    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-8 space-y-4">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--text-muted)]">
-          <span class="uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-            {locale === "en" ? "Independent automation developer · Peru" : "Desarrollador independiente de automatización · Perú"}
-          </span>
-          <span class="hidden sm:inline">·</span>
-          <span class="hidden sm:inline">{AUTHOR_PROFILE.location[locale]}</span>
-        </div>
-
-        <h1 class="font-display font-bold text-[clamp(2.3rem,5vw,4.1rem)] leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]">
-          {AUTHOR_PROFILE.valueProp[locale]}
-        </h1>
-
-        <p class="text-base sm:text-xl text-[var(--text-secondary)] max-w-[62ch] leading-relaxed">
-          {AUTHOR_PROFILE.heroLead[locale]}
-        </p>
-
-        <p data-price class="font-semibold text-[var(--text-primary)]">
-          {locale === "en"
-            ? `Pilots ${pilotPrice} · One workflow, one input, one output.`
-            : `Piloto ${pilotPrice} · Un proceso, una entrada y una salida.`}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-          <a
-            href={localePath(locale, "/contact/")}
-            class="link-arrow-shift inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
-          >
-            {locale === "en" ? "Describe my workflow" : "Describir mi proceso"}
-            <span aria-hidden="true" class="arrow-glyph">→</span>
-          </a>
-          <a
-            href={localePath(locale, "/partners/")}
-            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded border hairline bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-sm font-medium transition-colors"
-          >
-            {locale === "en" ? "See agency rates" : "Ver tarifas para agencias"}
-          </a>
-          <a
-            href={localePath(locale, "/services/")}
-            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
-          >
-            {locale === "en" ? "Services" : "Servicios"} →
-          </a>
-        </div>
-
-        <p class="font-mono text-[11px] text-[var(--text-muted)] pt-2">
-          {AUTHOR_PROFILE.snapshotFocus[locale]}
-        </p>
-      </div>
-
-      <aside
-        aria-label={locale === "en" ? "Direct contact" : "Contacto directo"}
-        class="hidden lg:block lg:col-span-4 surface-card rounded-xl p-6 space-y-4"
-      >
-        <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
-          {locale === "en" ? "Start with the process" : "Empieza por el proceso"}
-        </p>
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-          {
-            locale === "en"
-              ? "Describe the manual work you want to remove. I reply with concrete questions or a scoped proposal — no generic pitch."
-              : "Describe la tarea que quieres automatizar. Te responderé con preguntas concretas o una propuesta con alcance."
-          }
-        </p>
-        <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
-          <li class="flex gap-2">
-            <span aria-hidden="true" class="text-[var(--accent)]">→</span>
-            {locale === "en" ? "Report and inventory automation" : "Automatización de reportes e inventarios"}
-          </li>
-          <li class="flex gap-2">
-            <span aria-hidden="true" class="text-[var(--accent)]">→</span>
-            {locale === "en" ? "AI integration with human review" : "Integración de IA con revisión humana"}
-          </li>
-          <li class="flex gap-2">
-            <span aria-hidden="true" class="text-[var(--accent)]">→</span>
-            {locale === "en" ? "Data & system integration" : "Datos e integración de sistemas"}
-          </li>
-        </ul>
-        <a
-          href={draft}
-          class="font-mono text-xs text-[var(--accent)] hover:underline break-all"
-        >
-          {AUTHOR_PROFILE.email}
+  <section data-hero class="cover container-page">
+    <div class="cover-copy">
+      <p class="eyebrow byline">Juan Emilio Morillo <span>/</span> {en ? "Developer" : "Desarrollador"}</p>
+      <h1>{headline.lead} <em>{headline.emphasis}</em></h1>
+      <p class="opening">{AUTHOR_PROFILE.heroLead[locale]}</p>
+      <div class="actions">
+        <a class="button" href={localePath(locale, "/contact/")}>
+          {en ? "Describe my workflow" : "Describir mi proceso"} <Arrow/>
         </a>
-      </aside>
-    </div>
-  </section>
-
-  {/* SERVICES — problem, outcome, price */}
-  <section id="services" class="border-b hairline py-12 sm:py-16">
-    <div class="container-page space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div class="space-y-1.5 max-w-2xl">
-          <h2 class="font-display font-bold text-[clamp(1.5rem,2.8vw,2.2rem)] tracking-[-0.025em]">
-            {locale === "en" ? "Where I can remove manual work" : "Dónde puedo quitar trabajo manual"}
-          </h2>
-          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
-            {
-              locale === "en"
-                ? "Three services, priced by scope. The first step is always the same: understand the process before quoting."
-                : "Tres servicios, cotizados por alcance. El primer paso siempre es el mismo: entender el proceso antes de cotizar."
-            }
-          </p>
-        </div>
-        <a
-          href={localePath(locale, "/services/")}
-          class="link-arrow-shift font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] hover:underline shrink-0"
-        >
-          {locale === "en" ? "All services" : "Todos los servicios"}
-          <span aria-hidden="true" class="arrow-glyph"> →</span>
+        <a class="underline-link" href={localePath(locale, "/partners/")}>
+          {en ? "For agencies" : "Para agencias"} <Arrow direction="right" size={17}/>
         </a>
       </div>
+      <p data-price class="small-print">{en ? "Automation pilots" : "Pilotos de automatización"} <strong>{pilotPrice}</strong></p>
+    </div>
+    <FieldGuide locale={locale}/>
+  </section>
+  <div class="coordinates container-page">
+    <span><svg width="16" height="16" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1"/></svg> {AUTHOR_PROFILE.location[locale]}</span>
+    <span class="axis" aria-hidden="true"></span>
+    <a href={AUTHOR_PROFILE.links.github}>GitHub <Arrow size={15}/></a>
+    <a href={AUTHOR_PROFILE.links.linkedin}>LinkedIn <Arrow size={15}/></a>
+  </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {
-          SERVICE_OFFERINGS.map((service, idx) => (
-            <article
-              data-reveal
-              style={`--reveal-delay: ${idx * 70}ms`}
-              class="reveal surface-card surface-card-interactive rounded-lg p-5 flex flex-col justify-between gap-4"
-            >
-              <div class="space-y-2.5">
-                <h3 class="font-display font-bold text-lg text-[var(--text-primary)]">
-                  {service.title[locale]}
-                </h3>
-                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {service.problem[locale]}
-                </p>
-                <p class="text-sm text-[var(--text-primary)] leading-relaxed">
-                  {service.outcome[locale]}
-                </p>
-                <p class="font-mono text-xs text-[var(--text-muted)] pt-1">
-                  {rateLabel(service.id, locale)} · {service.scope[locale]}
-                </p>
-                <ProofLink service={service} locale={locale} />
-              </div>
-              <a
-                href={localePath(locale, "/services/") + "#" + service.id}
-                class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)] hover:underline"
-              >
-                {locale === "en" ? "Discuss this service" : "Conversar sobre este servicio"}
-                <span aria-hidden="true" class="arrow-glyph">→</span>
-              </a>
-            </article>
-          ))
-        }
-      </div>
+  <section id="services" class="container-page chapter">
+    <div class="chapter-heading">
+      <h2><span>01</span> {en ? "Services" : "Servicios"}</h2>
+      <a class="underline-link" href={localePath(locale,"/services/")}>{en ? "Scope and pricing" : "Alcance y precios"} <Arrow/></a>
+    </div>
+    <div class="disciplines">
+      {SERVICE_OFFERINGS.map((service,i) => (
+        <article>
+          <svg class="glyph" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75">
+            {i === 0 && <>{[0,1,2,3,4,5].map(j => <ellipse cx="24" cy="24" rx="21" ry="8" transform={`rotate(${j*30} 24 24)`} />)}</>}
+            {i === 1 && <>{[0,1,2,3,4].map(j => <rect x="9" y="9" width="30" height="30" transform={`rotate(${j*18} 24 24)`} />)}</>}
+            {i === 2 && <>{[0,1,2,3,4].map(j => <ellipse cx="24" cy={12+j*6} rx="20" ry="9" />)}</>}
+          </svg>
+          <h3><a href={localePath(locale, "/services/") + "#" + service.id}>{names[i]} <Arrow/></a></h3>
+          <p>{descriptions[i]}</p>
+          <ProofLink service={service} locale={locale}/>
+        </article>
+      ))}
     </div>
   </section>
-
-  <InventoryDemo locale={locale} />
-
-  {/* SELECTED WORK — explicit commercial order */}
-  <section id="work" class="py-12 sm:py-16 border-b hairline">
-    <div class="container-page space-y-6 sm:space-y-8">
-      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-3" data-reveal>
-        <div class="space-y-1.5 max-w-2xl">
-          <h2 class="font-display font-bold text-[clamp(1.5rem,2.8vw,2.25rem)] tracking-[-0.025em]">
-            {locale === "en" ? "Selected work" : "Trabajo seleccionado"}
-          </h2>
-          <p class="text-[var(--text-secondary)] text-sm sm:text-base">
-            {
-              locale === "en"
-                ? "Business problems first, technical evidence second. Each case states what is live, what is a demo, and what remains unbuilt."
-                : "Primero el problema de negocio, después la evidencia técnica. Cada caso aclara qué está en producción, qué es demo y qué falta."
-            }
-          </p>
-        </div>
-        <a
-          href={localePath(locale, "/work/")}
-          class="link-arrow-shift font-mono text-xs uppercase tracking-[0.05em] text-[var(--accent)] hover:underline shrink-0"
-        >
-          {locale === "en" ? "All work" : "Todo el trabajo"} →
-        </a>
-      </div>
-
-      <div class="space-y-6 sm:space-y-8">
-        {
-          flagshipProjects.map((project, idx) => (
-            <article
-              data-reveal
-              style={`--reveal-delay: ${idx * 90}ms`}
-              class="reveal surface-card surface-card-interactive rounded-xl p-5 sm:p-8"
-            >
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                <div class="lg:col-span-7 space-y-3">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-mono text-xs font-semibold text-[var(--accent)]">
-                      {project.order}
-                    </span>
-                    <span
-                      class:list={[
-                        "inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium",
-                        project.statusTone === "ok"
-                          ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
-                          : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
-                      ]}
-                    >
-                      {project.status[locale]}
-                    </span>
-                  </div>
-
-                  <h3 class="font-display font-bold text-[1.75rem] sm:text-[2.2rem] leading-[1.08] tracking-[-0.03em]">
-                    <a
-                      href={localePath(locale, `/work/${project.slug}/`)}
-                      class="hover:text-[var(--accent)] transition-colors"
-                    >
-                      {project.name}
-                    </a>
-                  </h3>
-
-                  <p class="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed max-w-[58ch]">
-                    {project.tagline[locale]}
-                  </p>
-
-                  <p class="font-mono text-xs text-[var(--text-primary)] bg-[var(--bg-subtle)] inline-block px-2.5 py-1 rounded border hairline">
-                    {project.headlineMetric[locale]}
-                  </p>
-
-                  <p class="font-mono text-[11px] text-[var(--text-muted)] pt-0.5">
-                    {project.stack.join(" · ")}
-                  </p>
-
-                  <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={localePath(locale, `/work/${project.slug}/`)}
-                      class="link-arrow-shift inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] text-xs font-semibold transition-colors"
-                    >
-                      {t.readCaseStudy}
-                      <span aria-hidden="true" class="arrow-glyph">→</span>
-                    </a>
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 px-3 py-2 rounded border hairline bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        {t.viewRepo} ↗
-                      </a>
-                    )}
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 px-3 py-2 rounded text-xs font-mono text-[var(--accent)] hover:underline transition-colors"
-                      >
-                        {t.liveDemo} ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                  {project.screenshot ? (
-                    <a
-                      href={project.demoUrl ?? localePath(locale, `/work/${project.slug}/`)}
-                      target={project.demoUrl ? "_blank" : undefined}
-                      rel={project.demoUrl ? "noopener noreferrer" : undefined}
-                      class="block overflow-hidden rounded-lg border hairline bg-[var(--bg-subtle)] group"
-                    >
-                      <img
-                        src={project.screenshot}
-                        srcset={`${project.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${project.screenshot} 960w`}
-                        sizes="(min-width: 1024px) 420px, 92vw"
-                        alt={project.screenshotAlt?.[locale] ?? project.name}
-                        width="960"
-                        height="600"
-                        loading="lazy"
-                        decoding="async"
-                        class="w-full aspect-[16/10] object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
-                      />
-                    </a>
-                  ) : (
-                    <ProjectDiagram diagramKey={project.diagramKey} locale={locale} compact />
-                  )}
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {
-          compactProjects.map((project, idx) => (
-            <article
-              data-reveal
-              style={`--reveal-delay: ${idx * 80}ms`}
-              class="reveal surface-card surface-card-interactive rounded-lg p-5 flex flex-col justify-between gap-4"
-            >
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-[var(--accent)]">
-                    {project.order}
-                  </span>
-                  <span
-                    class:list={[
-                      "px-2 py-0.5 rounded text-[11px] font-mono font-medium",
-                      project.statusTone === "ok"
-                        ? "bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]"
-                        : "bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]",
-                    ]}
-                  >
-                    {project.status[locale]}
-                  </span>
-                </div>
-
-                <h3 class="font-display font-bold text-2xl tracking-[-0.025em]">
-                  <a
-                    href={localePath(locale, `/work/${project.slug}/`)}
-                    class="hover:text-[var(--accent)] transition-colors"
-                  >
-                    {project.name}
-                  </a>
-                </h3>
-
-                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {project.tagline[locale]}
-                </p>
-
-                <p class="font-mono text-[11px] text-[var(--text-primary)]">
-                  {project.headlineMetric[locale]}
-                </p>
-
-                <p class="font-mono text-[11px] text-[var(--text-muted)]">
-                  {project.stack.slice(0, 4).join(" · ")}
-                </p>
-              </div>
-
-              <div class="pt-3 border-t hairline flex items-center justify-between gap-2 text-xs font-mono">
-                <a
-                  href={localePath(locale, `/work/${project.slug}/`)}
-                  class="link-arrow-shift font-semibold text-[var(--accent)] hover:underline"
-                >
-                  {t.readCaseStudy} <span aria-hidden="true" class="arrow-glyph">→</span>
-                </a>
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
-                  >
-                    {t.viewRepo} ↗
-                  </a>
-                ) : (
-                  <span class="text-[var(--text-muted)]">{locale === "en" ? "Private source" : "Fuente privada"}</span>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
+  <section id="work" class="container-page chapter">
+    <div class="chapter-heading">
+      <h2><span>02</span> {en ? "Selected work" : "Proyectos"}</h2>
+      <a class="underline-link" href={localePath(locale,"/work/")}>{en ? "All projects" : "Ver todos"} <Arrow/></a>
     </div>
+    <ProjectIndex locale={locale} compact/>
   </section>
-
-  {/* TECHNICAL EVIDENCE — after the commercial cases */}
-  <section class="border-b hairline py-10 sm:py-12 bg-[var(--bg-subtle)]/40">
-    <div class="container-page space-y-6">
-      <div class="space-y-1.5 max-w-2xl">
-        <h2 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em]">
-          {locale === "en" ? "Technical evidence" : "Evidencia técnica"}
-        </h2>
-        <p class="text-sm text-[var(--text-secondary)]">
-          {
-            locale === "en"
-              ? "See how I compare salary ranges, normalize job titles and test new data sources."
-              : "Así comparo salarios, normalizo puestos y pruebo nuevas fuentes de datos."
-          }
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {
-          technicalEvidence.map((project) => (
-            <article class="surface-card rounded-lg p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display font-bold text-lg">
-                  <a
-                    href={localePath(locale, `/work/${project.slug}/`)}
-                    class="hover:text-[var(--accent)] transition-colors"
-                  >
-                    {project.name}
-                  </a>
-                </h3>
-                <span class="px-2 py-0.5 rounded text-[11px] font-mono text-[var(--status-ok-text)] bg-[var(--status-ok-bg)]">
-                  {project.status[locale]}
-                </span>
-              </div>
-              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{project.tagline[locale]}</p>
-              <p class="font-mono text-[11px] text-[var(--text-muted)]">{project.headlineMetric[locale]}</p>
-              <a
-                href={localePath(locale, `/work/${project.slug}/`)}
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
-              >
-                {t.readCaseStudy} →
-              </a>
-            </article>
-          ))
-        }
-      </div>
+  <InventoryDemo locale={locale}/>
+  <section class="container-page chapter">
+    <div class="chapter-heading">
+      <h2><span>04</span> {en ? "Field notes" : "Notas técnicas"}</h2>
+      <a class="underline-link" href={localePath(locale,"/writing/")}>{en ? "All notes" : "Ver todas"} <Arrow/></a>
     </div>
-  </section>
-
-  {/* PROOF BAND — verified metrics, clearly scoped */}
-  <section
-    aria-label={locale === "en" ? "Verified engineering metrics" : "Métricas verificadas de ingeniería"}
-    class="band-inverted border-y border-[var(--band-inv-border)] py-12 sm:py-16"
-  >
-    <div class="container-page">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-        {
-          proofStats.map((stat, idx) => (
-            <div
-              data-reveal
-              style={`--reveal-delay: ${idx * 70}ms`}
-              class="reveal space-y-1.5 border-l-2 border-[var(--band-inv-accent)] pl-4"
-            >
-              <div class="font-display font-bold text-[clamp(2.2rem,4.8vw,3.5rem)] leading-none tracking-[-0.03em] text-[var(--band-inv-text)] font-mono">
-                {stat.count}{stat.suffix}
-              </div>
-              <p class="text-xs sm:text-sm text-[var(--band-inv-muted)] leading-snug max-w-[26ch]">
-                {stat.label}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* WHITE-LABEL STRIP */}
-  <section class="border-b hairline bg-[var(--bg-subtle)]/40">
-    <div class="container-page flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <p class="text-sm text-[var(--text-secondary)]">
-        {
-          locale === "en"
-            ? "Work at an agency? White-label development and automation delivered under your brand."
-            : "¿Trabajas en una agencia? Desarrollo y automatización white-label bajo tu marca."
-        }
-      </p>
-      <a
-        href={localePath(locale, "/partners/")}
-        class="link-arrow-shift inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
-      >
-        {locale === "en" ? "See agency rates" : "Ver tarifas para agencias"}
-        <span aria-hidden="true" class="arrow-glyph">→</span>
-      </a>
-    </div>
-  </section>
-
-  {/* LAB, DATA & WRITING */}
-  <section class="py-12 sm:py-16">
-    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-5 space-y-5">
-        <div class="flex items-baseline justify-between gap-3">
-          <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
-            {t.labHeading}
-          </h2>
-          <a
-            href={localePath(locale, "/lab/")}
-            class="link-arrow-shift font-mono text-xs uppercase text-[var(--accent)] hover:underline"
-          >
-            {t.exploreLab} <span aria-hidden="true" class="arrow-glyph">→</span>
-          </a>
-        </div>
-        <p class="text-sm text-[var(--text-secondary)]">{t.labLead}</p>
-
-        <div class="space-y-3">
-          {
-            LAB_PROJECTS.map((lab) => (
-              <article class="surface-card rounded-lg p-4 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-display font-semibold text-base">{lab.name}</h3>
-                  <span class="font-mono text-[11px] text-[var(--text-muted)]">
-                    {lab.status[locale]}
-                  </span>
-                </div>
-                <p class="text-sm text-[var(--text-secondary)]">{lab.summary[locale]}</p>
-                <div class="flex items-center justify-between pt-1">
-                  <span class="font-mono text-[11px] text-[var(--text-muted)]">
-                    {lab.stack.join(" · ")}
-                  </span>
-                  <div class="flex flex-wrap gap-3 font-mono text-xs">
-                    {lab.caseHref && (
-                      <a href={localePath(locale, lab.caseHref)} class="text-[var(--accent)] hover:underline">
-                        {t.readCaseStudy} →
-                      </a>
-                    )}
-                    {lab.demoUrl && (
-                      <a href={lab.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
-                        {t.liveDemo} ↗
-                      </a>
-                    )}
-                    {lab.repoUrl && (
-                      <a
-                        href={lab.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-[var(--accent)] hover:underline"
-                      >
-                        {t.viewRepo} ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-5">
-        <div class="flex items-baseline justify-between gap-3">
-          <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
-            {t.writingHeading}
-          </h2>
-          <a
-            href={localePath(locale, "/writing/")}
-            class="link-arrow-shift font-mono text-xs uppercase text-[var(--accent)] hover:underline"
-          >
-            {t.allWriting} <span aria-hidden="true" class="arrow-glyph">→</span>
-          </a>
-        </div>
-        <p class="text-sm text-[var(--text-secondary)]">{t.writingLead}</p>
-
-        <div class="divide-y hairline border-t border-b hairline">
-          {
-            ENGINEERING_NOTES.map((note) => (
-              <article class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
-                    <time datetime={note.date}>{note.date}</time>
-                    <span>·</span>
-                    <span>{note.relatedRepo.name}</span>
-                  </div>
-                  <h3 class="font-display font-semibold text-base sm:text-lg">
-                    <a
-                      href={localePath(locale, `/writing/${note.slug}/`)}
-                      class="hover:text-[var(--accent)] transition-colors"
-                    >
-                      {note.title[locale]}
-                    </a>
-                  </h3>
-                  <p class="text-sm text-[var(--text-secondary)]">{note.summary[locale]}</p>
-                </div>
-                <a
-                  href={localePath(locale, `/writing/${note.slug}/`)}
-                  class="link-arrow-shift font-mono text-xs text-[var(--accent)] hover:underline shrink-0"
-                >
-                  {t.readNote} <span aria-hidden="true" class="arrow-glyph">→</span>
-                </a>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* CONTACT */}
-  <section class="pt-2 pb-8">
-    <div class="reveal container-page mgx-grid-rule rounded-xl p-2.5 border hairline">
-      <div class="surface-card rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-xl">
-          <h2 class="font-display font-bold text-2xl tracking-[-0.02em]">
-            {locale === "en" ? "What repeats in your business?" : "¿Qué se repite en tu negocio?"}
-          </h2>
-          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
-            {
-              locale === "en"
-                ? "Tell me the manual process and the tools you already use. If automation is not the right answer, I will say so."
-                : "Cuéntame qué haces a mano y qué herramientas usas. Si la automatización no es la respuesta, te lo digo."
-            }
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href={draft}
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-sm font-semibold transition-colors"
-          >
-            {t.openMail}
-          </a>
-          <a class="py-3 text-sm font-semibold underline" href={localePath(locale, "/contact/")}>
-            {locale === "en" ? "View or copy questions" : "Ver o copiar preguntas"}
-          </a>
-        </div>
-      </div>
-    </div>
+    <NotesList locale={locale} compact/>
+    <a class="lab-link" href={localePath(locale, "/lab/")}>{en ? "More experiments in the lab" : "Más experimentos en el laboratorio"} <Arrow direction="right"/></a>
   </section>
 </BaseLayout>

@@ -47,7 +47,11 @@ const canonicalUrl = absoluteUrl(pathname);
 const enUrl = absoluteUrl(alternateLocalePath(pathname, "en"));
 const esUrl = absoluteUrl(alternateLocalePath(pathname, "es"));
 const resolvedOgImage = absoluteUrl(ogImage);
-const resolvedOgAlt = ogImageAlt ?? title;
+const resolvedOgAlt = ogImageAlt ?? (ogImage === "/og-default.png"
+  ? locale === "es"
+    ? "MgnumX, Juan Emilio Morillo en Quillabamba, Perú. Un cóndor vuela sobre los Andes."
+    : "MgnumX, Juan Emilio Morillo in Quillabamba, Peru. A condor soars over the Andes."
+  : title);
 const rssUrl = absoluteUrl(locale === "es" ? "/es/rss.xml" : "/rss.xml");
 
 const personNode = {
@@ -124,6 +128,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
       )
     }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-500-italic.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontDisplayUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontSansUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontMonoUrl} crossorigin />
@@ -191,7 +196,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
       })();
     </script>
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body data-route={alternateLocalePath(pathname, "en").split("/")[1] || "home"} class="flex flex-col min-h-screen">
     <a href="#main-content" class="skip-link">{t.skipToContent}</a>
     {Astro.slots.has("header") ? <slot name="header" /> : <Header locale={locale} currentPath={pathname} showLanguageSwitch={!noindex} />}
     <main id="main-content" tabindex="-1" class="flex-1">
@@ -265,44 +270,6 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
               menuBtn.focus();
             }
           });
-        }
-
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const revealNodes = document.querySelectorAll("[data-reveal]");
-
-        const animateReveal = (el) => {
-          if (el.dataset.revealed === "1") return;
-          el.dataset.revealed = "1";
-          if (reducedMotion || typeof el.animate !== "function") return;
-          const rawDelay = el.style.getPropertyValue("--reveal-delay") || "0ms";
-          const delay = Number.parseInt(rawDelay, 10) || 0;
-          el.animate(
-            [
-              { opacity: 0.1, transform: "translateY(14px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            {
-              duration: 460,
-              delay,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "backwards",
-            }
-          );
-        };
-
-        if (!reducedMotion && "IntersectionObserver" in window) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                if (el.hasAttribute("data-reveal")) animateReveal(el);
-                io.unobserve(el);
-              });
-            },
-            { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
-          );
-          revealNodes.forEach((el) => io.observe(el));
         }
       })();
     </script>

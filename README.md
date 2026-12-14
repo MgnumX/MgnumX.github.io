@@ -24,9 +24,9 @@ python3 scripts/ci_verify.py
 npm audit --json
 ```
 
-`ci_verify.py` starts its own Astro preview server on port 4321. It checks 38 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
+`ci_verify.py` starts its own Astro preview server on port 4321. It checks 38 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, gallery controls, portfolio filters, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
 
-See [the offer review](docs/phase-1.md) and [the evidence and discovery review](docs/phase-2.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
+See [the visual design guide](docs/visual-design.md), [the offer review](docs/phase-1.md) and [the evidence and discovery review](docs/phase-2.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
 
 ## Content Structure
 

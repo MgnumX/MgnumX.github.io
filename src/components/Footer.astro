@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 import BrandMark from "./BrandMark.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
 import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
@@ -17,57 +18,26 @@ const altLocaleLabel = locale === "es" ? "English" : "Español";
 const navItems = t.nav.filter((item) => item.key !== "home");
 ---
 
-<footer class="border-t hairline mt-20 py-10 bg-[var(--bg-surface)]">
-  <div class="container-page space-y-6">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-2">
-        <BrandMark showTagline />
-        <p class="text-sm text-[var(--text-secondary)] max-w-md">
-          {t.footerNote}
-        </p>
+<footer class="colophon">
+  <div class="container-page">
+    <div class="colophon-top">
+      <div>
+        <span class="eyebrow">{locale === "en" ? "Contact" : "Contacto"}</span>
+        <h2>{locale === "en" ? "Have a" : "¿Tienes un"} <em>{locale === "en" ? "project?" : "proyecto?"}</em></h2>
+        <a class="direct-mail" href={AUTHOR_PROFILE.links.mailto}>{AUTHOR_PROFILE.email} <Arrow /></a>
       </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-sm">
-        <a
-          href={AUTHOR_PROFILE.links.mailto}
-          class="font-mono text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
-        >
-          {AUTHOR_PROFILE.email}
-        </a>
-        <div class="flex items-center gap-4">
-          <a
-            href={AUTHOR_PROFILE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
-          >
-            GitHub
-          </a>
-          <a
-            href={AUTHOR_PROFILE.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors underline underline-offset-4"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </div>
+      <nav aria-label={locale === "en" ? "Footer navigation" : "Navegación del pie"}>
+        {navItems.map(item => <a href={item.href}>{item.label}</a>)}
+        <a href={rssHref}>RSS</a>
+        <a href={AUTHOR_PROFILE.links.github}>GitHub <Arrow size={14}/></a>
+        <a href={AUTHOR_PROFILE.links.linkedin}>LinkedIn <Arrow size={14}/></a>
+        {showLanguageSwitch && <a href={altLocaleHref} data-switch-lang hreflang={target}>{altLocaleLabel}</a>}
+      </nav>
     </div>
-
-    <nav
-      aria-label={locale === "en" ? "Footer navigation" : "Navegación del pie"}
-      class="pt-5 border-t hairline flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[var(--text-secondary)]"
-    >
-      {
-        navItems.map((item) => (
-          <a href={item.href} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">
-            {item.label}
-          </a>
-        ))
-      }
-      <a href={rssHref} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">RSS</a>
-      {showLanguageSwitch && (<a href={altLocaleHref} data-switch-lang hreflang={target} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>)}
-    </nav>
+    <div class="colophon-base">
+      <a class="brand-link" href={locale === "en" ? "/" : "/es/"} aria-label="MgnumX"><BrandMark/></a>
+      <p>© {new Date().getUTCFullYear()} Juan Emilio Morillo Sánchez</p>
+      <p>{AUTHOR_PROFILE.location[locale]}</p>
+    </div>
   </div>
 </footer>
