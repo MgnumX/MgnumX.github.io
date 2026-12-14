@@ -1,5 +1,5 @@
 import type { CaseSlug } from "./projects";
-import { pilotScope, type ServiceId } from "./offers";
+import { pilotScope, rateLabel, type ServiceId } from "./offers";
 import type { Locale } from "./i18n";
 
 export interface ServiceOffering {
@@ -16,19 +16,15 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     id: "business-automation",
     title: {
       en: "Business Process Automation",
-      es: "Automatización de Procesos de Negocio",
+      es: "Automatización de procesos",
     },
     problem: {
-      en:
-        "Administrative work — reports, inventories, quotes, and data transfers — still runs by hand, which slows operations and introduces errors.",
-      es:
-        "Tareas administrativas — reportes, inventarios, cotizaciones y transferencias de datos — aún se hacen a mano, lo que ralentiza la operación y genera errores.",
+      en: "How much does it cost to automate an Excel report?",
+      es: "¿Cuánto cuesta automatizar un reporte de Excel?",
     },
     outcome: {
-      en:
-        "A repeatable flow that runs without daily manual input, keeping the software you already use.",
-      es:
-        "Un flujo repetible que funciona sin intervención manual diaria, conservando el software que ya usas.",
+      en: `I offer Python pilots ${rateLabel("business-automation", "en")}. For example, a daily export from your store can become a list of products to reorder, ready for review.`,
+      es: `Ofrezco pilotos con Python ${rateLabel("business-automation", "es")}. Por ejemplo, el archivo diario de tu tienda puede convertirse en una lista de productos para reponer.`,
     },
     scope: pilotScope,
     proof: [
@@ -41,19 +37,15 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     id: "applied-ai",
     title: {
       en: "Applied AI Integration",
-      es: "Integración de IA Aplicada",
+      es: "Integración de IA aplicada",
     },
     problem: {
-      en:
-        "Sending private documents to third-party AI APIs creates lock-in, and brittle calls lose input when models time out.",
-      es:
-        "Enviar documentos privados a APIs de IA externas genera dependencia, y las llamadas frágiles pierden la entrada cuando los modelos tardan o fallan.",
+      en: "What happens to a document if the AI service times out?",
+      es: "¿Qué pasa con un documento si la IA deja de responder?",
     },
     outcome: {
-      en:
-        "Document processing, classification and assistants with human review, saving entries before enrichment and retrying safely.",
-      es:
-        "Procesamiento documental, clasificación y asistentes con revisión humana, guardando las entradas primero y reintentando la inferencia de forma segura.",
+      en: `I save the input before calling the model. A failed extraction stays pending so your team can retry it or review the original. We agree which fields a person must check.`,
+      es: `Guardo la entrada antes de consultar al modelo. Si falla la extracción, queda pendiente para reintentarla o revisar el original. Acordamos qué campos debe verificar una persona.`,
     },
     scope: {
       en: "Provide an anonymized sample, volume and accuracy target. We check the output against reviewed examples. Provider fees are separate.",
@@ -65,19 +57,15 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     id: "data-integration",
     title: {
       en: "Data & System Integration",
-      es: "Datos e Integración de Sistemas",
+      es: "Integración de datos y sistemas",
     },
     problem: {
-      en:
-        "Raw CSVs, manual UI checks and disconnected tools hide regressions until reports break in front of stakeholders.",
-      es:
-        "CSV sin validar, pruebas manuales y herramientas desconectadas ocultan regresiones hasta que los informes fallan ante los responsables.",
+      en: "How do you check an API integration before launch?",
+      es: "¿Cómo se comprueba una integración por API antes de publicarla?",
     },
     outcome: {
-      en:
-        "APIs, data extraction, dashboards and internal tools built on reproducible pipelines with verifiable tests.",
-      es:
-        "APIs, extracción de datos, tableros y herramientas internas sobre pipelines reproducibles con pruebas verificables.",
+      en: `For a sales dashboard, I match order IDs and totals against the source and flag missing or duplicated records. We can apply the same check to a CSV import.`,
+      es: `En un panel de ventas, comparo los códigos de pedido y los importes con el origen y señalo registros duplicados o ausentes. Podemos hacer la misma prueba al importar un CSV.`,
     },
     scope: {
       en: "Specify sources, destinations and sync frequency. We reconcile a test batch with the source. Additional connectors are quoted separately.",

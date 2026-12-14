@@ -1,4 +1,5 @@
 ---
+import { guideUrl, STOCK } from "../data/guides";
 import PageTitle from "./PageTitle.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmailDraft from "./EmailDraft.astro";
@@ -32,16 +33,18 @@ const jsonLd = [
     description,
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": `${pageUrl}#services` },
   },
   {
     "@type": "Service",
     "@id": `${pageUrl}#services`,
-    name: "MgnumX automation, AI & data services",
+    name: locale === "en" ? "Automation, API integration and applied AI" : "Automatización, integración de API e IA aplicada",
     description,
     url: pageUrl,
     provider: { "@id": PERSON_ID },
     areaServed: ["United States", "Latin America", "Spain"],
-    availableLanguage: ["en", "es"],
+    availableChannel: { "@type": "ServiceChannel", availableLanguage: ["en", "es"],
+      serviceUrl: absoluteUrl(localePath(locale, "/contact/")) },
     offers: SERVICE_OFFERINGS.map((service) =>
       offerSchema(service.id, service.title[locale], service.scope[locale], pageUrl)
     ),
@@ -59,7 +62,7 @@ const jsonLd = [
   <section class="container-page index-page">
     <PageTitle index={0} label={locale === "en" ? "Services" : "Servicios"}
       title={locale === "en" ? "Less manual" : "Menos trabajo"} italic={locale === "en" ? "work." : "manual."}
-      intro={locale === "en" ? "Choose a task you repeat. We’ll agree on the input, the output and a sample you can use to check my work." : "Elige una tarea que se repite. Acordamos qué datos necesitas, qué recibes y con qué ejemplo comprobarás el resultado."}
+      intro={locale === "en" ? "I automate Excel reports, connect APIs and integrate AI with human review. Pick one task and a sample result we can test together." : "Automatizo reportes de Excel, conecto API e integro IA con revisión humana. Elige una tarea y un ejemplo para comprobar el resultado."}
     ></PageTitle>
     <div class="index-body">
 
@@ -71,10 +74,13 @@ const jsonLd = [
               <h2>{service.title[locale]}</h2>
             </div>
             <div class="offer-info">
-              <p>{service.problem[locale]}</p>
+              <h3 class="font-semibold">{service.problem[locale]}</h3>
               <p>{service.outcome[locale]}</p>
               <p>{service.scope[locale]}</p>
               <ProofLink service={service} locale={locale} />
+              {service.id === "business-automation" && <a class="underline-link" href={localePath(locale, guideUrl(STOCK))}>
+                {locale === "en" ? "Reorder stock with an Excel formula" : "Calcular la reposición de inventario en Excel"} →
+              </a>}
             </div>
             <div class="offer-action">
               <p data-price>{rateLabel(service.id, locale)}</p>

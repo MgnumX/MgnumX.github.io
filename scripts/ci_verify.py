@@ -31,6 +31,8 @@ ROUTES = [
     "/lab/",
     "/about/",
     "/writing/",
+    "/writing/inventory-reorder-csv/",
+    "/writing/white-label-landing-page-checklist/",
     "/writing/salary-guardrails-in-spanish-job-scrapers/",
     "/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/",
     "/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
@@ -46,6 +48,8 @@ ROUTES = [
     "/es/lab/",
     "/es/about/",
     "/es/writing/",
+    "/es/writing/inventory-reorder-csv/",
+    "/es/writing/white-label-landing-page-checklist/",
     "/es/writing/salary-guardrails-in-spanish-job-scrapers/",
     "/es/writing/local-first-pwa-and-resilient-llm-fallback-in-oniro/",
     "/es/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
@@ -128,7 +132,7 @@ def main():
                 failures.append("dist/404.html must omit canonicals and locale switches to nonexistent translations")
 
         # 2. Verify discovery endpoints & XML sitemap
-        for endpoint in ("/robots.txt", "/llms.txt", "/rss.xml", "/es/rss.xml", "/sitemap-index.xml", "/sitemap-0.xml"):
+        for endpoint in ("/robots.txt", "/llms.txt", "/sitemap.xml", "/rss.xml", "/es/rss.xml", "/sitemap-index.xml", "/sitemap-0.xml"):
             try:
                 resp = urllib.request.urlopen(f"{BASE_URL}{endpoint}", timeout=5)
                 if resp.status != 200:

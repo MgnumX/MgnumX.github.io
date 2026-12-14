@@ -24,7 +24,7 @@ const { locale } = Astro.props;
 const en = locale === "en";
 const pilotPrice = rateLabel("business-automation", locale);
 
-const title = locale === "en" ? "Business Process Automation in Python · MgnumX" : "Automatización de procesos con Python · MgnumX";
+const title = locale === "en" ? "Python Automation Developer in Peru · MgnumX" : "Automatización de procesos con Python en Perú · MgnumX";
 const description =
   locale === "en"
     ? `I automate recurring reports and inventory tasks using your existing tools. Try a working example or describe one process. Pilots ${pilotPrice}.`
@@ -33,17 +33,19 @@ const description =
 const pageUrl = absoluteUrl(Astro.url.pathname);
 const jsonLd = [
   {
-    "@type": "ProfilePage",
+    "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
     name: title,
     description,
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: { "@id": PERSON_ID },
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": `${pageUrl}#projects` },
   },
   {
     "@type": "ItemList",
+    "@id": `${pageUrl}#projects`,
     name: locale === "en" ? "Selected personal projects" : "Proyectos propios seleccionados",
     itemListElement: HOME_FEATURED_SLUGS.map((slug, index) => {
       const project = getProjectBySlug(slug);

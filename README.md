@@ -24,9 +24,9 @@ python3 scripts/ci_verify.py
 npm audit --json
 ```
 
-`ci_verify.py` starts its own Astro preview server on port 4321. It checks 38 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, gallery controls, portfolio filters, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
+`ci_verify.py` starts its own Astro preview server on port 4321. It checks 42 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, gallery controls, portfolio filters, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
 
-See [the visual design guide](docs/visual-design.md), [the offer review](docs/phase-1.md) and [the evidence and discovery review](docs/phase-2.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
+See [search and discovery](docs/search.md), [the visual design guide](docs/visual-design.md), [the offer review](docs/phase-1.md) and [the evidence and discovery review](docs/phase-2.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
 
 ## Content Structure
 
@@ -35,6 +35,8 @@ See [the visual design guide](docs/visual-design.md), [the offer review](docs/ph
 - `src/data/services.ts` — three services with localized copy and proof links.
 - `src/data/projects.ts` — personal projects, technical evidence and lab projects. `HOME_FEATURED_SLUGS` is the explicit home selection.
 - `src/data/evidence.ts` — dated snapshots, pinned source links, limits and service destinations. Use public aggregates only for private work.
+- `src/data/guides.ts` — practical articles and versioned sources. The inventory examples use the same deterministic data as the home page.
+- `src/pages/llms.txt.ts` — public bilingual reading list derived from offers, evidence and the content catalogue.
 - `src/data/rss.ts` — shared bilingual feed builder. Keep publication dates separate from test dates and preserve existing GUIDs.
 - `src/data/partners.ts` — five white-label offers with stable IDs consumed by the JSON-LD.
 - `src/data/contact.ts` — short brief questions and the pre-filled email helper.

@@ -1,9 +1,13 @@
 ---
+import GuideResources from "./GuideResources.astro";
+import { STOCK } from "../data/guides";
+import { AUTHOR_PROFILE } from "../data/profile";
+import { EVIDENCE } from "../data/evidence";
 import CaseNextStep from "./CaseNextStep.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { ENGINEERING_NOTES, type EngineeringNote } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
-import { PERSON_ID, SITE_URL, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
 
 interface Props {
   locale: Locale;
@@ -15,7 +19,13 @@ const t = UI_COPY[locale];
 
 const title = note.seoTitle[locale];
 const description = note.seoDescription[locale];
+const source = note.source ?? EVIDENCE[note.relatedRepo.slug].source;
 const pageUrl = absoluteUrl(Astro.url.pathname);
+const breadcrumbLabel = note.source
+  ? note.slug === STOCK
+    ? locale === "en" ? "Inventory CSV" : "Inventario en CSV"
+    : locale === "en" ? "White-label checklist" : "Checklist de marca blanca"
+  : note.relatedRepo.name;
 const writingLabel = t.nav.find((n) => n.key === "writing")?.label ?? (locale === "en" ? "Writing" : "Notas");
 const wordCount = note.sections[locale]
   .flatMap((sec) => [sec.heading, ...sec.paragraphs])
@@ -27,6 +37,7 @@ const otherNotes = ENGINEERING_NOTES.filter((n) => n.slug !== note.slug);
 const jsonLd = [
   {
     "@type": "WebPage",
+    mainEntity: { "@id": `${pageUrl}#article` },
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
     name: title,
@@ -36,13 +47,14 @@ const jsonLd = [
   },
   {
     "@type": "TechArticle",
+    "@id": `${pageUrl}#article`,
+    citation: source,
     headline: note.title[locale],
     datePublished: note.date,
     dateModified: note.dateModified,
     description,
     url: pageUrl,
     inLanguage: locale,
-    image: `${SITE_URL}/og-default.png`,
     wordCount,
     keywords: note.tags.join(", "),
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
@@ -52,7 +64,7 @@ const jsonLd = [
   buildBreadcrumbList([
     { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
     { name: writingLabel, url: absoluteUrl(localePath(locale, "/writing/")) },
-    { name: note.title[locale], url: pageUrl },
+    { name: breadcrumbLabel, url: pageUrl },
   ]),
 ];
 ---
@@ -76,26 +88,28 @@ const jsonLd = [
           {writingLabel}
         </a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page" class="text-[var(--text-primary)] font-semibold">{note.relatedRepo.name}</span>
+        <span aria-current="page" class="text-[var(--text-primary)] font-semibold">{breadcrumbLabel}</span>
       </nav>
 
       <header class="space-y-4 pb-8 border-b hairline">
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+          <a rel="author" href={localePath(locale, "/about/")} class="inline-flex items-center min-h-11 underline underline-offset-4">{AUTHOR_PROFILE.fullName}</a>
+          <span>·</span>
           <time datetime={note.date}>{note.date}</time>
           <span>·</span>
           <span>{note.readingTime[locale]}</span>
           <span>·</span>
-          <a
+          {!note.source && <a
             href={note.relatedRepo.url}
             target="_blank"
             rel="noopener noreferrer"
             class="text-[var(--accent)] hover:underline"
           >
             {note.relatedRepo.name} ↗
-          </a>
-          <span>·</span>
+          </a>}
+          {!note.source && <span>·</span>}
           <span class="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] uppercase tracking-[0.04em] font-semibold">
-            {t.draftBadge}
+            {note.source ? (locale === "en" ? "Practical guide" : "Guía práctica") : t.draftBadge}
           </span>
         </div>
         <h1 class="font-display font-bold text-[clamp(1.85rem,3.5vw,2.75rem)] leading-tight tracking-[-0.03em]">
@@ -105,14 +119,18 @@ const jsonLd = [
           {note.summary[locale]}
         </p>
         <p class="note-proof">
-          {t.draftNotice}
+          {note.dateModified !== note.date && <>{locale === "en" ? "Updated" : "Actualizado"} <time datetime={note.dateModified}>{note.dateModified}</time> · </>}
+          <a data-article-source href={source} class="underline underline-offset-4">
+            {locale === "en" ? "Inspect the original source on GitHub" : "Consultar la fuente original en GitHub"} ↗
+          </a>
         </p>
       </header>
 
       <div class="prose">
+        {note.source && <div class="mb-10"><GuideResources locale={locale} slug={note.slug}/></div>}
         {
-          note.sections[locale].map((sec) => (
-            <section class="space-y-3">
+          note.sections[locale].map((sec, index) => (
+            <section id={`section-${index+1}`} class="space-y-3">
               <h2 class="font-display font-bold text-xl tracking-[-0.02em]">
                 {sec.heading}
               </h2>
@@ -138,7 +156,7 @@ const jsonLd = [
             href={localePath(locale, `/work/${note.relatedRepo.slug}/`)}
             class="px-4 py-2 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
           >
-            {t.readCaseStudy}: {note.relatedRepo.name} →
+            {note.source ? (locale === "en" ? "Related project" : "Proyecto relacionado") : t.readCaseStudy} · {note.relatedRepo.name} →
           </a>
           <a
             href={note.relatedRepo.url}
@@ -150,7 +168,11 @@ const jsonLd = [
           </a>
         </div>
 
-        <CaseNextStep locale={locale} slug={note.relatedRepo.slug} />
+        {note.slug === STOCK
+          ? <a data-case-action class="underline-link" href={localePath(locale, "/services/#business-automation")}>
+              {locale === "en" ? "Discuss an automation pilot" : "Consultar un piloto de automatización"} →
+            </a>
+          : <CaseNextStep locale={locale} slug={note.relatedRepo.slug} />}
         <nav
           aria-label={locale === "en" ? "More engineering notes" : "Otras notas técnicas"}
           class="pt-6 border-t hairline space-y-3"
@@ -164,7 +186,7 @@ const jsonLd = [
                 href={localePath(locale, `/writing/${other.slug}/`)}
                 class="surface-card rounded-lg p-4 hover:border-[var(--accent)] transition-colors space-y-1.5"
               >
-                <div class="font-mono text-[11px] text-[var(--accent)] font-semibold">{other.relatedRepo.name}</div>
+                <div class="font-mono text-[11px] text-[var(--accent)] font-semibold">{other.source ? (locale === "en" ? "Guide" : "Guía") : other.relatedRepo.name}</div>
                 <div class="font-display font-bold text-sm text-[var(--text-primary)]">{other.title[locale]}</div>
               </a>
             ))}

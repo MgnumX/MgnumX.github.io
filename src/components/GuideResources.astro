@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../data/i18n";
+import { localePath } from "../data/i18n";
+import { STOCK } from "../data/guides";
+import Arrow from "./Arrow.astro";
+
+interface Props { slug: string; locale: Locale }
+const { slug, locale } = Astro.props;
+const en = locale === "en";
+const stock = slug === STOCK;
+const resources = stock ? [
+  { path: "/examples/inventory.csv", text: en ? "Input CSV · 1,240 SKUs" : "CSV de entrada · 1.240 SKU" },
+  { path: "/examples/restock.csv", text: en ? "Output CSV · 31 rows" : "CSV de salida · 31 filas" },
+] : [
+  { path: `/briefs/mgnumx-white-label-brief-${locale}.md`, text: en ? "Agency brief · Markdown" : "Brief de agencia · Markdown" },
+];
+---
+<div class="space-y-3 border-y hairline py-5">
+  <p class="tiny-label">{en ? "Free downloads" : "Descargas gratuitas"}</p>
+  <div class="actions">
+    {resources.map(r => (
+      <a href={r.path} download class="underline-link">{r.text} <Arrow direction="down" size={16}/></a>
+    ))}
+    <a href={localePath(locale, stock ? "/#inventory-demo" : "/partners/#handoff")} class="underline-link">
+      {stock ? (en ? "View inventory demo" : "Ver demo de inventario") : (en ? "Sample handoff" : "Ejemplo de entrega")}
+      <Arrow size={16}/>
+    </a>
+  </div>
+</div>

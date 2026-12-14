@@ -1,3 +1,4 @@
+import { GUIDES } from "./guides";
 import type { CaseSlug } from "./projects";
 import type { Locale } from "./i18n";
 
@@ -5,6 +6,7 @@ export interface EngineeringNote {
   slug: string;
   date: string;
   dateModified: string;
+  source?: string;
   readingTime: Record<Locale, string>;
   relatedRepo: { name: string; slug: CaseSlug; url: string };
   title: Record<Locale, string>;
@@ -23,6 +25,7 @@ export interface EngineeringNote {
 }
 
 export const ENGINEERING_NOTES: EngineeringNote[] = [
+  ...GUIDES,
   {
     slug: "salary-guardrails-in-spanish-job-scrapers",
     date: "2026-10-16",
