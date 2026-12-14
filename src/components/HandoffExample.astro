@@ -32,8 +32,8 @@ const checks = en ? [
           ? "The brief was to keep the heading, price and both actions readable on small screens. The Spanish heading reached 318.8 px with only 305 px available. The page hid the overflow, so checking the page width alone missed it."
           : "El objetivo era que el título, el precio y ambos botones se leyeran en pantallas pequeñas. El título en español llegaba a 318,8 px con solo 305 px útiles. La página ocultaba el desborde y medir el ancho total no detectaba el recorte."}</p>
         <p>{en
-          ? "I let the grid shrink and the heading wrap. At 320 px with a reserved scrollbar the heading now ends at 289 px. Both actions fit in the first screen at 390 × 844 and 1440 × 900."
-          : "Ajusté la cuadrícula para que pudiera encogerse y dejé que el título ocupara varias líneas. A 320 px con espacio para la barra de desplazamiento, el título termina en 289 px. Ambos botones se ven sin desplazarse a 390 × 844 y 1440 × 900."}</p>
+          ? "I let the grid shrink and the heading wrap. At 320 px with a reserved scrollbar the heading ended at 289 px in the documented test. Both actions were visible on the first screen at 390 × 844 and 1440 × 900."
+          : "Ajusté la cuadrícula para que pudiera encogerse y dejé que el título ocupara varias líneas. A 320 px con espacio para la barra de desplazamiento, el título terminó en 289 px en aquella prueba. Ambos botones se veían sin desplazarse a 390 × 844 y 1440 × 900."}</p>
       </div>
       <div class="space-y-3">
         <h3 class="font-display text-lg font-bold">{en ? "Acceptance checklist" : "Lista de aceptación"}</h3>

@@ -59,8 +59,7 @@ const personNode = {
   "@id": PERSON_ID,
   name: AUTHOR_PROFILE.fullName,
   alternateName: AUTHOR_PROFILE.alias,
-  url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og-default.png`,
+  url: absoluteUrl("/about/"),
   email: AUTHOR_PROFILE.email,
   jobTitle:
     locale === "en"
@@ -91,7 +90,8 @@ const websiteNode = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: "MgnumX — Juan Emilio Morillo Sánchez",
+  name: AUTHOR_PROFILE.alias,
+  alternateName: "MgnumX — Juan Emilio Morillo Sánchez",
   description:
     locale === "en"
       ? "Automation systems, applied AI integrations and data workflows, plus white-label development for agencies, by Juan Emilio Morillo Sánchez (MgnumX)."
@@ -116,6 +116,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!noindex && <meta name="author" content={AUTHOR_PROFILE.fullName} />}
     <meta name="google-site-verification" content="lLNZj2LnzLrxvLwGx-AYZUJh-0JupyJeoFOCzyTpE1Q" />
     {
       noindex ? (
@@ -127,6 +128,7 @@ const safeJsonLd = JSON.stringify(payload).replace(/</g, "\\u003c");
         </>
       )
     }
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-500-italic.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontDisplayUrl} crossorigin />

@@ -35,8 +35,8 @@ export const AUTHOR_PROFILE = {
     es: { lead: "Automatizo", emphasis: "lo repetitivo." },
   },
   heroLead: {
-    en: "I build software that turns spreadsheets into reports, keeps stock in check and connects the tools your team already uses.",
-    es: "Desarrollo software que genera reportes, controla inventarios y conecta las herramientas que ya usa tu equipo.",
+    en: "I use Python to turn spreadsheets into reports, track stock and connect the tools your team already uses.",
+    es: "Con Python automatizo reportes de Excel, controlo inventarios y conecto las herramientas que ya usa tu equipo.",
   },
   snapshotFocus: {
     en: "Python · API integrations · Applied AI · Offline-first systems",

@@ -16,12 +16,12 @@ const t = UI_COPY[locale];
 
 const title =
   locale === "en"
-    ? "Python, Scraping & Local LLM Engineering Notes | MgnumX"
-    : "Notas de Ingeniería: Python, Scraping y LLM | MgnumX";
+    ? "Automation guides and engineering notes | MgnumX"
+    : "Guías de automatización y notas técnicas | MgnumX";
 const description =
   locale === "en"
-    ? "Technical engineering notes on Python salary parsing guardrails, resilient FastAPI + Ollama LLM fallbacks, and atomic JSON caching in public repos."
-    : "Artículos técnicos sobre normalización salarial en scrapers Python, resiliencia con FastAPI y Ollama en local y cachés JSON atómicas verificadas.";
+    ? "Download a sample inventory CSV and a landing page brief. Explore working examples, Python tests and local AI experiments by Juan Emilio Morillo."
+    : "Descarga un CSV de inventario y un brief para agencias. Explora ejemplos de automatización, pruebas con Python e IA local de Juan Emilio Morillo.";
 
 const pageUrl = absoluteUrl(Astro.url.pathname);
 const writingLabel = t.nav.find((n) => n.key === "writing")?.label ?? (locale === "en" ? "Writing" : "Notas");
@@ -36,7 +36,7 @@ const jsonLd = [
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
-    blogPost: ENGINEERING_NOTES.map((note) => ({
+    hasPart: ENGINEERING_NOTES.map((note) => ({
       "@type": "TechArticle",
       headline: note.title[locale],
       url: absoluteUrl(localePath(locale, `/writing/${note.slug}/`)),
@@ -56,7 +56,7 @@ const jsonLd = [
   <section class="container-page index-page">
     <PageTitle index={4} label={locale === "en" ? "Writing" : "Publicaciones"}
       title={locale === "en" ? "Engineering" : "Notas"} italic={locale === "en" ? "notes." : "técnicas."}
-      intro={locale === "en" ? "Decisions from my own projects, with code, tests and a record of what went wrong." : "Decisiones de ingeniería en mis proyectos, con código, pruebas y un registro de lo que salió mal."}
+      intro={locale === "en" ? "Practical guides, downloadable examples and engineering decisions from my own projects." : "Guías prácticas, archivos de ejemplo y decisiones de ingeniería de mis proyectos."}
     ></PageTitle>
     <NotesList locale={locale} />
   </section>

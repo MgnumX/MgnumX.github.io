@@ -7,12 +7,12 @@ const { locale, compact = false } = Astro.props;
 const notes = [...ENGINEERING_NOTES].sort((a,b) => b.date.localeCompare(a.date));
 ---
 <div class="notes-list">
-  {notes.map(note => (
+  {(compact ? notes.slice(0, 3) : notes).map(note => (
     <article>
       <a href={localePath(locale, `/writing/${note.slug}/`)}>
         <div class="note-meta">
           <time datetime={note.date}>{new Date(note.date).toLocaleDateString(locale === "en" ? "en-US" : "es-PE", { day:"numeric",month:"short",year:"numeric",timeZone:"UTC" })}</time>
-          <span>{note.relatedRepo.name}</span>
+          <span>{note.source ? (locale === "en" ? "Guide" : "Guía") : note.relatedRepo.name}</span>
         </div>
         <div>
           {compact ? <h3>{note.title[locale]}</h3> : <h2>{note.title[locale]}</h2>}

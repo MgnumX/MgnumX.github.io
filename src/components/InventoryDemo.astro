@@ -2,7 +2,8 @@
 import Arrow from "./Arrow.astro";
 import EmailDraft from "./EmailDraft.astro";
 import { subjects } from "../data/contact";
-import type { Locale } from "../data/i18n";
+import { guideUrl, STOCK } from "../data/guides";
+import { localePath, type Locale } from "../data/i18n";
 import { createInventory, summarizeInventory, toCsv } from "../scripts/inventory.mjs";
 
 interface Props {
@@ -53,6 +54,9 @@ const copy =
       <a href={csvHref} download="mgnumx-inventory-restock-demo.csv" data-inventory-download class="button">
         {copy.cta} <Arrow direction="down"/>
       </a>
+      <p class="mt-3"><a class="underline-link" href={localePath(locale, guideUrl(STOCK))}>
+        {locale === "en" ? "Get the input CSV and Excel formula" : "Descargar el CSV inicial y ver la fórmula de Excel"} <Arrow size={16}/>
+      </a></p>
       <EmailDraft locale={locale} brief="workflow" name={subjects.inventory[locale]}
         action={locale === "en" ? "Discuss this workflow" : "Consultar por este proceso"} />
     </div>

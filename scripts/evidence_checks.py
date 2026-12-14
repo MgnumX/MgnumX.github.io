@@ -22,6 +22,8 @@ ACTIONS = {
     "dj-ai": "/lab/",
 }
 NOTES = {
+    "inventory-reorder-csv": ("retail-kpi-dashboard", "2026-12-14"),
+    "white-label-landing-page-checklist": ("webfactory", "2026-12-14"),
     "salary-guardrails-in-spanish-job-scrapers": ("jobs-es", "2026-10-16"),
     "local-first-pwa-and-resilient-llm-fallback-in-oniro": ("oniro", "2026-11-15"),
     "atomic-cache-invalidation-and-synthetic-testing-in-dj-ai": ("dj-ai", "2026-11-14"),
@@ -126,7 +128,7 @@ def check_evidence(page, route):
         links('main a[href$="/work/dj-ai/"]', ["/work/dj-ai/"])
     elif path.startswith("/writing/") and slug in NOTES:
         project, _ = NOTES[slug]
-        links("[data-case-action]", [ACTIONS[project]])
+        links("[data-case-action]", [AUTOMATION if slug == "inventory-reorder-csv" else ACTIONS[project]])
         links('main a[href*="/work/"]', [f"/work/{project}/"])
     elif path.startswith("/work/") and slug in ACTIONS:
         card = page.locator("[data-case-evidence]")
