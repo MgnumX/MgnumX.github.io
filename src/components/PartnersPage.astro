@@ -1,4 +1,5 @@
 ---
+import { marginPath } from "../data/margin";
 import { guideUrl, HANDOFF } from "../data/guides";
 import HandoffExample from "./HandoffExample.astro";
 import Arrow from "./Arrow.astro";
@@ -105,6 +106,9 @@ const jsonLd = [
         </h2>
         <p class="text-[var(--text-secondary)]">{t.pricing.lead}</p>
         <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{t.pricing.note}</p>
+        <a class="underline-link" href={localePath(locale, marginPath)}>
+          {en ? "Calculate your white-label margin" : "Calcular tu margen de marca blanca"} <Arrow size={16}/>
+        </a>
       </div>
 
       <div class="price-grid">

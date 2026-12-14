@@ -11,6 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from design_checks import check_design
+from margin_checks import check_margin
 from offer_checks import check_journeys, check_links
 from evidence_checks import check_discovery, check_evidence, check_navigation, check_sizes, expected_links
 
@@ -55,6 +56,8 @@ ROUTES = [
     "/es/writing/atomic-cache-invalidation-and-synthetic-testing-in-dj-ai/",
     "/es/contact/",
     "/es/partners/",
+    "/tools/agency-margin/",
+    "/es/tools/agency-margin/",
     "/services/",
     "/es/services/",
     "/work/webfactory/",
@@ -521,6 +524,7 @@ def main():
             if before == after:
                 failures.append("Theme toggle did not change html.dark")
 
+            check_margin(browser, BASE_URL)
             browser.close()
         axe = subprocess.run([sys.executable, str(ROOT / "scripts/axe_audit.py"), BASE_URL])
         if axe.returncode:

@@ -100,6 +100,25 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(obj["datePublished"], page.text)
                         self.assertIn(obj["dateModified"], page.text)
 
+    def test_margin_discovery_and_script_isolation(self):
+        tools = {"/tools/agency-margin/", "/es/tools/agency-margin/"}
+        for path, page in self.pages.items():
+            source = (DIST / path.lstrip("/") / "index.html").read_text()
+            self.assertEqual("MarginPage.astro_" in source or "save-estimate" in source, path in tools)
+        for prefix in ("", "/es"):
+            path = prefix + "/tools/agency-margin/"
+            for referrer in ("/partners/", "/writing/white-label-landing-page-checklist/"):
+                self.assertIn(path, self.pages[prefix + referrer].links)
+            page = self.pages[path]
+            nodes = {n["@type"]: n for n in page.graph}
+            tool = nodes["WebApplication"]
+            self.assertEqual(tool["url"], SITE_URL + path)
+            self.assertTrue(tool["isAccessibleForFree"])
+            self.assertEqual(tool["author"]["@id"], PERSON_ID)
+            self.assertEqual(nodes["WebPage"]["mainEntity"]["@id"], tool["@id"])
+            for plan in ("landing", "website", "automation-pilot"):
+                self.assertIn(prefix + "/partners/#" + plan, page.links)
+
     def test_reproduce_stock_report(self):
         def rows(name):
             with (DIST / "examples" / name).open(newline="") as file:

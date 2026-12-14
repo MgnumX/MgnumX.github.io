@@ -1,6 +1,6 @@
 # Search and citation checks
 
-The site serves 21 pairs of English and Spanish pages. The two practical guides pair a buyer question with a reproducible example, a primary source and an offer. Prices come from the same data as the public cards. The briefs, CSVs and articles are available without an account. No request data, search terms or analytics identifiers are saved by the guides.
+The site serves 22 pairs of English and Spanish pages. The two practical guides pair a buyer question with a reproducible example, a primary source and an offer. Prices come from the same data as the public cards. The briefs, CSVs and articles are available without an account. No request data, search terms or analytics identifiers are saved by the guides.
 
 ## Discovery
 
@@ -24,6 +24,7 @@ Review the following pairs after recrawl. Compare equivalent date ranges. Keep p
 | What does a Python automation pilot cost? | `/services/` | One input, one result and acceptance example | Describe a workflow |
 | How can I build an Excel reorder list? | `/writing/inventory-reorder-csv/` | Source CSV, spreadsheet formula and expected output | Review the automation scope |
 | What should my agency supply before a white-label build? | `/writing/white-label-landing-page-checklist/` | Brief, QA report and review criteria | Check the landing package |
+| What should we charge to keep our target margin? | `/tools/agency-margin/` | Local worksheet, cost breakdown, minimum resale price and example | Review the service scope or prepare a private brief |
 | Who handles delivery and revisions? | `/partners/` | Direct terms and handoff example | Submit a brief by email |
 
 Use the same paths under `/es/` for Spanish. Record impressions, clicks and the presence of relevant queries by page. Separately record the exact cited URL, date and product for an observed AI answer. If Bing Webmaster Tools is available, review AI Performance citations and grounding queries. Keep missing information marked unknown. An impression, a citation and a qualified enquiry are different events. Avoid claim inflation from small samples or anecdotal prompts.

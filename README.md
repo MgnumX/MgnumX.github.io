@@ -16,7 +16,7 @@ npm run dev      # http://localhost:4321
 ## Build & Verify
 
 ```bash
-npm run build    # astro check + inventory and SVG tests + astro build -> dist/
+npm run build    # astro check + margin, inventory and SVG tests + astro build -> dist/
 python3 -m pip install playwright==1.62.0 PyYAML==6.0.3
 python3 -m playwright install chromium
 python3 -m unittest discover -s scripts
@@ -24,7 +24,7 @@ python3 scripts/ci_verify.py
 npm audit --json
 ```
 
-`ci_verify.py` starts its own Astro preview server on port 4321. It checks 42 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, gallery controls, portfolio filters, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
+`ci_verify.py` starts its own Astro preview server on port 4321. It checks 44 routes, SEO, JSON-LD, fragment targets, email templates, keyboard paths, gallery controls, portfolio filters, no-JS downloads, mobile text bounds, storage and axe. It never sends email. See `.astro/axe-results.json` for incomplete rules requiring review. To run axe separately against a running local preview, use `python3 scripts/axe_audit.py http://127.0.0.1:4321`.
 
 See [search and discovery](docs/search.md), [the visual design guide](docs/visual-design.md), [the offer review](docs/phase-1.md) and [the evidence and discovery review](docs/phase-2.md) for dependency findings, browser coverage and release conditions. CI runs the full dependency audit with a failure threshold of high. Recheck the scoped SVGO override at the next dependency update.
 
@@ -41,6 +41,7 @@ See [search and discovery](docs/search.md), [the visual design guide](docs/visua
 - `src/data/partners.ts` — five white-label offers with stable IDs consumed by the JSON-LD.
 - `src/data/contact.ts` — short brief questions and the pre-filled email helper.
 - `src/data/i18n.ts` — EN/ES UI dictionary and route-pair switcher.
+- `src/scripts/margin.ts` — agency contribution, margin, markup and target price using integer cents. The [calculator](https://mgnumx.github.io/tools/agency-margin/) reads public prices by offer ID. Calculations run in the current tab and downloads use a local text file. The prebuilt briefs contain only the selected service and its questions.
 - `src/scripts/inventory.mjs` — deterministic synthetic inventory logic used by the home demo and its tests.
 
 ## Offline enquiry review
