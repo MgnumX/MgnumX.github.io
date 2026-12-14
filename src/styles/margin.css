@@ -1,0 +1,125 @@
+/* Agency worksheet. The dark ink panel keeps its palette in both themes. */
+.margin-tool { max-width: 69rem; padding-block: clamp(2rem, 3vw, 3rem) 4rem; }
+.margin-heading, .margin-head, .margin-rate, .margin-ledger dl div, .margin-input {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.margin-heading { margin-bottom: 2rem; position: relative; }
+.margin-heading img { width: clamp(8rem, 16vw, 12.5rem); margin-block: -2.5rem; flex: none; }
+.margin-heading h1 {
+  font: 735 clamp(3rem, 5.7vw, 5.15rem)/1 var(--display);
+  letter-spacing: -.065em; margin: .7rem 0; text-wrap: balance;
+}
+.margin-heading em { font: italic 500 1.06em/.95 var(--serif); color: var(--editorial); letter-spacing: -.055em; }
+.margin-heading .opening { max-width: 74ch; font-size: 1.04rem; }
+.margin-sheet, .margin-scope:not([hidden]), .margin-method {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(2rem,5vw,5.25rem);
+}
+.margin-sheet { border-top: 1px solid var(--rule); padding-block: 2rem; }
+.margin-tool :is(fieldset, .margin-fields > div, .margin-scope > div) { min-width: 0; }
+.margin-tool h2:not(.tiny-label) { font: 700 1.7rem/1.12 var(--display); letter-spacing: -.04em; }
+.margin-tool button:enabled, .margin-presets label:has(:enabled) { cursor: pointer; }
+#restore { text-decoration: underline; text-underline-offset: .25em; font-size: .88rem; min-height: 44px; font-weight: 530; }
+#restore:hover { color: var(--accent); }
+.margin-presets { display: flex; gap: .3rem; margin-top: .9rem; }
+.margin-presets label { flex: 1 1 auto; text-align: center; position: relative; }
+.margin-presets input { position: absolute; opacity: 0; inset: 0; cursor: inherit; width: 100%; }
+.margin-presets span {
+  display: grid; align-items: center; border: 1px solid var(--border-strong); border-radius: 2rem;
+  font-size: .93rem; font-weight: 600; padding: .4rem .6rem; min-height: 44px;
+}
+.margin-presets input:checked + span { background: var(--text-primary); color: var(--bg-canvas); border-color: var(--text-primary); }
+.margin-presets input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.margin-presets label:hover span { border-color: var(--text-primary); }
+.margin-rate { font: 500 .84rem var(--mono); justify-content: start; gap: .45rem; flex-wrap: wrap; }
+.margin-rate a { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; color: var(--accent); min-height: 44px; }
+.margin-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .95rem 1.25rem; margin-top: .55rem; }
+.margin-fields label { display: block; font-size: .9rem; margin-bottom: .3rem; font-weight: 550; }
+.margin-input { position: relative; }
+.margin-input input {
+  width: 100%; background: var(--bg-surface); padding: .5rem 3rem .5rem .9rem;
+  font: 600 1.18rem/1.4 var(--mono); letter-spacing: -.04em;
+  border: 1px solid var(--text-muted); border-radius: .35rem; min-height: 48px;
+}
+.margin-input input[aria-invalid=true] { border-color: var(--accent); }
+.margin-input span { position: absolute; right: .9rem; font: 500 .8rem var(--mono); color: var(--text-muted); pointer-events: none; }
+.margin-hint, .margin-error { font-size: .84rem; line-height: 1.55; }
+.margin-hint { margin-top: 1.25rem; color: var(--text-muted); }
+.margin-error { color: var(--accent); margin-top: .25rem; }
+.margin-ledger {
+  align-self: start; padding: clamp(1.45rem, 3vw, 2.4rem); color: #faf8f0; background: #20221d;
+  border: 1px solid #414339; border-radius: .6rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+#announcement { white-space: normal; overflow-wrap: anywhere; }
+.margin-ledger .tiny-label { color: #f7f4e6; }
+.margin-ledger [data-out=margin] {
+  display: block; font: 640 clamp(3.5rem, 6vw, 5.5rem)/1.12 var(--display);
+  letter-spacing: -.055em; margin: .35rem 0 .75rem;
+}
+.margin-ledger [data-out=margin][data-long] { font-size: clamp(1.75rem, 3vw, 2.6rem); }
+.margin-split { height: .65rem; background: repeating-linear-gradient(120deg,#696a60 0 2px,#35372e 2px 5px); }
+.margin-split div { height: 100%; background: #ff6a38; }
+.margin-ledger dl { margin-block: .6rem; }
+.margin-ledger dl div { line-height: 1.35; padding: .28rem 0; font-size: .92rem; color: #d7d6ca; flex-wrap: wrap; gap: .2rem 1rem; }
+.margin-ledger dl .margin-total, .margin-ledger dl .margin-floor { color: #faf8f0; font-weight: 620; font-size: 1.05rem; }
+.margin-ledger dd { font: 500 1em var(--mono); letter-spacing: -.035em; }
+.margin-ledger .margin-total dd { color: #ff875e; }
+.margin-ledger dl .margin-floor { border-top: 1px solid #626357; padding-top: .9rem; margin-top: .7rem; }
+.margin-ledger p:not(.sr-only) { font-size: .9rem; margin-top: .6rem; line-height: 1.5; }
+.margin-ledger :is(#base-warning,#edit-warning) { color: #ffba9c; }
+#save-estimate {
+  display: inline-flex; gap: .55rem; align-items: center; color: #faf8f0;
+  min-height: 44px; font-size: .9rem; font-weight: 550; margin-top: .9rem; text-decoration: underline; text-underline-offset: .32rem;
+}
+#save-estimate:focus-visible { outline-color: #ff875e; }
+#save-estimate:hover { color: #ffba9c; }
+#save-estimate:disabled, #restore:disabled { visibility: hidden; }
+.margin-scope, .margin-method { padding-block: 2.4rem; border-top: 1px solid var(--rule); }
+.margin-scope h2, .margin-method .eyebrow + h2 { margin-top: .65rem; }
+.margin-scope p, .margin-method p:not(.eyebrow) { color: var(--text-secondary); font-size: .95rem; }
+.margin-scope p:not(.tiny-label), .margin-method p:not(.eyebrow) { margin-block: .6rem; }
+.margin-method ul { font: .86rem/1.65 var(--mono); background: var(--bg-subtle); padding: 1rem; }
+.margin-method li + li { margin-top: .55rem; }
+.margin-fallback { font-weight: 600; margin-block: 1rem; }
+.margin-shortcut { display: none; }
+@media (width < 56rem) {
+  .margin-shortcut {
+    display: flex; align-items: center; gap: .6rem; justify-content: space-between;
+    padding: .6rem .85rem; min-height: 48px; background: #20221d; color: #faf8f0;
+    border-radius: .35rem; margin-bottom: .65rem; font-size: .85rem; line-height: 1.4;
+    border: 1px solid #64665a; overflow-wrap: anywhere;
+  }
+  .margin-shortcut b { font: 600 .92rem var(--mono); letter-spacing: -.04em; color: #ff986f; }
+  .margin-shortcut .arrow { margin-left: auto; }
+
+  .margin-sheet, .margin-scope:not([hidden]), .margin-method { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .margin-tool { max-width: 38rem; }
+  .margin-heading img { width: 24%; position: absolute; right: 0; top: 2.05rem; margin: 0; }
+  .margin-heading h1 { max-width: 75%; }
+  .margin-heading h1 { font-size: clamp(2.1rem, 10vw, 3.8rem); }
+  .margin-heading .opening { font-size: 1rem; }
+  .margin-heading { margin-bottom: 1rem; }
+  .margin-sheet { padding-block: 1rem 1.75rem; }
+}
+@media (width < 29rem) {
+  .margin-fields { gap: .75rem; margin-top: .2rem; }
+  .margin-fields label { font-size: .82rem; line-height: 1.3; }
+  .margin-input input { padding-inline: .6rem 2.35rem; font-size: 1rem; }
+  .margin-input span { right: .55rem; font-size: .72rem; }
+  .margin-presets span { font-size: .8rem; padding-inline: .23rem; }
+  .margin-presets { margin-top: .45rem; }
+  .margin-rate { font-size: .75rem; }
+  .margin-tool h2:not(.tiny-label) { font-size: 1.38rem; }
+  #restore { font-size: .78rem; }
+  .margin-hint { margin-top: .8rem; font-size: .8rem; }
+  .margin-heading .eyebrow { font-size: .67rem; }
+  .margin-ledger { padding: 1.35rem 1.1rem; }
+}
+@media (width < 23rem) {
+  .margin-presets span { font-size: .76rem; }
+  .margin-rate { gap: .25rem; }
+  .margin-fields label { min-height: 2.15rem; }
+  .margin-shortcut b { font-size: .81rem; }
+}
+@media (forced-colors: active) {
+  .margin-presets input:checked + span { outline: 3px solid Highlight; }
+}

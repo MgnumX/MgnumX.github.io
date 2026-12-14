@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Arrow from "./Arrow.astro";
+import EmailDraft from "./EmailDraft.astro";
+import { localePath, type Locale } from "../data/i18n";
+import { example, marginMeta, marginPath, presets } from "../data/margin";
+import { OFFERS, pilotScope, rateLabel } from "../data/offers";
+import { PARTNERS_COPY } from "../data/partners";
+import { HANDOFF, guideUrl } from "../data/guides";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
+import { calculate, fields, formatters, limits, summary } from "../scripts/margin";
+import "../styles/margin.css";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === "en";
+const meta = marginMeta[locale];
+const { money, percent } = formatters(locale);
+const url = absoluteUrl(localePath(locale, marginPath));
+const agency = localePath(locale, "/partners/");
+const app = {
+  "@type": "WebApplication", "@id": `${url}#calculator`,
+  name: meta.name, description: meta.description, url, inLanguage: locale,
+  applicationCategory: "BusinessApplication", operatingSystem: "Any",
+  author: { "@id": PERSON_ID }, isAccessibleForFree: true,
+};
+const jsonLd = [
+  { "@type": "WebPage", "@id": `${url}#webpage`, name: meta.title, url,
+    description: meta.description, inLanguage: locale, isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": app["@id"] } },
+  app,
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: en ? "Agencies" : "Agencias", url: absoluteUrl(agency) },
+    { name: meta.name, url },
+  ]),
+];
+
+const labels = {
+  price: en ? "Client price" : "Precio al cliente",
+  vendor: en ? "Provider cost" : "Coste del proveedor",
+  hours: en ? "Agency hours" : "Horas de agencia",
+  hourly: en ? "Cost per hour" : "Coste por hora",
+  extra: en ? "Other direct costs" : "Otros costes directos",
+  target: en ? "Target margin" : "Margen objetivo",
+};
+const base = calculate(example);
+if (!base.ok) throw new Error("Invalid agency example");
+const initial = summary(base, locale);
+const divisor = new Intl.NumberFormat(en ? "en-US" : "es-ES", { maximumFractionDigits: 4 }).format((10000 - base.target) / 10000);
+const plans = PARTNERS_COPY[locale].pricing.plans;
+const outputRows = {
+  timeCost: en ? "Agency time" : "Tiempo de agencia",
+  cost: en ? "Total direct cost" : "Coste directo total",
+  markup: en ? "Markup on cost" : "Recargo sobre coste",
+  minimum: initial.goal,
+} as const;
+const keys = Object.keys(outputRows) as Array<keyof typeof outputRows>;
+---
+
+<BaseLayout locale={locale} title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <div class="container-page margin-tool">
+    <div class="margin-heading">
+      <div>
+        <p class="eyebrow">{en ? "White-label · Free agency tool" : "Marca blanca · Herramienta gratuita"}</p>
+        <h1>{en ? "Agency margin" : "Calculadora de"} <em>{en ? "calculator." : "margen."}</em></h1>
+        <p class="opening">{en ? "See what’s left after delivery and what to charge to hit your target." :
+          "Calcula cuánto te queda por proyecto y qué precio necesitas para lograr tu margen."}</p>
+      </div>
+      <img src="/art/puma.webp" width="432" height="432" alt="" class="engraving" />
+    </div>
+
+    <noscript><p class="margin-fallback">{en ? "Here’s a worked example. Enable JavaScript to edit it or download your estimate." :
+      "Este es un ejemplo resuelto. Activa JavaScript para editarlo o descargar tu cálculo."}</p></noscript>
+
+    <div id="calculator" class="margin-sheet">
+      <fieldset disabled id="scenario">
+        <legend class="sr-only">{en ? "Project assumptions in USD" : "Supuestos del proyecto en dólares"}</legend>
+        <a class="margin-shortcut" href="#results">
+          <span>{en ? "Margin" : "Margen"}</span>
+          <b id="quick-result">{initial.margin} · {initial.contribution}</b>
+          <Arrow direction="down" size={17}/>
+        </a>
+        <div class="margin-head">
+          <h2>{en ? "Your project" : "Tu proyecto"}</h2>
+          <button type="button" id="restore">{en ? "Reset example" : "Restaurar ejemplo"}</button>
+        </div>
+
+        <fieldset class="margin-presets">
+          <legend class="sr-only">{en ? "White-label service" : "Servicio de marca blanca"}</legend>
+          {presets.map(id => (
+            <label>
+              <input type="radio" name="package" value={id} checked={id === "landing"}
+                data-rate={OFFERS[id].rate.amount} data-kind={OFFERS[id].rate.kind} />
+              <span>{meta.plans[id]}</span>
+            </label>
+          ))}
+        </fieldset>
+        {presets.map(id => (
+          <p class="margin-rate" data-rate-for={id} hidden={id !== "landing"}>
+            MgnumX · <strong>{rateLabel(id, locale)}</strong>
+            <a href={agency + "#" + id}>{en ? "Check scope" : "Ver alcance"} <Arrow size={15}/></a>
+          </p>
+        ))}
+
+        <div class="margin-fields">
+          {fields.map(key => (
+            <div>
+              <label for={key}>{labels[key]}</label>
+              <div class="margin-input">
+                <input id={key} type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                  aria-describedby={`unit-${key} hint err-${key}`} value={example[key]} />
+                <span id={`unit-${key}`}>{key === "hours" ? "h" : key === "target" ? "%" : "USD"}</span>
+              </div>
+              <p hidden class="margin-error" id={`err-${key}`}>
+                {en ? "Enter" : "Introduce"} {key === "price" ? (en ? "0.01" : "0,01") : "0"} – {String(limits[key] / 100).replace(".", en ? "." : ",")}.
+              </p>
+            </div>
+          ))}
+        </div>
+        <p class="margin-hint" id="hint">{en ? "Use up to two decimals, without thousands separators. Calculations run in your browser." :
+          "Usa hasta dos decimales, sin separar miles. El cálculo se hace en tu navegador."}</p>
+      </fieldset>
+
+      <section id="results" tabindex="-1" class="margin-ledger" aria-labelledby="result-title">
+        <h2 class="tiny-label" id="result-title">{en ? "Project margin" : "Margen del proyecto"}</h2>
+        <div id="valid-result">
+          <strong data-out="margin">{initial.margin}</strong>
+          <div class="margin-split" aria-hidden="true"><div style={{width: initial.share}}></div></div>
+          <dl>
+            <div class="margin-total">
+              <dt data-out="balance">{initial.balance}</dt>
+              <dd data-out="contribution">{initial.contribution}</dd>
+            </div>
+            {keys.map(key => (
+              <div class:list={{ "margin-floor": key === "minimum" }}>
+                <dt data-out={key === "minimum" ? "goal" : undefined}>{outputRows[key]}</dt>
+                <dd data-out={key}>{initial[key]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p data-out="status">{initial.status}</p>
+          <p id="base-warning" hidden>{en ? "This starting rate gives the highest margin for these assumptions. Confirm the scope and update the cost with your quote." :
+            "Con la tarifa mínima ves el margen máximo para estos supuestos. Confirma el alcance y actualiza el coste con tu cotización."}</p>
+          <p id="edit-warning" hidden>{en ? "Custom cost for comparison. The published rate still applies to the listed scope." :
+            "Coste personalizado para comparar. La tarifa publicada sigue vigente para el alcance indicado."}</p>
+        </div>
+        <p id="input-warning" hidden>{en ? "Check the marked values to see your estimate." : "Revisa los valores marcados para ver el cálculo."}</p>
+        <p id="zero-warning" hidden>{en ? "Total direct cost must be above zero. Add a provider cost, other costs or paid hours." :
+          "El coste directo total debe ser positivo. Añade un coste de proveedor, otros costes u horas remuneradas."}</p>
+        <button id="save-estimate" type="button" disabled>
+          <Arrow direction="down" size={17}/>{en ? "Download estimate (.txt)" : "Descargar cálculo (.txt)"}
+        </button>
+        <p class="sr-only" role="status" aria-atomic="true" id="announcement"></p>
+      </section>
+    </div>
+
+    {presets.map(id => (
+      <section class="margin-scope" hidden={id !== "landing"} data-plan={id}>
+        <div>
+          <p class="tiny-label">{en ? "White-label delivery" : "Entrega de marca blanca"}</p>
+          <h2>{plans[id].name} · {rateLabel(id, locale)}</h2>
+          <p>{plans[id].forWho} {id === "landing" && plans[id].includes[0]}</p>
+          <p>{id === "automation-pilot" ? pilotScope[locale] : plans[id].includes.at(-1)}</p>
+          <a href={agency + "#" + id} class="underline-link">{en ? "Full scope and terms" : "Alcance y condiciones"} <Arrow size={16}/></a>
+        </div>
+        <div>
+          <p>{en ? "The draft only includes the service and five questions. Your numbers stay private." :
+            "El borrador solo incluye el servicio y cinco preguntas. Tus cifras quedan fuera del correo."}</p>
+          <EmailDraft locale={locale} brief={OFFERS[id].brief} name={plans[id].name}
+            action={en ? "Prepare a project brief" : "Preparar el brief"} />
+        </div>
+      </section>
+    ))}
+
+    <section class="margin-method">
+      <div>
+        <p class="eyebrow">{en ? "Worked example" : "Ejemplo resuelto"}</p>
+        <h2>{en ? "What’s left on a " : "¿Cuánto queda de una landing de "}{money(base.price)}{en ? " landing page?" : "?"}</h2>
+        <p>{en
+          ? `Charge ${money(base.price)} before tax. Allow ${money(base.vendor)} for development, ${base.hours / 100} hours at ${money(base.hourly)} for your team and ${money(base.extra)} in other costs. That leaves ${initial.contribution} on ${initial.cost} of costs.`
+          : `Cobras ${money(base.price)} sin impuestos. Reservas ${money(base.vendor)} para desarrollo, ${base.hours / 100} horas a ${money(base.hourly)} para tu equipo y ${money(base.extra)} para otros gastos. Te quedan ${initial.contribution} tras cubrir ${initial.cost} de costes.`}</p>
+        <p>{en
+          ? `For a ${percent(base.target/10000)} margin, divide ${initial.cost} by ${divisor} and round up to ${initial.minimum}. These are sample figures. Include fees and revisions in your costs. Overhead and taxes are excluded.`
+          : `Para un margen del ${percent(base.target/10000)}, divide ${initial.cost} entre ${divisor} y redondea hacia arriba a ${initial.minimum}. Son cifras de ejemplo. Incluye comisiones y revisiones en tus costes. Se excluyen gastos generales e impuestos.`}</p>
+        <a href={localePath(locale, guideUrl(HANDOFF))} class="underline-link">
+          {en ? "Landing page handoff checklist" : "Checklist de entrega de la landing"} <Arrow size={16}/>
+        </a>
+      </div>
+      <div>
+        <h2>{en ? "Margin or markup?" : "¿Margen o recargo?"}</h2>
+        <p>{en ? `Both start with the same contribution. Divide by your price for margin (${initial.margin}) or by your costs for markup (${initial.markup}).` :
+          `Ambos parten de la misma contribución. Si divides entre el precio obtienes el margen (${initial.margin}). Si divides entre los costes obtienes el recargo (${initial.markup}).`}</p>
+        <ul>
+          <li>{en ? "Direct cost = provider + hours × hourly cost + extras" : "Coste directo = proveedor + horas × coste por hora + extras"}</li>
+          <li>{en ? "Contribution = client price − direct cost" : "Contribución = precio al cliente − coste directo"}</li>
+          <li>{en ? "Minimum price = direct cost ÷ (1 − target margin)" : "Precio mínimo = coste directo ÷ (1 − margen objetivo)"}</li>
+        </ul>
+        <p>{en ? "Time cost is rounded to the nearest cent. The minimum price is rounded up to the next cent when needed." :
+          "El coste del tiempo se redondea al centavo más cercano. El precio mínimo se redondea hacia arriba al centavo."}</p>
+      </div>
+    </section>
+  </div>
+  <script>
+    import { initMargin } from "../scripts/margin-ui";
+    initMargin();
+  </script>
+</BaseLayout>

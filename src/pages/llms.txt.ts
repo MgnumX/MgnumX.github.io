@@ -1,3 +1,4 @@
+import { marginPath, marginMeta } from "../data/margin";
 import type { APIRoute } from "astro";
 import { EVIDENCE } from "../data/evidence";
 import { localePath, type Locale } from "../data/i18n";
@@ -25,6 +26,7 @@ function section(locale: Locale) {
     entry(en ? "Services" : "Servicios", "/services/"),
     ...SERVICE_OFFERINGS.map(s => entry(s.title[locale], `/services/#${s.id}`, `${rateLabel(s.id, locale)}. ${s.scope[locale]}`)),
     entry(plans.hero.h1, "/partners/", plans.meta.description),
+    entry(marginMeta[locale].name, marginPath, marginMeta[locale].description),
     entry(en ? "Sample handoff" : "Ejemplo de entrega", "/partners/#handoff"),
     entry(en ? "Inventory demo" : "Demo de inventario", "/#inventory-demo",
       en ? "Synthetic data." : "Datos ficticios."),
