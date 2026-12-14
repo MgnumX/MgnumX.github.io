@@ -1,7 +1,7 @@
 ---
 import BrandMark from "./BrandMark.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
-import { UI_COPY, type Locale } from "../data/i18n";
+import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
 
 interface Props {
   locale: Locale;
@@ -10,7 +10,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = UI_COPY[locale];
 const rssHref = locale === "es" ? "/es/rss.xml" : "/rss.xml";
-const altLocaleHref = locale === "es" ? "/" : "/es/";
+const target = locale === "es" ? "en" : "es";
+const altLocaleHref = alternateLocalePath(Astro.url.pathname, target);
 const altLocaleLabel = locale === "es" ? "English" : "Español";
 const navItems = t.nav.filter((item) => item.key !== "home");
 ---
@@ -59,13 +60,13 @@ const navItems = t.nav.filter((item) => item.key !== "home");
     >
       {
         navItems.map((item) => (
-          <a href={item.href} class="hover:text-[var(--accent)] transition-colors">
+          <a href={item.href} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">
             {item.label}
           </a>
         ))
       }
-      <a href={rssHref} class="hover:text-[var(--accent)] transition-colors">RSS</a>
-      <a href={altLocaleHref} class="hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>
+      <a href={rssHref} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">RSS</a>
+      <a href={altLocaleHref} data-switch-lang hreflang={target} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>
     </nav>
   </div>
 </footer>

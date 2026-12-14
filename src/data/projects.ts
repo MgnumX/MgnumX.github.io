@@ -2,8 +2,10 @@ import type { Locale } from "./i18n";
 
 export type ProjectCategory = "featured" | "analytics" | "lab";
 
+export type CaseSlug = (typeof CASE_STUDY_SLUGS)[number];
+
 export interface FeaturedProject {
-  slug: string;
+  slug: CaseSlug;
   order: string;
   category: "featured";
   diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail";
@@ -12,7 +14,7 @@ export interface FeaturedProject {
   seoDescription: Record<Locale, string>;
   h1Subtitle: Record<Locale, string>;
   applicationCategory: string;
-  publishedAt?: string;
+  publishedAt: string;
   repoUrl?: string;
   demoUrl?: string;
   screenshot?: string;
@@ -53,6 +55,7 @@ export interface CompactProject {
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     slug: "jobs-es",
+    publishedAt: "2026-11-28",
     order: "06",
     category: "featured",
     diagramKey: "jobs-es",
@@ -160,6 +163,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "libreta-barrio-fiado",
+    publishedAt: "2026-11-28",
     order: "01",
     category: "featured",
     diagramKey: "libreta",
@@ -476,10 +480,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "oniro",
+    publishedAt: "2026-11-28",
     order: "04",
     category: "featured",
     diagramKey: "oniro",
-    name: "oniro",
+    name: "Oniro",
     seoTitle: {
       en: "oniro: FastAPI SQLite & Local LLM PWA Case Study | MgnumX",
       es: "oniro: Diario PWA con FastAPI, SQLite y LLM Local | MgnumX",
@@ -685,10 +690,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "dj-ai",
+    publishedAt: "2026-11-28",
     order: "LAB",
     category: "featured",
     diagramKey: "dj-ai",
-    name: "dj-ai",
+    name: "DJ-AI",
     seoTitle: {
       en: "dj-ai: Python BPM & Camelot DJ Set Planner | MgnumX",
       es: "dj-ai: Análisis de Audio BPM y Sets en Python | MgnumX",
@@ -788,6 +794,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     slug: "scraper-empleos",
+    publishedAt: "2026-11-28",
     order: "07",
     category: "featured",
     diagramKey: "scraper-empleos",
@@ -993,7 +1000,7 @@ export const LAB_PROJECTS: CompactProject[] = [
   {
     slug: "dj-ai",
     category: "lab",
-    name: "dj-ai",
+    name: "DJ-AI",
     repoUrl: "https://github.com/MgnumX/dj-ai",
     caseHref: "/work/dj-ai/",
     status: {

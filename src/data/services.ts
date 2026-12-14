@@ -1,3 +1,4 @@
+import type { CaseSlug } from "./projects";
 import { pilotScope, type ServiceId } from "./offers";
 import type { Locale } from "./i18n";
 
@@ -7,7 +8,7 @@ export interface ServiceOffering {
   problem: Record<Locale, string>;
   outcome: Record<Locale, string>;
   scope: Record<Locale, string>;
-  proof: { label: string; slug?: string; url?: string }[];
+  proof: (CaseSlug | "inventory-demo")[];
 }
 
 export const SERVICE_OFFERINGS: ServiceOffering[] = [
@@ -31,8 +32,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     },
     scope: pilotScope,
     proof: [
-      { label: "Libreta (Barrio Fiado)", slug: "libreta-barrio-fiado" },
-      { label: "International Lead Engine", url: "/work/international-lead-engine/" },
+      "inventory-demo",
+      "libreta-barrio-fiado",
+      "international-lead-engine",
     ],
   },
   {
@@ -57,7 +59,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       en: "Provide an anonymized sample, volume and accuracy target. We check the output against reviewed examples. Provider fees are separate.",
       es: "Aportas una muestra anonimizada, volumen y precisión requerida. Validamos la salida con ejemplos revisados. Las tarifas del proveedor van aparte.",
     },
-    proof: [{ label: "oniro", slug: "oniro" }],
+    proof: ["oniro"],
   },
   {
     id: "data-integration",
@@ -82,8 +84,8 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       es: "Defines orígenes, destinos y frecuencia de sincronización. Comparamos un lote de prueba con el origen. Cada conector extra se cotiza aparte.",
     },
     proof: [
-      { label: "Retail KPI Dashboard", slug: "retail-kpi-dashboard" },
-      { label: "jobs-es", slug: "jobs-es" },
+      "retail-kpi-dashboard",
+      "jobs-es",
     ],
   },
 ];

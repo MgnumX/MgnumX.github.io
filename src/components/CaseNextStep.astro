@@ -1,0 +1,29 @@
+---
+import { EVIDENCE, NEXT_STEPS } from "../data/evidence";
+import type { CaseSlug } from "../data/projects";
+import { localePath, type Locale } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+  slug: CaseSlug;
+}
+
+const { locale, slug } = Astro.props;
+const step = NEXT_STEPS[EVIDENCE[slug].action];
+---
+
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm font-semibold text-[var(--accent)]">
+  <a data-case-action href={localePath(locale, step.path)} class="inline-flex items-center min-h-11 hover:underline">
+    {step[locale]} <span aria-hidden="true" class="ml-2">→</span>
+  </a>
+  {slug === "webfactory" && (
+    <a href={localePath(locale, "/partners/#handoff")} class="inline-flex items-center min-h-11 underline">
+      {locale === "en" ? "Inspect a sample handoff" : "Revisar una entrega de ejemplo"}
+    </a>
+  )}
+  {slug === "scraper-empleos" && (
+    <a href={localePath(locale, "/work/jobs-es/")} class="inline-flex items-center min-h-11 underline">
+      {locale === "en" ? "See the next iteration in jobs-es" : "Ver la evolución en jobs-es"}
+    </a>
+  )}
+</div>

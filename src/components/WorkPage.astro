@@ -17,14 +17,11 @@ const { locale } = Astro.props;
 const t = UI_COPY[locale];
 const workProjects = WORK_CASE_STUDY_SLUGS.map(getProjectBySlug);
 
-const title =
-  locale === "en"
-    ? "Automation, AI & Data Case Studies | MgnumX"
-    : "Casos de Estudio: Automatización, IA y Datos | MgnumX";
+const title = locale === "en" ? "Automation, AI & Data Case Studies | MgnumX" : "Casos de automatización, IA y datos | MgnumX";
 const description =
   locale === "en"
-    ? "Commercial automation cases first, then technical evidence: offline PWAs, a verified lead pipeline, applied LLM fallback, and synthetic BI demos."
-    : "Primero automatización comercial, después evidencia técnica: PWAs offline, pipeline de prospección verificado, respaldo LLM local y demos BI sintéticas.";
+    ? `Explore personal software projects with dated evidence, from an offline credit ledger to a retail dashboard. Review inputs, outputs and limits.`
+    : `Explora proyectos propios con pruebas fechadas, desde una libreta de fiados sin conexión hasta un panel de ventas. Revisa resultados y límites.`;
 
 const pageUrl = absoluteUrl(Astro.url.pathname);
 const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos");
@@ -63,7 +60,7 @@ const jsonLd = [
           {locale === "en" ? "Selected Work" : "Trabajo seleccionado"}
         </h1>
         <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
-          {locale === "en" ? "COMMERCIAL CASES · TECHNICAL EVIDENCE · EXPERIMENTS" : "CASOS COMERCIALES · EVIDENCIA TÉCNICA · EXPERIMENTOS"}
+          {locale === "en" ? "PERSONAL PROJECTS · TECHNICAL EVIDENCE · EXPERIMENTS" : "PROYECTOS PROPIOS · EVIDENCIA TÉCNICA · EXPERIMENTOS"}
         </p>
         <p class="text-[var(--text-secondary)] text-base">
           {
@@ -74,16 +71,16 @@ const jsonLd = [
         </p>
 
         <div class="flex flex-wrap gap-2 pt-3" role="group" aria-label={locale === "en" ? "Filter projects" : "Filtrar proyectos"}>
-          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-semibold bg-[var(--text-primary)] text-[var(--bg-canvas)] cursor-pointer">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn min-h-11 px-3.5 py-1.5 rounded border hairline text-xs font-mono font-semibold bg-[var(--text-primary)] text-[var(--bg-canvas)] cursor-pointer">
             {t.workFilters.all}
           </button>
-          <button type="button" data-filter="featured" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+          <button type="button" data-filter="featured" aria-pressed="false" class="filter-btn min-h-11 px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
             {t.workFilters.featured}
           </button>
-          <button type="button" data-filter="analytics" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+          <button type="button" data-filter="analytics" aria-pressed="false" class="filter-btn min-h-11 px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
             {t.workFilters.analytics}
           </button>
-          <button type="button" data-filter="lab" aria-pressed="false" class="filter-btn px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
+          <button type="button" data-filter="lab" aria-pressed="false" class="filter-btn min-h-11 px-3.5 py-1.5 rounded border hairline text-xs font-mono font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer">
             {t.workFilters.lab}
           </button>
         </div>
@@ -181,11 +178,11 @@ const jsonLd = [
                     <p class="text-sm text-[var(--text-secondary)]">{item.summary[locale]}</p>
                   </div>
                 </div>
-                <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t hairline text-xs font-mono">
+                <div class="px-5 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2 gap-2 border-t hairline text-xs font-mono">
                   <span class="text-[var(--text-muted)]">{item.evidence[locale]}</span>
                   <div class="flex gap-3 shrink-0">
                     {item.demoUrl && (
-                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                         Demo ↗
                       </a>
                     )}
@@ -233,21 +230,21 @@ const jsonLd = [
                     <p class="text-sm text-[var(--text-secondary)]">{lab.summary[locale]}</p>
                   </div>
                 </div>
-                <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t hairline text-xs font-mono">
+                <div class="px-5 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2 border-t hairline text-xs font-mono">
                   <span class="text-[var(--text-muted)]">{lab.stack.join(" · ")}</span>
-                  <div class="flex flex-wrap gap-3 shrink-0">
+                  <div class="flex max-w-full flex-wrap gap-x-3">
                     {lab.caseHref && (
-                      <a href={localePath(locale, lab.caseHref)} class="text-[var(--accent)] hover:underline">
+                      <a href={localePath(locale, lab.caseHref)} class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                         {t.readCaseStudy} →
                       </a>
                     )}
                     {lab.demoUrl && (
-                      <a href={lab.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      <a href={lab.demoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                         Demo ↗
                       </a>
                     )}
                     {lab.repoUrl && (
-                      <a href={lab.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      <a href={lab.repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-[var(--accent)] hover:underline">
                         {t.viewRepo} ↗
                       </a>
                     )}

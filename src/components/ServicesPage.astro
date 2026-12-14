@@ -14,14 +14,11 @@ interface Props {
 const { locale } = Astro.props;
 const pilotPrice = rateLabel("business-automation", locale);
 
-const title =
-  locale === "en"
-    ? "Automation, AI & Data Services | MgnumX"
-    : "Servicios de Automatización, IA y Datos | MgnumX";
+const title = locale === "en" ? "Workflow Automation, API and AI Services · MgnumX" : "Automatización, integración de API e IA · MgnumX";
 const description =
   locale === "en"
-    ? `Business process automation ${pilotPrice}, applied AI integration with human review, and data and system integration. Custom quotes for integrations.`
-    : `Automatización de procesos ${pilotPrice}. Integración de IA aplicada con revisión humana y conexión de datos y sistemas. Cotización según alcance.`;
+    ? `Scope a single automation ${pilotPrice}. Compare report automation, API integration and AI with human review, with technical examples for each.`
+    : `Define un piloto ${pilotPrice} para un proceso. Compara automatización de reportes, integración de API e IA con revisión humana y ejemplos técnicos.`;
 
 const pageUrl = absoluteUrl(Astro.url.pathname);
 

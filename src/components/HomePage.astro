@@ -26,14 +26,11 @@ const t = UI_COPY[locale];
 const pilotPrice = rateLabel("business-automation", locale);
 const draft = buildContactMailto(locale, "workflow", subjects.workflow[locale]);
 
-const title =
-  locale === "en"
-    ? "Business Automation & Applied AI | MgnumX"
-    : "Automatización e IA Aplicada para Negocios | MgnumX";
+const title = locale === "en" ? "Business Process Automation in Python · MgnumX" : "Automatización de procesos con Python · MgnumX";
 const description =
   locale === "en"
-    ? "Automation systems, applied AI integrations and data workflows for businesses that want less repetitive work without replacing their existing software."
-    : "Sistemas de automatización, integraciones de IA y flujos de datos para empresas que quieren menos trabajo repetitivo sin reemplazar el software que ya usan.";
+    ? `I automate recurring reports and inventory tasks using your existing tools. Try a working example or describe one process. Pilots ${pilotPrice}.`
+    : `Automatizo reportes e inventarios con las herramientas que ya usas. Prueba la demo o describe tu proceso. Pilotos ${pilotPrice}.`;
 
 const pageUrl = absoluteUrl(Astro.url.pathname);
 const jsonLd = [
@@ -49,7 +46,7 @@ const jsonLd = [
   },
   {
     "@type": "ItemList",
-    name: locale === "en" ? "Commercial case studies" : "Casos comerciales",
+    name: locale === "en" ? "Selected personal projects" : "Proyectos propios seleccionados",
     itemListElement: HOME_FEATURED_SLUGS.map((slug, index) => {
       const project = getProjectBySlug(slug);
       return {
@@ -69,16 +66,16 @@ const technicalEvidence = TECHNICAL_EVIDENCE_SLUGS.map(getProjectBySlug);
 const proofStats =
   locale === "en"
     ? [
-        { count: "65", suffix: "", label: "Tests passed in the original five case studies" },
-        { count: "48", suffix: "", label: "Offline tests in the Lead Engine pipeline" },
-        { count: "9", suffix: "", label: "Spanish job sources normalized to €/h" },
+        { count: "65", suffix: "", label: "Checks passed across five projects in November 2026" },
+        { count: "48", suffix: "", label: "Lead Engine offline tests in December 2026" },
+        { count: "9", suffix: "", label: "Sources registered in the jobs-es test version" },
         { count: "0", suffix: "", label: "Third-party analytics or trackers" },
       ]
     : [
-        { count: "65", suffix: "", label: "Tests aprobados en los cinco casos originales" },
-        { count: "48", suffix: "", label: "Tests offline del pipeline Lead Engine" },
-        { count: "9", suffix: "", label: "Portales de España normalizados a €/h" },
-        { count: "0", suffix: "", label: "Rastreadores externos o cookies" },
+        { count: "65", suffix: "", label: "Comprobaciones superadas en cinco proyectos en noviembre de 2026" },
+        { count: "48", suffix: "", label: "Pruebas sin conexión de Lead Engine en diciembre de 2026" },
+        { count: "9", suffix: "", label: "Fuentes registradas en la versión probada de jobs-es" },
+        { count: "0", suffix: "", label: "Rastreadores o servicios externos de analítica" },
       ];
 ---
 
@@ -454,8 +451,8 @@ const proofStats =
         <p class="text-sm text-[var(--text-secondary)]">
           {
             locale === "en"
-              ? "Pipelines and test suites behind the work. Same standard of evidence, less commercial framing."
-              : "Pipelines y suites de prueba detrás del trabajo. El mismo estándar de evidencia, con menos encuadre comercial."
+              ? "See how I compare salary ranges, normalize job titles and test new data sources."
+              : "Así comparo salarios, normalizo puestos y pruebo nuevas fuentes de datos."
           }
         </p>
       </div>

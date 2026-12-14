@@ -11,6 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from offer_checks import check_journeys, check_links
+from evidence_checks import check_discovery, check_evidence, check_navigation, check_sizes, expected_links
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "http://127.0.0.1:4321"
@@ -104,6 +105,8 @@ def main():
     try:
         wait_server()
         failures.extend(check_links(ROOT / "dist"))
+        failures.extend(check_discovery(ROOT / "dist", SITE_URL, ROUTES))
+        failures.extend(check_sizes(ROOT / "dist"))
 
         # 1. Verify 404 handling & dist/404.html SEO hygiene
         try:
@@ -147,16 +150,14 @@ def main():
                 found_urls.add(loc)
                 if "404" in loc:
                     failures.append(f"Sitemap must not contain 404 URL: {loc}")
-                lastmod = url_el.findtext("sm:lastmod", default="", namespaces=ns)
-                if not lastmod:
-                    failures.append(f"Sitemap <url> missing <lastmod>: {loc}")
-                alt_langs = {
-                    link.attrib.get("hreflang")
-                    for link in url_el.findall("xhtml:link", ns)
-                }
-                for req_lang in ("en", "es", "x-default"):
-                    if req_lang not in alt_langs:
-                        failures.append(f"Sitemap <url> {loc} missing xhtml:link hreflang='{req_lang}'")
+                if url_el.find("sm:lastmod", ns) is not None:
+                    failures.append(f"{loc} needs a documented per-page date before adding lastmod")
+                nodes = url_el.findall("xhtml:link", ns)
+                links = {link.get("hreflang"): link.get("href") for link in nodes if link.get("rel") == "alternate"}
+                if len(nodes) != 3 or links != expected_links(SITE_URL, loc.removeprefix(SITE_URL)):
+                    failures.append(f"Sitemap alternate mismatch {loc}: {links}")
+            if len(url_elems) != len(found_urls):
+                failures.append("Sitemap contains duplicate locations")
             if found_urls != expected_urls:
                 missing = sorted(expected_urls - found_urls)
                 extra = sorted(found_urls - expected_urls)
@@ -220,6 +221,10 @@ def main():
                         contentLanguage: metaContent('meta[http-equiv="content-language"]'),
                         canonical: linkHref('link[rel="canonical"]'),
                         hreflangs,
+                        alternateCount: document.querySelectorAll('link[rel="alternate"][hreflang]').length,
+                        canonicalCount: document.querySelectorAll('link[rel="canonical"]').length,
+                        languageSwitch: linkHref('header [data-switch-lang]'),
+                        footerSwitch: linkHref('body > footer [data-switch-lang]'),
                         og: {
                             site_name: metaContent('meta[property="og:site_name"]'),
                             title: metaContent('meta[property="og:title"]'),
@@ -263,15 +268,14 @@ def main():
                 if checks["canonical"] != expected_canonical:
                     failures.append(f"{route} canonical={checks['canonical']!r} expected={expected_canonical!r}")
 
-                expected_en_path = route[3:] if route.startswith("/es/") else route
-                expected_es_path = "/es/" if expected_en_path == "/" else f"/es{expected_en_path}"
-                hl = checks["hreflangs"]
-                if (
-                    hl.get("en") != f"{SITE_URL}{expected_en_path}"
-                    or hl.get("es") != f"{SITE_URL}{expected_es_path}"
-                    or hl.get("x-default") != hl.get("en")
-                ):
-                    failures.append(f"{route} hreflang mismatch: {hl}")
+                equivalents = expected_links(SITE_URL, route)
+                if (checks["canonicalCount"] != 1 or checks["alternateCount"] != 3
+                        or checks["hreflangs"] != equivalents):
+                    failures.append(f"{route} canonical or hreflang mismatch: {checks['hreflangs']}")
+                target = "en" if route.startswith("/es/") else "es"
+                if any(SITE_URL + checks[key] != equivalents[target] for key in ("languageSwitch", "footerSwitch")):
+                    failures.append(f"{route} wrong language destination: {checks['languageSwitch']}")
+                failures.extend(check_evidence(page, route))
 
                 if checks["contentLanguage"] != checks["lang"]:
                     failures.append(f"{route} content-language={checks['contentLanguage']!r} != html lang={checks['lang']!r}")
@@ -412,18 +416,6 @@ def main():
                 except Exception as exc:
                     failures.append(f"{route} work order gate error: {exc}")
 
-            # New case-study pages must use their actual publication date in RSS
-            for endpoint in ("/rss.xml", "/es/rss.xml"):
-                xml = urllib.request.urlopen(f"{BASE_URL}{endpoint}", timeout=5).read().decode("utf-8")
-                for slug in ("webfactory", "international-lead-engine", "retail-kpi-dashboard"):
-                    match = re.search(
-                        rf'<link>[^<]*{re.escape(slug)}/</link>\s*<guid>.*?</guid>\s*<pubDate>(.*?)</pubDate>',
-                        xml,
-                        re.S,
-                    )
-                    if not match or match.group(1) != "Fri, 11 Dec 2026 00:00:00 GMT":
-                        failures.append(f"{endpoint} has the wrong pubDate for {slug}: {match.group(1) if match else 'missing'}")
-
             # Inventory demo gates: fixed fictional totals plus a working CSV download
             demo_routes = {"/": "1,240", "/es/": "1.240"}
             for route, total in demo_routes.items():
@@ -500,6 +492,7 @@ def main():
 
             # Card identity, scope and prices are independent of headings and positions.
             failures.extend(check_journeys(browser, BASE_URL))
+            failures.extend(check_navigation(browser, BASE_URL))
 
             # Verify the partner language switch
             page.goto(f"{BASE_URL}/partners/", wait_until="networkidle")

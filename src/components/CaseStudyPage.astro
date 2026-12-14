@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectDiagram from "./ProjectDiagram.astro";
-import { getCaseStudyProjects, type FeaturedProject } from "../data/projects";
+import CaseNextStep from "./CaseNextStep.astro";
+import { EVIDENCE } from "../data/evidence";
+import { WORK_CASE_STUDY_SLUGS, getProjectBySlug, type FeaturedProject } from "../data/projects";
 import { ENGINEERING_NOTES } from "../data/writing";
 import { localePath, UI_COPY, type Locale } from "../data/i18n";
 import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
@@ -18,13 +20,16 @@ const title = project.seoTitle[locale];
 const description = project.seoDescription[locale];
 const relatedNote = ENGINEERING_NOTES.find((n) => n.relatedRepo.slug === project.slug);
 const pageUrl = absoluteUrl(Astro.url.pathname);
-const workLabel = t.nav.find((n) => n.key === "work")?.label ?? (locale === "en" ? "Work" : "Proyectos");
+const evidence = EVIDENCE[project.slug];
+const isLab = evidence.action === "lab";
+const parent = isLab ? "/lab/" : "/work/";
+const workLabel = t.nav.find((n) => n.key === (isLab ? "lab" : "work"))?.label ?? (locale === "en" ? "Work" : "Proyectos");
 const homeUrl = absoluteUrl(localePath(locale, "/"));
-const workUrl = absoluteUrl(localePath(locale, "/work/"));
+const workUrl = absoluteUrl(localePath(locale, parent));
 
-const caseStudyProjects = getCaseStudyProjects();
+const caseStudyProjects = WORK_CASE_STUDY_SLUGS.map(getProjectBySlug);
 const currentIdx = caseStudyProjects.findIndex((p) => p.slug === project.slug);
-const neighboringProjects = [
+const neighboringProjects = isLab ? [] : [
   caseStudyProjects[(currentIdx - 1 + caseStudyProjects.length) % caseStudyProjects.length],
   caseStudyProjects[(currentIdx + 1) % caseStudyProjects.length],
 ];
@@ -64,12 +69,12 @@ const jsonLd = [
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}>
   <article class="py-12 sm:py-16">
     <div class="container-page max-w-4xl">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+      <nav aria-label={locale === "en" ? "Breadcrumb" : "Ruta de navegación"} class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
         <a href={localePath(locale, "/")} class="hover:text-[var(--accent)] transition-colors">
           {locale === "en" ? "Home" : "Inicio"}
         </a>
         <span aria-hidden="true">/</span>
-        <a href={localePath(locale, "/work/")} class="hover:text-[var(--accent)] transition-colors">
+        <a href={localePath(locale, parent)} class="hover:text-[var(--accent)] transition-colors">
           {workLabel}
         </a>
         <span aria-hidden="true">/</span>
@@ -93,7 +98,7 @@ const jsonLd = [
           </span>
         </div>
 
-        <h1 class="font-display font-bold text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] tracking-[-0.03em]">
+        <h1 class="font-display font-bold [overflow-wrap:anywhere] text-[clamp(2rem,4vw,3.1rem)] leading-[1.1] tracking-[-0.03em]">
           {project.name}
           <span class="block mt-2 text-lg sm:text-xl font-medium tracking-[-0.01em] text-[var(--text-secondary)]">
             {project.h1Subtitle[locale]}
@@ -135,6 +140,25 @@ const jsonLd = [
           )}
         </div>
       </header>
+
+      <section data-case-evidence class="mt-8 space-y-4 border-l-2 border-[var(--accent)] pl-4 sm:pl-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="font-display text-xl font-bold">{evidence.kind[locale]}</h2>
+          <time datetime={evidence.date} class="font-mono text-sm text-[var(--text-muted)]">{evidence.date}</time>
+        </div>
+        <dl class="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-[auto_1fr]">
+          <dt class="font-semibold">{locale === "en" ? "Input" : "Entrada"}</dt>
+          <dd class="text-[var(--text-secondary)]">{evidence.input[locale]}</dd>
+          <dt class="font-semibold">{locale === "en" ? "Output" : "Salida"}</dt>
+          <dd>{evidence.output[locale]}</dd>
+          <dt class="font-semibold">{locale === "en" ? "Limit" : "Límite"}</dt>
+          <dd class="text-[var(--text-secondary)]">{evidence.limit[locale]}</dd>
+        </dl>
+        <a href={evidence.source} class="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+          {locale === "en" ? "Inspect the source on GitHub" : "Consultar la fuente en GitHub"}
+        </a>
+        <CaseNextStep locale={locale} slug={project.slug} />
+      </section>
 
       {project.screenshot && (
         <figure class="my-8 surface-card rounded-lg overflow-hidden">
@@ -259,7 +283,7 @@ const jsonLd = [
             <h2 class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--text-muted)]">
               {t.caseSections.links}
             </h2>
-            <p class="text-sm text-[var(--text-secondary)] mt-1">
+            <p class="text-sm text-[var(--text-secondary)] mt-1 [overflow-wrap:anywhere]">
               {project.repoUrl ?? (locale === "en" ? "Private source · aggregate results only" : "Fuente privada · solo resultados agregados")}
             </p>
           </div>
@@ -295,7 +319,7 @@ const jsonLd = [
           </div>
         </section>
 
-        <nav
+        {!isLab && (<nav data-case-neighbors
           aria-label={locale === "en" ? "More case studies" : "Otros casos de estudio"}
           class="pt-6 border-t hairline space-y-3"
         >
@@ -317,7 +341,7 @@ const jsonLd = [
               </a>
             ))}
           </div>
-        </nav>
+        </nav>)}
       </div>
     </div>
   </article>

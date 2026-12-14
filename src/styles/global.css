@@ -3,6 +3,10 @@
 @import "@fontsource-variable/public-sans";
 @import "@fontsource-variable/jetbrains-mono";
 
+@theme {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -90,7 +94,7 @@ html.dark {
   }
 
   code, pre, .font-mono {
-    font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 
@@ -183,4 +187,28 @@ html.dark .surface-card-interactive:hover {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+/* Allow room for the sticky header when tabbing backwards or following a fragment. */
+:where(main, footer, main :is(a, button, summary, [id]), footer a) {
+  scroll-margin-block-start: 5rem;
+}
+
+html:not(.js) :is(.filter-btn, [data-theme-toggle], [data-mobile-menu-toggle]) {
+  display: none;
+}
+
+@media (width < 64rem) {
+  html:not(.js) body > header:has([data-mobile-drawer]) {
+    position: static;
+  }
+
+  html:not(.js) [data-mobile-drawer] {
+    display: block;
+    max-height: none;
+  }
+
+  html:not(.js) [data-mobile-drawer] nav {
+    flex-flow: row wrap;
+  }
 }
