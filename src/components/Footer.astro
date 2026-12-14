@@ -5,9 +5,10 @@ import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
 
 interface Props {
   locale: Locale;
+  showLanguageSwitch?: boolean;
 }
 
-const { locale } = Astro.props;
+const { showLanguageSwitch = true, locale } = Astro.props;
 const t = UI_COPY[locale];
 const rssHref = locale === "es" ? "/es/rss.xml" : "/rss.xml";
 const target = locale === "es" ? "en" : "es";
@@ -66,7 +67,7 @@ const navItems = t.nav.filter((item) => item.key !== "home");
         ))
       }
       <a href={rssHref} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">RSS</a>
-      <a href={altLocaleHref} data-switch-lang hreflang={target} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>
+      {showLanguageSwitch && (<a href={altLocaleHref} data-switch-lang hreflang={target} class="inline-flex min-h-11 min-w-11 items-center hover:text-[var(--accent)] transition-colors">{altLocaleLabel}</a>)}
     </nav>
   </div>
 </footer>

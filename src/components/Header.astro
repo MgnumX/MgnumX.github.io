@@ -4,10 +4,11 @@ import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
 
 interface Props {
   locale: Locale;
+  showLanguageSwitch?: boolean;
   currentPath: string;
 }
 
-const { locale, currentPath } = Astro.props;
+const { showLanguageSwitch = true, locale, currentPath } = Astro.props;
 const t = UI_COPY[locale];
 const targetLocale: Locale = locale === "en" ? "es" : "en";
 const switchHref = alternateLocalePath(currentPath, targetLocale);
@@ -52,7 +53,7 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
+      {showLanguageSwitch && (<a
         href={switchHref}
         data-switch-lang
         hreflang={targetLocale}
@@ -61,7 +62,7 @@ const isActive = (href: string) => {
         class="inline-flex items-center justify-center h-11 min-w-11 px-2.5 rounded border hairline font-mono text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
       >
         {t.switchLangShort}
-      </a>
+      </a>)}
 
       <button
         type="button"

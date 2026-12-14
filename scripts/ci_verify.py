@@ -123,8 +123,8 @@ def main():
             html_404 = dist_404.read_text(encoding="utf-8")
             if "noindex, nofollow" not in html_404:
                 failures.append("dist/404.html missing 'noindex, nofollow'")
-            if 'rel="canonical"' in html_404 or "hreflang=" in html_404:
-                failures.append("dist/404.html must not emit canonical or hreflang tags")
+            if 'rel="canonical"' in html_404 or "hreflang=" in html_404 or re.search(r"<a\b[^>]*\bdata-switch-lang\b", html_404):
+                failures.append("dist/404.html must omit canonicals and locale switches to nonexistent translations")
 
         # 2. Verify discovery endpoints & XML sitemap
         for endpoint in ("/robots.txt", "/llms.txt", "/rss.xml", "/es/rss.xml", "/sitemap-index.xml", "/sitemap-0.xml"):
