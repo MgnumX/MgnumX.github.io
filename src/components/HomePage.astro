@@ -86,6 +86,11 @@ const headline = AUTHOR_PROFILE.valueProp[locale];
           {en ? "For agencies" : "Para agencias"} <Arrow direction="right" size={17}/>
         </a>
       </div>
+      <p class="small-print">
+        {en
+          ? "Opens a pre-filled email — you review and send it. No forms, no tracking."
+          : "Abre un correo prellenado — tú lo revisas y lo envías. Sin formularios, sin rastreo."}
+      </p>
       <p data-price class="small-print">{en ? "Automation pilots" : "Pilotos de automatización"} <strong>{pilotPrice}</strong></p>
     </div>
     <FieldGuide locale={locale}/>

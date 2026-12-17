@@ -54,6 +54,11 @@ const jsonLd = [
       <div class="letter-sheet">
         <p class="tiny-label">{locale === "en" ? "Project enquiry" : "Consulta de proyecto"} <Arrow/></p>
         <EmailDraft locale={locale} name={subjects.workflow[locale]} brief="workflow" />
+        <p class="text-sm text-[var(--text-secondary)]">
+          {locale === "en"
+            ? "Custom quote after reviewing your scope. Written estimate within 24 business hours."
+            : "Cotización a la medida tras revisar tu alcance. Estimación escrita en 24 horas hábiles."}
+        </p>
       </div>
       <div class="letter-links">
         <a class="underline-link" href={localePath(locale,"/services/")}>{locale === "en" ? "Services" : "Servicios"} <Arrow size={16}/></a>
