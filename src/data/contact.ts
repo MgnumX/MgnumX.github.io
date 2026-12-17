@@ -9,16 +9,16 @@ export const QUESTIONS: Record<Brief, Record<Locale, Questions>> = {
     en: [
       "What do you do by hand, and how often?",
       "Which tool or file supplies the data?",
-      "What should the result look like?",
+      "What did the last manual output look like, and what was missing?",
       "Which exception needs special handling?",
-      "When do you need it?",
+      "What did the last mistake or delay caused by this process cost you?",
     ],
     es: [
       "¿Qué haces a mano y con qué frecuencia?",
       "¿De qué herramienta o archivo vienen los datos?",
-      "¿Qué resultado necesitas?",
+      "¿Cómo se veía la última versión manual de este resultado y qué le faltaba?",
       "¿Qué excepción requiere atención especial?",
-      "¿Para qué fecha lo necesitas?",
+      "¿Qué te costó el último error o retraso que causó este proceso?",
     ],
   },
   agency: {
