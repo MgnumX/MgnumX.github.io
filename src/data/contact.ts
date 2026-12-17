@@ -43,14 +43,14 @@ export const QUESTIONS: Record<Brief, Record<Locale, Questions>> = {
       "What volume do you process and how often?",
       "What output do you expect and who reviews it?",
       "What data restrictions apply?",
-      "What is your target date?",
+      "When did this integration or manual data transfer last fail or delay your team, and how did you handle it?",
     ],
     es: [
       "¿Qué sistemas necesitas conectar?",
       "¿Qué volumen procesas y con qué frecuencia?",
       "¿Qué salida esperas y quién la revisa?",
       "¿Qué restricciones tienen los datos?",
-      "¿Cuál es tu fecha objetivo?",
+      "¿Cuándo fue la última vez que esta integración o transferencia manual falló o retrasó a tu equipo y cómo lo resolvieron?",
     ],
   },
   support: {
