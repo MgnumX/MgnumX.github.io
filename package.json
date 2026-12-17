@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && node --test scripts/*.test.mjs && astro build",
+    "build": "astro check && node --test scripts/*.test.mjs && astro build && node scripts/dist-gates.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
