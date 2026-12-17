@@ -114,9 +114,17 @@ const jsonLd = [
             <dt>{locale === "en" ? "Limit" : "Límite"}</dt>
             <dd>{evidence.limit[locale]}</dd>
           </dl>
-          <a href={evidence.source} class="underline-link">
-            {locale === "en" ? "Inspect the source on GitHub" : "Consultar la fuente en GitHub"} <Arrow size={16}/>
-          </a>
+          {evidence.source.startsWith("http") ? (
+            <a href={evidence.source} class="underline-link">
+              {locale === "en" ? "Inspect the source on GitHub" : "Consultar la fuente en GitHub"} <Arrow size={16}/>
+            </a>
+          ) : (
+            <p class="text-sm text-[var(--text-muted)]">
+              {locale === "en"
+                ? "Private family project — no public source."
+                : "Proyecto privado de familiar — sin fuente pública."}
+            </p>
+          )}
           <CaseNextStep locale={locale} slug={project.slug} />
         </section>
       </div>
