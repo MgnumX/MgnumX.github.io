@@ -35,6 +35,8 @@ const neighboringProjects = isLab ? [] : [
   caseStudyProjects[(currentIdx + 1) % caseStudyProjects.length],
 ];
 
+const isPrivate = !evidence.source;
+
 const jsonLd = [
   {
     "@type": "WebPage",
@@ -45,11 +47,11 @@ const jsonLd = [
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": `${pageUrl}#project` },
-    citation: evidence.source,
+    ...(evidence.source ? { citation: evidence.source } : {}),
     author: { "@id": PERSON_ID },
   },
   {
-    "@type": "SoftwareSourceCode",
+    "@type": isPrivate ? "CreativeWork" : "SoftwareSourceCode",
     "@id": `${pageUrl}#project`,
     name: project.name,
     description,
@@ -57,8 +59,8 @@ const jsonLd = [
     inLanguage: locale,
     ...(project.screenshot ? { image: absoluteUrl(project.screenshot) } : {}),
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
-    ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
-    programmingLanguage: project.stack[0],
+    ...(!isPrivate && project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+    ...(!isPrivate ? { programmingLanguage: project.stack[0] } : {}),
     keywords: project.stack.join(", "),
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
@@ -73,7 +75,8 @@ const jsonLd = [
 
 <BaseLayout locale={locale} title={title} description={description} jsonLd={jsonLd}
   ogImage={project.screenshot} ogImageAlt={project.screenshotAlt?.[locale]}
-  ogImageWidth={project.screenshot ? 960 : undefined} ogImageHeight={project.screenshot ? 600 : undefined}>
+  ogImageWidth={project.screenshot ? (project.screenshotWidth ?? 960) : undefined}
+  ogImageHeight={project.screenshot ? (project.screenshotHeight ?? 600) : undefined}>
   <article class="reader dossier">
     <div class="container-page">
       <nav aria-label={locale === "en" ? "Breadcrumb" : "Ruta de navegación"} class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
@@ -114,7 +117,7 @@ const jsonLd = [
             <dt>{locale === "en" ? "Limit" : "Límite"}</dt>
             <dd>{evidence.limit[locale]}</dd>
           </dl>
-          {evidence.source.startsWith("http") ? (
+          {evidence.source?.startsWith("http") ? (
             <a href={evidence.source} class="underline-link">
               {locale === "en" ? "Inspect the source on GitHub" : "Consultar la fuente en GitHub"} <Arrow size={16}/>
             </a>
@@ -133,11 +136,11 @@ const jsonLd = [
         <figure class="project-image">
           <img
             src={project.screenshot}
-            srcset={`${project.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${project.screenshot} 960w`}
+            srcset={`${project.screenshot.replace(/\.webp$/, "-480.webp")} 480w, ${project.screenshot} ${project.screenshotWidth ?? 960}w`}
             sizes="(min-width: 896px) 840px, 94vw"
             alt={project.screenshotAlt?.[locale] ?? project.name}
-            width="960"
-            height="600"
+            width={project.screenshotWidth ?? 960}
+            height={project.screenshotHeight ?? 600}
             loading="eager"
             fetchpriority="high"
             decoding="async"
