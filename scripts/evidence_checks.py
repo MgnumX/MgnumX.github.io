@@ -30,6 +30,10 @@ NOTES = {
     "atomic-cache-invalidation-and-synthetic-testing-in-dj-ai": ("dj-ai", "2026-11-14"),
 }
 DECEMBER = {"webfactory", "international-lead-engine", "retail-kpi-dashboard"}
+PRIVATE_CASE_DATES = {
+    "/work/ecolodge-don-felix/": "2026-12-17",
+    "/work/optimus-fitness-center/": "2026-12-17",
+}
 PROOFS = {
     "business-automation": ["/#inventory-demo", "/work/libreta-barrio-fiado/", "/work/international-lead-engine/"],
     "data-integration": ["/work/retail-kpi-dashboard/", "/work/jobs-es/"],
@@ -85,6 +89,7 @@ def check_discovery(dist, site, routes):
     # Preserve historical GUIDs and publication dates even if the presentation order changes.
     history = {f"/work/{slug}/": "2026-12-11" if slug in DECEMBER else "2026-11-28" for slug in ACTIONS}
     history.update({f"/writing/{slug}/": date for slug, (_, date) in NOTES.items()})
+    history.update(PRIVATE_CASE_DATES)
     for lang, root in (("en", dist), ("es", dist / "es")):
         channel = ET.parse(root / "rss.xml").find("channel")
         base = site + ("/es" if lang == "es" else "")
@@ -175,7 +180,10 @@ def check_evidence(page, route):
         links("[data-case-evidence] [data-case-action]", [ACTIONS[slug]])
         neighbors = page.locator("[data-case-neighbors] a").evaluate_all(
             "nodes => nodes.map(a => a.getAttribute('href'))")
-        allowed = {f"{prefix}/work/{other}/" for other in ACTIONS if other not in (slug, "dj-ai")}
+        allowed = (
+            {f"{prefix}/work/{other}/" for other in ACTIONS if other not in (slug, "dj-ai")}
+            | {f"{prefix}{p}" for p in PRIVATE_CASE_DATES}
+        )
         if (len(neighbors) != (0 if slug == "dj-ai" else 2) or len(neighbors) != len(set(neighbors))
                 or set(neighbors) - allowed):
             errors.append(f"{route} unexpected neighbors: {neighbors}")
