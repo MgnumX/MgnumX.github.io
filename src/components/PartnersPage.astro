@@ -135,9 +135,14 @@ const jsonLd = [
                 ))}
               </ul>
               {plan.id === "landing" && (
-                <a href="#handoff" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] underline underline-offset-4">
-                  {locale === "en" ? "See a sample handoff and QA checklist" : "Ver una entrega de ejemplo y sus pruebas"}
-                </a>
+                <div class="flex flex-wrap gap-x-5 gap-y-1">
+                  <a href="#handoff" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] underline underline-offset-4">
+                    {locale === "en" ? "See a sample handoff and QA checklist" : "Ver una entrega de ejemplo y sus pruebas"}
+                  </a>
+                  <a href="/samples/landing-demo-dental.html" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] underline underline-offset-4">
+                    {locale === "en" ? "See a fictional landing (in Spanish)" : "Ver una landing ficticia"}
+                  </a>
+                </div>
               )}
               <div class="mt-auto">
                 <EmailDraft locale={locale} brief={OFFERS[plan.id].brief} name={plan.name} action={plan.cta} />

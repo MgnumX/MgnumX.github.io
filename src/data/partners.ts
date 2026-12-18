@@ -323,7 +323,7 @@ export const PARTNERS_COPY = {
         },
         {
           q: "¿Hablo con tu cliente?",
-          a: "No. La relación, las aprobaciones y la entrega quedan en tu agencia. Coordinamos todo con vos.",
+          a: "No. La relación, las aprobaciones y la entrega quedan en tu agencia. Coordinamos todo contigo.",
         },
         {
           q: "¿Cómo se maneja la confidencialidad?",
