@@ -2,7 +2,7 @@
 import type { Locale } from "../data/i18n";
 
 interface Props {
-  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail";
+  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail" | "ecolodge" | "optimus";
   locale: Locale;
   compact?: boolean;
 }
@@ -23,6 +23,24 @@ const DIAGRAMS: Record<
     nodes: [StageNode, StageNode, StageNode, StageNode];
   }
 > = {
+  "ecolodge": {
+    title: { en: "Funnel Flow — Ecolodge Don Félix", es: "Flujo del Funnel — Ecolodge Don Félix" },
+    nodes: [
+      { tag: "IN", label: "Editorial hero", sub: { en: "DESCUBRIR", es: "DESCUBRIR" } },
+      { tag: "CORE", label: "Rooms + facilities", sub: { en: "DESEAR / CONFIAR", es: "DESEAR / CONFIAR" }, highlight: true },
+      { tag: "UI", label: "Enquiry composer", sub: { en: "Dates + people", es: "Fechas + personas" } },
+      { tag: "OUT", label: "Hand-written reply", sub: { en: "No booking engine", es: "Sin motor de reservas" } },
+    ],
+  },
+  "optimus": {
+    title: { en: "Conversion Flow — Optimus", es: "Flujo de Conversión — Optimus" },
+    nodes: [
+      { tag: "IN", label: "Local search / social", sub: { en: "Larapa, Cusco", es: "Larapa, Cusco" } },
+      { tag: "UI", label: "One-page landing", sub: { en: "Classes · hours · plans", es: "Clases · horarios · planes" } },
+      { tag: "CORE", label: "Intent CTA", sub: { en: "WhatsApp by intent", es: "WhatsApp por intención" }, highlight: true },
+      { tag: "OUT", label: "Owner validation", sub: { en: "noindex until signed off", es: "noindex hasta aprobación" } },
+    ],
+  },
   "jobs-es": {
     title: {
       en: "Pipeline Flow — jobs-es",

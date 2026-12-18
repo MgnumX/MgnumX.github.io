@@ -8,7 +8,7 @@ type Evidence = {
   input: Copy;
   output: Copy;
   limit: Copy;
-  source: string;
+  source?: string;
   action: keyof typeof NEXT_STEPS;
 };
 
@@ -22,6 +22,22 @@ export const NEXT_STEPS = {
 
 // Dates describe the source snapshot or recorded run. RSS uses the case publication date.
 export const EVIDENCE: Record<CaseSlug, Evidence> = {
+  "ecolodge-don-felix": {
+    kind: { en: "Family project · static demo", es: "Proyecto de familiar · demo estática" },
+    date: "2026-12-17",
+    input: { en: "Family brief: editorial funnel, honest limits, provisional photography.", es: "Encargo familiar: funnel editorial, límites honestos, fotografía provisional." },
+    output: { en: "Static dist verified in browser at 1440 px with the canonical design system applied.", es: "Dist estático verificado en navegador a 1440 px con el sistema de diseño canónico aplicado." },
+    limit: { en: "No real-time availability engine; WhatsApp number pending.", es: "Sin motor de disponibilidad en tiempo real; número de WhatsApp pendiente." },
+    action: "landing",
+  },
+  "optimus-fitness-center": {
+    kind: { en: "Family project · pitch package + demo", es: "Proyecto de familiar · paquete comercial + demo" },
+    date: "2026-12-17",
+    input: { en: "Gym brief with evidence log and owner validation checklist.", es: "Encargo del gimnasio con evidence log y checklist de validación con la dueña." },
+    output: { en: "Preview landing demo plus audit, proposal and pitch deck PDFs.", es: "Demo de landing en vista previa más PDFs de auditoría, propuesta y deck." },
+    limit: { en: "noindex active until the owner validates address, hours and prices.", es: "noindex activo hasta que la dueña valide dirección, horarios y precios." },
+    action: "landing",
+  },
   "libreta-barrio-fiado": {
     kind: { en: "Personal project · offline tests", es: "Proyecto propio · pruebas sin conexión" },
     date: "2026-11-28",

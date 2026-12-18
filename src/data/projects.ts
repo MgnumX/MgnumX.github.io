@@ -8,7 +8,7 @@ export interface FeaturedProject {
   slug: CaseSlug;
   order: string;
   category: "featured";
-  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail";
+  diagramKey: "jobs-es" | "oniro" | "libreta" | "dj-ai" | "scraper-empleos" | "webfactory" | "lead-engine" | "retail" | "ecolodge" | "optimus";
   name: string;
   seoTitle: Record<Locale, string>;
   seoDescription: Record<Locale, string>;
@@ -18,6 +18,8 @@ export interface FeaturedProject {
   repoUrl?: string;
   demoUrl?: string;
   screenshot?: string;
+  screenshotWidth?: number;
+  screenshotHeight?: number;
   screenshotAlt?: Record<Locale, string>;
   status: Record<Locale, string>;
   statusTone: "ok" | "warn";
@@ -53,6 +55,246 @@ export interface CompactProject {
 }
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    slug: "ecolodge-don-felix",
+    publishedAt: "2026-12-17",
+    order: "08",
+    category: "featured",
+    diagramKey: "ecolodge",
+    name: "Ecolodge Don Félix",
+    seoTitle: {
+      en: "Ecolodge Don Félix: Family Eco-Lodge Case Study | MgnumX",
+      es: "Ecolodge Don Félix: Caso de Ecoturismo Familiar | MgnumX",
+    },
+    seoDescription: {
+      en: "Static preview landing for a family eco-lodge in Quillabamba with a DESCUBRIR-to-RESERVAR funnel, enquiry composer and provisional photography.",
+      es: "Vista previa estática para un ecolodge familiar en Quillabamba con recorrido DESCUBRIR a RESERVAR, compositor de consulta y fotos provisionales.",
+    },
+    h1Subtitle: {
+      en: "Family eco-lodge site with an honest enquiry funnel",
+      es: "Sitio de ecoturismo familiar con un funnel de consulta honesto",
+    },
+    applicationCategory: "Hospitality · editorial landing",
+    screenshot: "/images/projects/ecolodge-don-felix.webp",
+    screenshotWidth: 960,
+    screenshotHeight: 600,
+    screenshotAlt: {
+      en: "Editorial hero of Ecolodge Don Félix: pool, gardens and wooden cabins with tropical vegetation",
+      es: "Hero editorial de Ecolodge Don Félix: piscina, jardines y cabañas de madera con vegetación tropical",
+    },
+    status: {
+      en: "Family project · preview, pending family approval",
+      es: "Proyecto de familiar · preview, pendiente aprobación de la familia",
+    },
+    statusTone: "warn",
+    stack: ["Astro 7", "TypeScript", "Cormorant Garamond + DM Sans (@fontsource)"],
+    tagline: {
+      en: "Editorial landing for a family eco-lodge in Quillabamba with a DESCUBRIR-to-RESERVAR journey and an availability enquiry composer.",
+      es: "Landing editorial para un ecoturismo familiar en Quillabamba con recorrido DESCUBRIR a RESERVAR y compositor de consulta de disponibilidad.",
+    },
+    headlineMetric: {
+      en: "Static preview · 1440 px browser check · enquiry composer",
+      es: "Vista previa estática · revisión a 1440 px · compositor de consulta",
+    },
+    problem: {
+      en: "The brief called for one place to explain the stay and prepare availability enquiries.",
+      es: "El encargo pedía un solo lugar para explicar la estadía y preparar consultas de disponibilidad."
+    },
+    context: {
+      en: "Family-run eco-lodge on the Macamango route, Quillabamba (La Convención). New local administration; editorial photography provisional and labelled as such.",
+      es: "Ecoturismo familiar en la ruta Macamango, Quillabamba (La Convención). Nueva administración local; fotografía editorial provisional y rotulada como tal.",
+    },
+    solution: {
+      en: "A static one-page funnel (editorial hero, lodge, rooms, guide, FAQ, enquiry composer) with a canonical design system (Nature Distilled + Editorial Grid) and terracotta CTAs.",
+      es: "Un funnel estático de una página (hero editorial, lodge, habitaciones, guía, FAQ, compositor de consulta) con sistema de diseño canónico (Nature Distilled + Editorial Grid) y CTAs en terracota.",
+    },
+    architectureSummary: {
+      en: "Astro 7 static output, self-hosted fonts via @fontsource, no backend: the composer assembles an enquiry message the family answers by hand.",
+      es: "Salida estática Astro 7, fuentes autoalojadas vía @fontsource, sin backend: el compositor arma un mensaje de consulta que la familia responde a mano.",
+    },
+    decisions: {
+      en: [
+        "No real-time booking engine: honesty over features until the official number is confirmed.",
+        "Provisional photos labelled instead of inherited reviews presented as current.",
+        "Zero purple palette, readable contrast targets and ≥ 44×44 px touch targets.",
+        "prefers-reduced-motion respected from day one.",
+      ],
+      es: [
+        "Sin motor de reservas en tiempo real: honestidad antes que features hasta confirmar el número oficial.",
+        "Fotos provisionales rotuladas en vez de reseñas heredadas presentadas como actuales.",
+        "Paleta sin morados, contraste legible y objetivos táctiles ≥ 44×44 px.",
+        "prefers-reduced-motion respetado desde el día uno.",
+      ],
+    },
+    implementation: {
+      en: [
+        "Canonical DESIGN.md synthesizing UI/UX Pro Max, Taste and Impeccable rules.",
+        "Enquiry composer with arrival and departure dates plus adults and children.",
+        "Transparent location block and FAQ to build trust before the CTA.",
+      ],
+      es: [
+        "DESIGN.md canónico que sintetiza UI/UX Pro Max, Taste e Impeccable.",
+        "Compositor de consulta con fechas de llegada y salida más adultos y niños.",
+        "Bloque de ubicación transparente y FAQ para construir confianza antes del CTA.",
+      ],
+    },
+    results: {
+      en: [
+        "Static dist verified in browser at 1440 px with the design system applied.",
+        "Documented design system reusable for future family sites.",
+        "Honest funnel that never invents rates, reviews or availability.",
+      ],
+      es: [
+        "Dist estático verificado en navegador a 1440 px con el sistema de diseño aplicado.",
+        "Sistema de diseño documentado y reutilizable para futuros sitios familiares.",
+        "Funnel honesto que no inventa tarifas, reseñas ni disponibilidad.",
+      ],
+    },
+    limitations: {
+      en: [
+        "No real-time availability or payment engine.",
+        "Editorial photos are provisional placeholders.",
+        "WhatsApp booking link pending the official number.",
+      ],
+      es: [
+        "Sin disponibilidad en tiempo real ni motor de pagos.",
+        "Las fotos editoriales son provisionales.",
+        "El enlace de reserva por WhatsApp espera el número oficial.",
+      ],
+    },
+    nextSteps: {
+      en: [
+        "Confirm the official WhatsApp number and swap provisional photos.",
+        "Publish only with family approval.",
+        "Revisit a real-time engine only if enquiry volume demands it.",
+      ],
+      es: [
+        "Confirmar el número oficial de WhatsApp y cambiar las fotos provisionales.",
+        "Publicar solo con aprobación de la familia.",
+        "Revisar el motor en tiempo real solo si el volumen de consultas lo exige.",
+      ],
+    },
+  },
+  {
+    slug: "optimus-fitness-center",
+    publishedAt: "2026-12-17",
+    order: "09",
+    category: "featured",
+    diagramKey: "optimus",
+    name: "Optimus Fitness Center",
+    seoTitle: {
+      en: "Optimus Fitness Center: Gym Landing Case Study | MgnumX",
+      es: "Optimus Fitness Center: Caso Landing Gimnasio | MgnumX",
+    },
+    seoDescription: {
+      en: "Static noindex preview for a Larapa gym with intent-based WhatsApp CTAs, ExerciseGym JSON-LD and a commercial package of audit, proposal and deck.",
+      es: "Vista previa estática noindex para un gimnasio en Larapa con CTA a WhatsApp, JSON-LD ExerciseGym y paquete comercial de auditoría, propuesta y deck.",
+    },
+    h1Subtitle: {
+      en: "Gym landing plus its audit, proposal and pitch deck",
+      es: "Landing de gimnasio más su auditoría, propuesta y deck",
+    },
+    applicationCategory: "Fitness · conversion landing + pitch package",
+    screenshot: "/images/projects/optimus-fitness.webp",
+    screenshotWidth: 1600,
+    screenshotHeight: 2250,
+    screenshotAlt: {
+      en: "Optimus website preview: homepage hero, membership options and a gym facilities gallery",
+      es: "Vista previa de la web de Optimus: portada, opciones de membresía y galería de instalaciones",
+    },
+    status: {
+      en: "Family project · preview noindex, data pending owner validation",
+      es: "Proyecto de familiar · preview noindex, datos pendientes de validación con la dueña",
+    },
+    statusTone: "warn",
+    stack: ["Astro 7", "Tailwind CSS v4", "TypeScript", "JSON-LD ExerciseGym + FAQPage"],
+    tagline: {
+      en: "One-page conversion landing for a Larapa gym with intent-based WhatsApp CTAs and a pitch package (audit, proposal, deck).",
+      es: "Landing one-page de conversión para un gimnasio de Larapa con CTA a WhatsApp por intención y paquete comercial (auditoría, propuesta, deck).",
+    },
+    headlineMetric: {
+      en: "Static preview · noindex active · owner validation checklist",
+      es: "Vista previa estática · noindex activo · checklist de validación",
+    },
+    problem: {
+      en: "The brief called for a single page to organise the offer and a contact path to validate with the owner.",
+      es: "El encargo pedía una sola página para ordenar la oferta y un canal de contacto por validar con la dueña.",
+    },
+    context: {
+      en: "Neighbourhood gym project in Larapa, Cusco. Operating details are pending confirmation.",
+      es: "Proyecto para un gimnasio de barrio en Larapa, Cusco. Los datos de operación están por confirmar.",
+    },
+    solution: {
+      en: "Static one-page landing (hero, classes, hours, plans, community, location, FAQ) with intent-based WhatsApp CTAs and a commercial package generated from the same sources: audit, proposal and deck PDFs.",
+      es: "Landing estática one-page (hero, clases, horarios, planes, comunidad, ubicación, FAQ) con CTA a WhatsApp por intención y un paquete comercial generado desde las mismas fuentes: PDFs de auditoría, propuesta y deck.",
+    },
+    architectureSummary: {
+      en: "Astro 7 + Tailwind 4 static output, no third-party scripts; PDFs rendered from HTML sources with headless Chrome; every fact traced to research/evidence-log.md.",
+      es: "Salida estática Astro 7 + Tailwind 4, sin scripts de terceros; PDFs renderizados desde fuentes HTML con Chrome headless; cada hecho trazado a research/evidence-log.md.",
+    },
+    decisions: {
+      en: [
+        "noindex, nofollow until the owner validates address, hours, prices and WhatsApp.",
+        "No invented reviews or figures: only facts with confidence labels.",
+        "Intent-based WhatsApp CTAs instead of a generic contact form.",
+        "Commercial pricing documented in the private proposal, not guessed on the preview demo.",
+      ],
+      es: [
+        "noindex, nofollow hasta que la dueña valide dirección, horarios, precios y WhatsApp.",
+        "Sin reseñas ni cifras inventadas: solo hechos con etiquetas de confianza.",
+        "CTA a WhatsApp por intención en vez de un formulario genérico.",
+        "Precios comerciales documentados en la propuesta privada, no adivinados en la demo.",
+      ],
+    },
+    implementation: {
+      en: [
+        "One-page landing with accessible mobile menu and JSON-LD ExerciseGym + FAQPage.",
+        "Six-page audit, five-page proposal and eight-slide deck as PDFs plus a 12-minute spoken script.",
+        "Pre-public checklist with the owner before demo: true flips to false.",
+      ],
+      es: [
+        "Landing one-page con menú móvil accesible y JSON-LD ExerciseGym + FAQPage.",
+        "Auditoría de 6 páginas, propuesta de 5 y deck de 8 diapositivas en PDF más guion hablado de 12 minutos.",
+        "Checklist pre-publicación con la dueña antes de cambiar demo: true a false.",
+      ],
+    },
+    results: {
+      en: [
+        "Static preview verified locally with noindex active until owner sign-off.",
+        "Audit, proposal and presentation prepared as separate deliverables.",
+        "The original preview declares noindex while operating details are being validated.",
+      ],
+      es: [
+        "Vista previa estática verificada en local con noindex activo hasta aprobación.",
+        "Auditoría, propuesta y presentación preparadas como entregables separados.",
+        "La vista previa original declara noindex mientras se validan los datos de operación.",
+      ],
+    },
+    limitations: {
+      en: [
+        "Address, hours, prices, WhatsApp and logo/photos pending owner validation.",
+        "Search indexing disabled (noindex) while business data awaits owner validation.",
+        "Production domain not confirmed yet.",
+      ],
+      es: [
+        "Dirección, horarios, precios, WhatsApp y logo/fotos pendientes de validación con la dueña.",
+        "Indexación desactivada (noindex) mientras los datos esperan validación.",
+        "El dominio de producción aún no se confirma.",
+      ],
+    },
+    nextSteps: {
+      en: [
+        "Run the owner validation checklist, then flip demo: false and unblock robots.txt.",
+        "Confirm domain and Google Business Profile access.",
+        "Publish only after the owner signs off on the final JSON-LD.",
+      ],
+      es: [
+        "Ejecutar el checklist de validación con la dueña, luego cambiar demo: false y desbloquear robots.txt.",
+        "Confirmar dominio y acceso a Google Business Profile.",
+        "Publicar solo tras la aprobación de la dueña sobre el JSON-LD final.",
+      ],
+    },
+  },
   {
     slug: "jobs-es",
     publishedAt: "2026-11-28",
@@ -1051,6 +1293,8 @@ export const TECHNICAL_EVIDENCE_SLUGS = ["jobs-es", "scraper-empleos"] as const;
 export const WORK_CASE_STUDY_SLUGS = [
   ...HOME_FEATURED_SLUGS,
   ...TECHNICAL_EVIDENCE_SLUGS,
+  "ecolodge-don-felix",
+  "optimus-fitness-center",
 ] as const;
 
 export const CASE_STUDY_SLUGS = [...WORK_CASE_STUDY_SLUGS, "dj-ai"] as const;

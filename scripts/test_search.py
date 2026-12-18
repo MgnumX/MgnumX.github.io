@@ -82,13 +82,13 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(image.netloc, urlsplit(SITE_URL).netloc)
                 self.assertTrue((DIST / image.path.lstrip("/")).is_file())
                 self.assertTrue(page.meta["og:image:alt"])
-                for kind in ("TechArticle", "SoftwareSourceCode", "Service"):
+                for kind in ("TechArticle", "SoftwareSourceCode", "CreativeWork", "Service"):
                     if kind not in nodes:
                         continue
                     obj = nodes[kind]
                     self.assertEqual(nodes["WebPage"]["mainEntity"]["@id"], obj["@id"])
                     self.assertEqual(obj["provider" if kind == "Service" else "author"]["@id"], PERSON_ID)
-                    if kind == "Service":
+                    if kind in ("Service", "CreativeWork"):
                         continue
                     source = obj["citation"] if kind == "TechArticle" else nodes["WebPage"]["citation"]
                     self.assertIn(source, page.links)
@@ -99,6 +99,43 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(obj["headline"], page.text)
                         self.assertIn(obj["datePublished"], page.text)
                         self.assertIn(obj["dateModified"], page.text)
+
+    def test_private_family_cases(self):
+        expected_dims = {
+            "ecolodge-don-felix": ("960", "600"),
+            "optimus-fitness-center": ("1600", "2250"),
+        }
+        for slug, (width, height) in expected_dims.items():
+            for prefix in ("", "/es"):
+                path = f"{prefix}/work/{slug}/"
+                with self.subTest(path=path):
+                    self.assertIn(path, self.pages)
+                    page = self.pages[path]
+                    nodes = {n.get("@type"): n for n in page.graph}
+                    self.assertIn("CreativeWork", nodes)
+                    self.assertNotIn("SoftwareSourceCode", nodes)
+                    work = nodes["CreativeWork"]
+                    self.assertEqual(nodes["WebPage"]["mainEntity"]["@id"], work["@id"])
+                    self.assertEqual(work["author"]["@id"], PERSON_ID)
+                    self.assertNotIn("citation", nodes["WebPage"])
+                    self.assertNotIn("citation", work)
+                    self.assertNotIn("codeRepository", work)
+                    self.assertFalse(any(link.startswith(("file://", "/home/")) for link in page.links))
+                    self.assertIn(prefix + "/partners/#landing", page.links)
+                    self.assertIn("sin fuente pública." if prefix else "no public source.", " ".join(page.text))
+                    self.assertTrue(35 <= len(page.meta["og:title"]) <= 60)
+                    self.assertTrue(120 <= len(page.meta["description"]) <= 160)
+                    image = urlsplit(page.meta["og:image"]).path
+                    self.assertTrue(image.endswith(".webp"))
+                    self.assertEqual(page.meta["og:image:width"], width)
+                    self.assertEqual(page.meta["og:image:height"], height)
+                    small = image.removesuffix(".webp") + "-480.webp"
+                    html = (DIST / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                    self.assertIn(f'srcset="{small} 480w, {image} {width}w"', html)
+                    for asset, budget in ((small, 80_000), (image, 200_000)):
+                        data = (DIST / asset.lstrip("/")).read_bytes()
+                        self.assertEqual(data[:4] + data[8:12], b"RIFFWEBP")
+                        self.assertLessEqual(len(data), budget)
 
     def test_margin_discovery_and_script_isolation(self):
         tools = {"/tools/agency-margin/", "/es/tools/agency-margin/"}
