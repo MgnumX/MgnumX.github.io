@@ -66,6 +66,10 @@ ROUTES = [
     "/es/work/international-lead-engine/",
     "/work/retail-kpi-dashboard/",
     "/es/work/retail-kpi-dashboard/",
+    "/work/ecolodge-don-felix/",
+    "/es/work/ecolodge-don-felix/",
+    "/work/optimus-fitness-center/",
+    "/es/work/optimus-fitness-center/",
 ]
 
 VIEWPORTS = [
@@ -393,6 +397,8 @@ def main():
                         f"{locale_path}/work/retail-kpi-dashboard/",
                         f"{locale_path}/work/jobs-es/",
                         f"{locale_path}/work/scraper-empleos/",
+                        f"{locale_path}/work/ecolodge-don-felix/",
+                        f"{locale_path}/work/optimus-fitness-center/",
                     ]
                     hrefs = re.findall(r'href="([^"]*/work/[^"]*)"', featured_html)
                     ordered = []
@@ -412,7 +418,7 @@ def main():
                             re.S,
                         )
                     ]
-                    if orders != [f"0{i}" for i in range(1, 8)]:
+                    if orders != [f"0{i}" for i in range(1, 10)]:
                         failures.append(f"{route} featured order labels mismatch: {orders}")
 
                     lab_start = page_html.find('data-work-section="lab"')
