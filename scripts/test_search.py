@@ -182,3 +182,12 @@ class SearchTests(unittest.TestCase):
             self.assertIn(f"/briefs/mgnumx-white-label-brief-{lang}.md", agency.links)
             for token in ("US$250", "US$450", "48 ", "390", "1440"):
                 self.assertIn(token, " ".join(agency.text))
+
+    def test_partners_discover_dental_demo_in_both_languages(self):
+        self.assertTrue((DIST / "samples" / "landing-demo-dental.html").is_file())
+        for path in ("/partners/", "/es/partners/"):
+            page = self.pages[path]
+            self.assertIn("/samples/landing-demo-dental.html", page.links, path)
+            self.assertIn("#handoff", page.links, path)
+            self.assertTrue(any(link.startswith("mailto:") for link in page.links), path)
+        self.assertNotIn("con vos", (DIST / "es" / "partners" / "index.html").read_text().lower())
