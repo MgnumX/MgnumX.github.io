@@ -196,8 +196,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     applicationCategory: "Fitness · conversion landing + pitch package",
     screenshot: "/images/projects/optimus-fitness.webp",
-    screenshotWidth: 960,
-    screenshotHeight: 1350,
+    screenshotWidth: 1600,
+    screenshotHeight: 2250,
     screenshotAlt: {
       en: "Optimus website preview: homepage hero, membership options and a gym facilities gallery",
       es: "Vista previa de la web de Optimus: portada, opciones de membresía y galería de instalaciones",
