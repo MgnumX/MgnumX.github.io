@@ -196,11 +196,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     applicationCategory: "Fitness · conversion landing + pitch package",
     screenshot: "/images/projects/optimus-fitness.webp",
-    screenshotWidth: 780,
-    screenshotHeight: 437,
+    screenshotWidth: 960,
+    screenshotHeight: 1350,
     screenshotAlt: {
-      en: "Dark hero of Optimus Fitness Center with green accents and preview banner",
-      es: "Hero oscuro de Optimus Fitness Center con acentos verdes y banner de vista previa",
+      en: "Optimus website preview: homepage hero, membership options and a gym facilities gallery",
+      es: "Vista previa de la web de Optimus: portada, opciones de membresía y galería de instalaciones",
     },
     status: {
       en: "Family project · preview noindex, data pending owner validation",

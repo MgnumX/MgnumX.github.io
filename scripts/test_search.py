@@ -103,7 +103,7 @@ class SearchTests(unittest.TestCase):
     def test_private_family_cases(self):
         expected_dims = {
             "ecolodge-don-felix": ("960", "600"),
-            "optimus-fitness-center": ("780", "437"),
+            "optimus-fitness-center": ("960", "1350"),
         }
         for slug, (width, height) in expected_dims.items():
             for prefix in ("", "/es"):
