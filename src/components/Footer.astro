@@ -2,7 +2,7 @@
 import Arrow from "./Arrow.astro";
 import BrandMark from "./BrandMark.astro";
 import { AUTHOR_PROFILE } from "../data/profile";
-import { alternateLocalePath, UI_COPY, type Locale } from "../data/i18n";
+import { alternateLocalePath, localePath, UI_COPY, type Locale } from "../data/i18n";
 
 interface Props {
   locale: Locale;
@@ -28,6 +28,7 @@ const navItems = t.nav.filter((item) => item.key !== "home");
       </div>
       <nav aria-label={locale === "en" ? "Footer navigation" : "Navegación del pie"}>
         {navItems.map(item => <a href={item.href}>{item.label}</a>)}
+        <a href={localePath(locale, "/proveedores/")}>{locale === "en" ? "Peru Vendors" : "Proveedores Perú"}</a>
         <a href={rssHref}>RSS</a>
         <a href={AUTHOR_PROFILE.links.github}>GitHub <Arrow size={14}/></a>
         <a href={AUTHOR_PROFILE.links.linkedin}>LinkedIn <Arrow size={14}/></a>

@@ -70,6 +70,8 @@ ROUTES = [
     "/es/work/ecolodge-don-felix/",
     "/work/optimus-fitness-center/",
     "/es/work/optimus-fitness-center/",
+    "/proveedores/",
+    "/es/proveedores/",
 ]
 
 VIEWPORTS = [

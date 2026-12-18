@@ -1,0 +1,262 @@
+---
+import Arrow from "./Arrow.astro";
+import EmailDraft from "./EmailDraft.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { AUTHOR_PROFILE } from "../data/profile";
+import { subjects } from "../data/contact";
+import { localePath, type Locale } from "../data/i18n";
+import { PERSON_ID, WEBSITE_ID, absoluteUrl, buildBreadcrumbList } from "../data/seo";
+import { PROVEEDORES_COPY, buildWhatsAppHref } from "../data/proveedores";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = PROVEEDORES_COPY[locale];
+const en = locale === "en";
+const pageUrl = absoluteUrl(localePath(locale, "/proveedores/"));
+const heroWaHref = buildWhatsAppHref(t.hero.whatsappText);
+const contactWaHref = buildWhatsAppHref(t.contact.whatsappText);
+
+const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: t.meta.title,
+    description: t.meta.description,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": `${pageUrl}#service` },
+  },
+  {
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: `${t.hero.h1Lead} ${t.hero.h1Emphasis}`,
+    description: t.meta.description,
+    url: pageUrl,
+    serviceType: en ? "White-label software delivery" : "Desarrollo web, automatización y QA marca blanca",
+    provider: { "@id": PERSON_ID },
+    areaServed: ["Peru"],
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: t.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  buildBreadcrumbList([
+    { name: "MgnumX", url: absoluteUrl(localePath(locale, "/")) },
+    { name: en ? "Peru Vendors" : "Proveedores Perú", url: pageUrl },
+  ]),
+];
+---
+
+<BaseLayout locale={locale} title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
+  <section class="border-b hairline py-12 sm:py-16">
+    <div class="container-page max-w-[68ch] space-y-5">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+        {t.hero.h1Lead} <em>{t.hero.h1Emphasis}</em>
+      </h1>
+      <p class="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">{t.hero.lead}</p>
+      <p class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)]">{t.hero.subnote}</p>
+      <div class="flex flex-wrap items-center gap-4 pt-1">
+        <a
+          class="button"
+          href={heroWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.hero.ctaWhatsApp} <Arrow size={17} />
+        </a>
+        <a class="underline-link" href="#paquetes">
+          {t.hero.ctaRates} <Arrow direction="down" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b hairline py-14 sm:py-16">
+    <div class="container-page">
+      <div class="max-w-[62ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.services.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.services.lead}</p>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {t.services.items.map((item) => (
+          <article class="rounded-lg border hairline bg-[var(--bg-surface)] p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+              {item.tag}
+            </p>
+            <h3 class="mt-2 font-display text-lg font-bold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes" class="scroll-mt-20 border-b hairline bg-[var(--bg-surface)] py-14 sm:py-16">
+    <div class="container-page">
+      <div class="max-w-[62ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.pricing.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.pricing.lead}</p>
+        <p class="text-sm text-[var(--text-secondary)]">{t.pricing.note}</p>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {t.pricing.plans.map((plan) => (
+          <article id={plan.id} class="flex flex-col rounded-lg border hairline bg-[var(--bg-canvas)] p-6">
+            <h3 class="font-display text-lg font-bold">{plan.name}</h3>
+            <p class="mt-2 font-display text-3xl font-bold tracking-[-0.03em] tabular-nums">{plan.price}</p>
+            <p class="mt-1 font-mono text-xs uppercase tracking-[0.06em] text-[var(--accent)]">{plan.duration}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{plan.forWho}</p>
+            <ul class="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
+              {plan.includes.map((inc) => (
+                <li class="flex gap-2.5">
+                  <span aria-hidden="true" class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                  <span>{inc}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="muestra-portal" class="scroll-mt-20 border-b hairline py-14 sm:py-16">
+    <div class="container-page">
+      <div class="max-w-[62ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.portalSample.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.portalSample.lead}</p>
+      </div>
+
+      <div class="mt-8 rounded-xl border hairline bg-[var(--bg-surface)] p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-4">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+              {t.portalSample.badge}
+            </p>
+            <h3 class="mt-1 font-display text-lg font-bold">{t.portalSample.orgName}</h3>
+            <p class="text-xs text-[var(--text-secondary)]">{t.portalSample.orgSub}</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">
+              {t.portalSample.qaLabel}
+            </p>
+            <ul class="mt-1 flex flex-wrap gap-2 text-xs font-mono">
+              {t.portalSample.qaChecks.map((c) => (
+                <li class="rounded border hairline bg-[var(--bg-canvas)] px-2 py-0.5">{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[460px] text-left text-sm">
+            <thead>
+              <tr class="border-b hairline font-mono text-xs uppercase text-[var(--text-secondary)]">
+                <th class="py-2 pr-4">{en ? "Code" : "Código"}</th>
+                <th class="py-2 pr-4">{en ? "Document" : "Documento"}</th>
+                <th class="py-2">{en ? "Status" : "Estado"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.portalSample.rows.map((row) => (
+                <tr class="border-b hairline last:border-b-0">
+                  <td class="py-2.5 pr-4 font-mono text-xs text-[var(--accent)]">{row.code}</td>
+                  <td class="py-2.5 pr-4">{row.title}</td>
+                  <td class="py-2.5 font-mono text-xs">{row.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidencias" class="scroll-mt-20 border-b hairline bg-[var(--bg-surface)] py-14 sm:py-16">
+    <div class="container-page">
+      <div class="max-w-[62ch] space-y-3">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.proofs.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.proofs.lead}</p>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {t.proofs.items.map((item) => (
+          <article class="flex flex-col rounded-lg border hairline bg-[var(--bg-canvas)] p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+              {item.tag}
+            </p>
+            <h3 class="mt-2 font-display text-lg font-bold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
+            <a
+              href={item.href}
+              class="link-arrow-shift mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              {item.cta} <span aria-hidden="true" class="arrow-glyph">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-20 border-b hairline py-14 sm:py-16">
+    <div class="container-page grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.faq.heading}
+        </h2>
+      </div>
+      <dl class="border-t hairline lg:col-span-8">
+        {t.faq.items.map((item) => (
+          <div class="border-b hairline py-5">
+            <dt class="font-display text-lg font-bold">{item.q}</dt>
+            <dd class="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-[var(--text-secondary)]">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto-proveedores" class="scroll-mt-20 py-14 sm:py-16">
+    <div class="container-page grid gap-8 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-5">
+        <h2 class="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-bold tracking-[-0.025em]">
+          {t.contact.heading}
+        </h2>
+        <p class="text-[var(--text-secondary)]">{t.contact.lead}</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            class="button"
+            href={contactWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.contact.whatsappCta} <Arrow size={17} />
+          </a>
+        </div>
+        <p class="text-sm text-[var(--text-secondary)]">
+          <a class="underline underline-offset-4 hover:text-[var(--text-primary)]" href={AUTHOR_PROFILE.links.mailto}>
+            {AUTHOR_PROFILE.email}
+          </a>
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <EmailDraft locale={locale} brief="agency" name={subjects.agency[locale]} action={t.contact.mailLabel} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
