@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Sonrisa Surco — DEMO white-label MgnumX</title>
+<meta name="description" content="DEMO de landing page construida por MgnumX para agencias white-label. Marca ficticia, no indexable.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Clínica Dental Sonrisa Surco — DEMO white-label">
+<meta property="og:description" content="Landing demo ficticia construida por MgnumX. No es una clínica real.">
+<style>
+  :root{
+    --teal:#0e7c7b; --teal-dark:#0a5d5c; --ink:#12232b; --muted:#5b6b72;
+    --paper:#f7f5f0; --card:#ffffff; --line:#e3ded4; --warn:#b45309;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--teal-dark);color:#fff;padding:10px 16px;z-index:10;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  a:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+  .demo-bar{background:var(--warn);color:#fff;text-align:center;font-size:13px;padding:8px 12px;font-weight:600}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 0}
+  .nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+  .logo{font-weight:800;font-size:18px;color:var(--teal-dark)}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:16px;white-space:nowrap}
+  .nav nav a:hover{color:var(--teal)}
+  .hero{padding:64px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+  .hero p{color:var(--muted);font-size:17px;margin-bottom:24px}
+  .cta{display:inline-block;background:var(--teal);color:#fff;padding:14px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+  .cta:hover{background:var(--teal-dark)}
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 8px 24px rgba(18,35,43,.06)}
+  .hero-card ul{list-style:none}
+  .hero-card li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--muted)}
+  .hero-card li:last-child{border:none}
+  .hero-card b{color:var(--ink)}
+  section{padding:48px 0}
+  h2{font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px;font-size:15px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card .ico{width:34px;height:34px;color:var(--teal);margin-bottom:10px}
+  .card h3{font-size:16px;margin-bottom:8px;color:var(--teal-dark)}
+  .card p{font-size:14px;color:var(--muted)}
+  .price-band{background:var(--teal-dark);color:#fff;border-radius:14px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+  .price-band .num{font-size:34px;font-weight:800}
+  .price-band .lbl{font-size:13px;opacity:.85}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step .n{font-weight:800;color:var(--teal);font-size:13px}
+  .step p{font-size:13px;color:var(--muted);margin-top:6px}
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px;color:var(--muted)}
+  .quote .who{display:block;margin-top:10px;font-weight:700;color:var(--ink);font-size:13px}
+  .tag-demo{display:inline-block;background:#fef3c7;color:var(--warn);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+  footer a{color:var(--teal)}
+  @media(max-width:760px){
+    .hero{grid-template-columns:1fr;padding:40px 0 32px}
+    .grid3{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav nav a{margin-left:0;margin-right:14px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="demo-bar">DEMO DE VENTAS — marca ficticia · construida por MgnumX · no es una clínica real</div>
+<header>
+  <div class="wrap nav">
+    <span class="logo">Sonrisa Surco<span class="tag-demo">demo</span></span>
+    <nav aria-label="Navegación de la demo">
+      <a href="#servicios">Servicios</a>
+      <a href="#precios">Precios</a>
+      <a href="#prueba">Pacientes</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Tu cita dental en línea, sin filas y sin llamadas eternas</h1>
+      <p>Ejemplo ficticio de una landing dental en Surco. Prueba el recorrido de una cita sin contactar a nadie.</p>
+      <a class="cta" href="#contacto">Simular una cita</a>
+    </div>
+    <div class="hero-card">
+      <ul>
+        <li><b>Primera valoración</b> — el mismo día que agendas</li>
+        <li><b>Horarios</b> — Lun a Sáb, 9:00 a 20:00</li>
+        <li><b>Ubicación</b> — Av. Ejemplo 000, Surco (ficticia)</li>
+        <li><b>Pago</b> — efectivo, tarjeta y Yape</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Servicios</h2>
+    <p class="sub">Todo lo que una clínica de barrio necesita, sin humo.</p>
+    <div class="grid3">
+      <div class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3c-2 0-4 1.8-4 4.5 0 3 1.5 4.5 2 7 .4 2 .8 6.5 2.5 6.5S9.5 17 10 15h4c.5 2 .8 6 2.5 6s2.1-4.5 2.5-6.5c.5-2.5 2-4 2-7C21 4.8 19 3 17 3c-1.6 0-2.4 1-3 1s-1.4-1-3-1z"/></svg>
+        <h3>Odontología general</h3>
+        <p>Limpieza, empastes y extracciones simples con protocolo de bioseguridad visible.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M4 8h16M4 16h16M8 6v12M12 6v12M16 6v12"/></svg>
+        <h3>Ortodoncia</h3>
+        <p>Brackets y alineadores con plan de pagos mensuales y control incluido.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+        <h3>Estética dental</h3>
+        <p>Blanqueamiento y carillas con valoración previa y presupuesto cerrado antes de empezar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="precios">
+  <div class="wrap">
+    <h2>Precios claros</h2>
+    <p class="sub">Publicados antes de la cita. Sin sorpresas en el mostrador.</p>
+    <div class="price-band">
+      <div><div class="num">S/ 60</div><div class="lbl">Primera valoración + plan de tratamiento</div></div>
+      <div><div class="num">S/ 120</div><div class="lbl">Limpieza dental profesional</div></div>
+      <div><div class="num">12 meses</div><div class="lbl">Plan de ortho sin intereses</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prueba">
+  <div class="wrap">
+    <h2>Lo que dicen los pacientes</h2>
+    <p class="sub">Testimonios ficticios: existen solo para demostrar el alcance de la entrega.</p>
+    <div class="grid3">
+      <div class="quote">«Pedí cita un lunes y el lunes me vi. Cero llamadas eternas.»<span class="who">María R. — paciente demo</span></div>
+      <div class="quote">«Me dieron el presupuesto por escrito antes de empezar. Sin sorpresas.»<span class="who">Jorge L. — paciente demo</span></div>
+      <div class="quote">«Reservé por WhatsApp en un minuto y fui atendida a horario.»<span class="who">Rosa M. — paciente demo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Cuatro pasos claros desde el primer contacto hasta tu control.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><p>Simulas la solicitud de cita.</p></div>
+      <div class="step"><span class="n">02</span><p>Recibes valoración el mismo día.</p></div>
+      <div class="step"><span class="n">03</span><p>Presupuesto cerrado por escrito.</p></div>
+      <div class="step"><span class="n">04</span><p>Tratamiento con control incluido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="hero-card">
+      <h2>Simulación de contacto (demo)</h2>
+      <p class="sub" style="margin-bottom:12px">Esta es una demostración estática: no se envía ningún mensaje ni se agenda una cita.</p>
+      <a class="cta" href="/es/partners/#landing">Ver oferta white-label para agencias</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Landing demo construida por <a href="https://mgnumx.github.io/">MgnumX</a> para agencias white-label ·
+    marca, precios, dirección y testimonios son ficticios y existen solo para demostrar el alcance de la entrega.
+    <a href="https://mgnumx.github.io/es/partners/">Ver oferta para agencias</a>.
+  </div>
+</footer>
+</body>
+</html>

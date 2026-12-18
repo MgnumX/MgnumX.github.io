@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from offer_checks import bounds
@@ -40,6 +41,35 @@ PROOFS = {
 }
 
 
+SAMPLE_DEMO = "samples/landing-demo-dental.html"
+
+
+class _RobotsMetaParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.contents = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta":
+            return
+        props = {k.lower(): (v or "") for k, v in attrs if k}
+        if props.get("name", "").strip().lower() == "robots":
+            self.contents.append(props.get("content", ""))
+
+
+def _check_sample_robots(sample, dist):
+    if not sample.is_file():
+        return [f"Missing sample HTML: {sample.relative_to(dist)}"]
+    parser = _RobotsMetaParser()
+    parser.feed(sample.read_text(encoding="utf-8"))
+    if len(parser.contents) != 1:
+        return [f"{sample.relative_to(dist)} must declare a single robots meta"]
+    directives = {tok for tok in re.split(r"[,\s]+", parser.contents[0].lower()) if tok}
+    if not {"noindex", "nofollow"} <= directives or {"index", "follow"} & directives:
+        return [f"{sample.relative_to(dist)} robots meta must require noindex, nofollow without index/follow"]
+    return []
+
+
 def expected_links(site, route):
     path = route[3:] if route.startswith("/es/") else route
     return {"en": site + path, "es": site + "/es" + path, "x-default": site + path}
@@ -47,10 +77,12 @@ def expected_links(site, route):
 
 def check_discovery(dist, site, routes):
     errors = []
+    sample = dist / SAMPLE_DEMO
     built = ["/" + path.relative_to(dist).as_posix().removesuffix("index.html")
-             for path in dist.rglob("*.html") if path != dist / "404.html"]
+             for path in dist.rglob("*.html") if path not in (dist / "404.html", sample)]
     if sorted(built) != sorted(routes):
         errors.append(f"Static HTML and catalogue differ: {set(built) ^ set(routes)}")
+    errors.extend(_check_sample_robots(sample, dist))
     index = ET.parse(dist / "sitemap-index.xml")
     if [node.text for node in index.findall(".//{*}loc")] != [site + "/sitemap-0.xml"]:
         errors.append("Unexpected sitemap index")
