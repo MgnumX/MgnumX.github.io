@@ -139,9 +139,9 @@ export const PROVEEDORES_COPY: Record<
       lead: "Fictional example showing clean structure, accessible tables and automated QA checks — no real State contracts are claimed.",
       badge: "FICTIONAL SAMPLE · NO REAL CLIENT",
       orgName: "Instituto Superior Tecnológico Modelo — Portal de Transparencia",
-      orgSub: "Static HTML5/CSS3 layout · Zero console errors · Accessible contrast",
-      qaLabel: "Playwright QA Status",
-      qaChecks: ["390px & 1440px OK", "100% valid links", "0 console errors"],
+      orgSub: "Reference HTML5/CSS3 layout · Fictional sample content",
+      qaLabel: "Sample QA checklist (fictional)",
+      qaChecks: ["Layout at 390 & 1440 px", "Link validation", "Zero console errors"],
       rows: [
         { code: "DOC-01", title: "TUPA y Tarifario Institucional 2027", status: "Vigente" },
         { code: "DOC-02", title: "Cronograma Académico y Matrícula", status: "Actualizado" },
@@ -162,7 +162,7 @@ export const PROVEEDORES_COPY: Record<
         {
           tag: "QA PLAYWRIGHT",
           title: "E2E browser test suite",
-          body: "Four deterministic Playwright specs validating login, errors and native selectors.",
+          body: "Four deterministic E2E specs executed against SauceDemo and The Internet (qa-playwright-demo), plus this site's Playwright CI suite.",
           cta: "Inspect Lab",
           href: "/lab/",
         },
@@ -179,8 +179,8 @@ export const PROVEEDORES_COPY: Record<
       heading: "Scope & legal clarity",
       items: [
         {
-          q: "Is this subcontracting or assignment of a public contract?",
-          a: "No. I work as external technical support by deliverables (RHE) under your company's direction. Your firm keeps full contract ownership and client contact.",
+          q: "Can you work on projects executed for public entities?",
+          a: "It depends on each tender's rules and contract terms. I only provide external technical support when the bidding documents, contractual conditions and applicable authorisations allow it. Contractual responsibility and client ownership remain with your company.",
         },
         {
           q: "Do you claim prior State contracts or university degrees?",
@@ -277,9 +277,9 @@ export const PROVEEDORES_COPY: Record<
       lead: "Maqueta ficticia sin JavaScript adicional para mostrar estructura limpia, tabla accesible y verificación QA — sin atribuir contratos estatales.",
       badge: "EJEMPLO FICTICIO · SIN CLIENTES INVENTADOS",
       orgName: "Instituto Superior Tecnológico Modelo — Portal de Transparencia",
-      orgSub: "HTML5/CSS3 semántico · 0 errores de consola · Contraste verificado",
-      qaLabel: "Estado QA Playwright",
-      qaChecks: ["390 px y 1440 px OK", "100 % enlaces válidos", "0 errores de consola"],
+      orgSub: "Maqueta HTML5/CSS3 referencial · Contenido ficticio de ejemplo",
+      qaLabel: "Checklist QA de muestra (ficticio)",
+      qaChecks: ["Diseño a 390 y 1440 px", "Revisión de enlaces", "Consola sin errores"],
       rows: [
         { code: "DOC-01", title: "TUPA y Tarifario Institucional 2027", status: "Vigente" },
         { code: "DOC-02", title: "Cronograma Académico y Matrícula", status: "Actualizado" },
@@ -300,7 +300,7 @@ export const PROVEEDORES_COPY: Record<
         {
           tag: "QA PLAYWRIGHT",
           title: "Suite de pruebas E2E",
-          body: "Cuatro specs deterministas en Playwright validando login, errores y selectores nativos.",
+          body: "Cuatro specs E2E deterministas ejecutados sobre SauceDemo y The Internet (qa-playwright-demo), más la suite Playwright CI de este sitio.",
           cta: "Ver Laboratorio QA",
           href: "/es/lab/",
         },
@@ -317,8 +317,8 @@ export const PROVEEDORES_COPY: Record<
       heading: "Reglas claras antes de cotizar",
       items: [
         {
-          q: "¿Esto implica cesión o subcontratación prohibida de un contrato público?",
-          a: "No. Trabajo como apoyo técnico externo por entregables (RHE) bajo dirección de tu empresa. Tu firma conserva el 100 % de la titularidad y relación con la entidad.",
+          q: "¿Puedes apoyar en proyectos ejecutados para entidades públicas?",
+          a: "Depende de las bases y del contrato de cada proceso. Solo ejecuto apoyo técnico externo cuando los términos de referencia, las condiciones contractuales y las autorizaciones aplicables lo permiten. La responsabilidad contractual y la relación con la entidad permanecen siempre en tu empresa.",
         },
         {
           q: "¿Cuentas con título universitario o experiencia estatal previa?",
