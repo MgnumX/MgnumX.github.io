@@ -24,6 +24,7 @@ WEBSITE_ID = f"{SITE_URL}/#website"
 ROUTES = [
     "/",
     "/work/",
+    "/work/atlas-memory-gateway/",
     "/work/jobs-es/",
     "/work/libreta-barrio-fiado/",
     "/work/oniro/",
@@ -41,6 +42,7 @@ ROUTES = [
     "/partners/",
     "/es/",
     "/es/work/",
+    "/es/work/atlas-memory-gateway/",
     "/es/work/jobs-es/",
     "/es/work/libreta-barrio-fiado/",
     "/es/work/oniro/",

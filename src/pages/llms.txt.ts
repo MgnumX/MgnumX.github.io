@@ -47,6 +47,13 @@ function section(locale: Locale) {
       const e = EVIDENCE[p.slug];
       return entry(p.name, `/work/${p.slug}/#evidence`, `${e.kind[locale]} · ${e.date}. ${e.output[locale]} ${e.limit[locale]}`);
     }),
+    entry(
+      "Atlas 3.0 — MCP Memory Gateway",
+      "/work/atlas-memory-gateway/",
+      en
+        ? "Single-tool stdio MCP memory gateway (157-token schema) built with Python stdlib, SQLite WAL + FTS5 and systemd."
+        : "Gateway de memoria MCP de una sola herramienta (157 tokens) con Python stdlib, SQLite WAL + FTS5 y systemd.",
+    ),
   ].join("\n");
 }
 
