@@ -1,0 +1,361 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const title = "Atlas 3.0 — Local-First MCP Memory Gateway | MgnumX";
+const description =
+  "Engineering case study: a single-tool stdio MCP memory gateway built with Python stdlib, SQLite WAL + FTS5, and systemd, shared across three AI coding agents with measured latency and token savings.";
+
+const syntheticDemo = `// Request (adaptive budget = 600)
+{"q":"compare SQLite cache retries","op":"recall"}
+
+// Compact response (local-first, 0 remote calls)
+{
+  "hits": [
+    {
+      "id": "d_a1b2c3d4e5",
+      "t": "HTTP caching & retry contract",
+      "src": "notes/http-client.md",
+      "s": "WAL cache with TTL + exponential backoff...",
+      "d": "2026-11-12"
+    }
+  ],
+  "src_hits": [
+    {"src": "~/projects/sample-core/client.py:L42", "sha": "9f3a12bc", "s": "def get_with_retry(url, max_attempts=3):"}
+  ],
+  "src_meta": {"engine": "stdlib+git-priority", "complete": true, "s": 0.14},
+  "tokens": 118
+}`;
+---
+
+<BaseLayout locale="en" title={title} description={description} ogType="article">
+  <article class="mx-auto max-w-[var(--folio)] overflow-x-clip px-[var(--gutter)] py-14 md:py-20">
+    <!-- Header -->
+    <header class="border-b border-[var(--border-hairline)] pb-10">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+        Case Study · Applied AI Infrastructure · Dec 2026
+      </p>
+      <h1 class="mt-3 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">
+        Atlas 3.0: A Local-First MCP Memory Gateway
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
+        How I replaced scattered notes and multi-tool MCP overhead with a single 157-token{" "}
+        <code class="font-mono text-[0.92em]">atlas_memory</code>{" "}tool shared across three coding-agent
+        harnesses—built with Python stdlib, SQLite WAL + FTS5, and zero paid vector databases.
+      </p>
+      <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Tool schema</dt>
+          <dd class="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">157 tok</dd>
+          <dd class="text-xs text-[var(--text-muted)]">−80% vs 5-tool schema (785 tok)</dd>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Local recall p50</dt>
+          <dd class="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">5.8 ms</dd>
+          <dd class="text-xs text-[var(--text-muted)]">SQLite FTS5 only (0.5 ms cached)</dd>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Code-reuse query</dt>
+          <dd class="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">−63.0%</dd>
+          <dd class="text-xs text-[var(--text-muted)]">3,648 → 1,348 API tok (1 test)</dd>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Short-lookup query</dt>
+          <dd class="mt-1 font-display text-2xl font-semibold text-[var(--text-primary)]">−7.3%</dd>
+          <dd class="text-xs text-[var(--text-muted)]">820 → 760 API tok (1 test)</dd>
+        </div>
+      </dl>
+      <p class="mt-5 text-xs text-[var(--text-muted)]">
+        <strong>Privacy note:</strong> This page describes architecture, engineering decisions, and synthetic examples only.
+        Personal notes, local paths, conversation histories, and SQLite databases are private and excluded from this site.
+      </p>
+    </header>
+
+    <!-- Problem -->
+    <section class="mt-12 grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 class="font-display text-2xl font-semibold tracking-tight">1. The Problem</h2>
+      </div>
+      <div class="min-w-0 space-y-4 text-[var(--text-secondary)] md:col-span-8">
+        <p>
+          Working across multiple coding-agent harnesses meant every new session started blind: agents re-invented
+          patterns I had already built, missed historical design decisions, and burned context loading whole files
+          or chaining separate{" "}<code class="font-mono">search</code>,{" "}<code class="font-mono">read</code>, and{" "}
+          <code class="font-mono">timeline</code>{" "}tools.
+        </p>
+        <p>
+          The constraints were strict: <strong>Linux laptop (16 GB RAM)</strong>, <strong>$0 recurring infra budget</strong>,{" "}
+          <strong>no local LLM downloads</strong>, and <strong>no destructive overwrites</strong> of manually curated notes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="mt-14 border-t border-[var(--border-hairline)] pt-12">
+      <h2 class="font-display text-2xl font-semibold tracking-tight">2. Gateway Architecture</h2>
+      <p class="mt-2 max-w-2xl text-[var(--text-secondary)]">
+        One shared local backend serves three agent harnesses over stdio MCP. Ordinary lookups are 100% deterministic
+        and local—remote LLMs are only invoked explicitly when classifying newly discovered items.
+      </p>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6">
+        <svg viewBox="0 0 820 260" class="w-full min-w-[640px]" role="img" aria-label="Atlas 3.0 local-first MCP memory gateway architecture">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9z" fill="currentColor" class="text-[var(--text-muted)]" />
+            </marker>
+          </defs>
+          <!-- Agents -->
+          <g fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.2">
+            <rect x="20" y="24" width="160" height="52" rx="8" />
+            <rect x="20" y="102" width="160" height="52" rx="8" />
+            <rect x="20" y="180" width="160" height="52" rx="8" />
+          </g>
+          <g font-family="var(--mono)" font-size="12" fill="var(--text-primary)" text-anchor="middle">
+            <text x="100" y="47" font-weight="600">OpenCode</text>
+            <text x="100" y="64" font-size="10" fill="var(--text-muted)">stdio MCP · connected</text>
+            <text x="100" y="125" font-weight="600">Hermes Agent</text>
+            <text x="100" y="142" font-size="10" fill="var(--text-muted)">stdio MCP · 1 tool</text>
+            <text x="100" y="203" font-weight="600">Antigravity IDE</text>
+            <text x="100" y="220" font-size="10" fill="var(--text-muted)">config ready (new session)</text>
+          </g>
+
+          <!-- Arrows to MCP -->
+          <g stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arr)">
+            <line x1="180" y1="50" x2="252" y2="112" />
+            <line x1="180" y1="128" x2="252" y2="128" />
+            <line x1="180" y1="206" x2="252" y2="144" />
+          </g>
+
+          <!-- Single tool -->
+          <rect x="256" y="72" width="190" height="112" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+          <g font-family="var(--mono)" text-anchor="middle">
+            <text x="351" y="102" font-size="13" font-weight="700" fill="var(--accent)">atlas_memory</text>
+            <text x="351" y="122" font-size="10.5" fill="var(--text-primary)">q, op="recall|read|remember"</text>
+            <text x="351" y="139" font-size="10.5" fill="var(--text-primary)">budget (400 / 600), cursor</text>
+            <text x="351" y="162" font-size="10" fill="var(--text-muted)">157-token schema · 0 extra tools</text>
+          </g>
+
+          <!-- Arrows to core & live -->
+          <g stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arr)">
+            <line x1="446" y1="102" x2="528" y2="62" />
+            <line x1="446" y1="128" x2="528" y2="128" />
+            <line x1="446" y1="154" x2="528" y2="196" />
+          </g>
+
+          <!-- Storage & Sources -->
+          <g fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.2">
+            <rect x="532" y="24" width="268" height="62" rx="8" />
+            <rect x="532" y="99" width="268" height="58" rx="8" />
+            <rect x="532" y="170" width="268" height="64" rx="8" />
+          </g>
+          <g font-family="var(--mono)" font-size="11.5" fill="var(--text-primary)">
+            <text x="548" y="48" font-weight="600">SQLite WAL + FTS5 (local)</text>
+            <text x="548" y="66" font-size="10" fill="var(--text-muted)">BM25 · unicode61 · inbox/curated split</text>
+            <text x="548" y="123" font-weight="600">Live Sources (read-only)</text>
+            <text x="548" y="140" font-size="10" fill="var(--text-muted)">ripgrep/stdlib · cursor · path guard</text>
+            <text x="548" y="194" font-weight="600">systemd --user Sync (30 min)</text>
+            <text x="548" y="211" font-size="10" fill="var(--text-muted)">Nice=15 · persistent cursors · PAUSED flag</text>
+            <text x="548" y="225" font-size="9.5" fill="var(--accent)">0 remote calls when nothing is new</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Single-tool interface & harness integration -->
+    <section class="mt-14 grid gap-8 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 class="font-display text-2xl font-semibold tracking-tight">3. One Tool, Three Harnesses</h2>
+      </div>
+      <div class="space-y-4 text-[var(--text-secondary)] md:col-span-8">
+        <p>
+          Instead of loading memory skills or exposing five separate admin tools to the model, every harness sees
+          exactly one contract:
+        </p>
+        <pre class="overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)]"><code>atlas_memory(q, op="recall", budget=600, cursor=null)</code></pre>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border-hairline)] font-mono text-xs uppercase text-[var(--text-muted)]">
+                <th class="py-2 pr-4">Harness</th>
+                <th class="py-2 pr-4">Integration</th>
+                <th class="py-2">Verified status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-hairline)]">
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">Hermes Agent</td>
+                <td class="py-2.5 pr-4 font-mono text-xs">stdio MCP</td>
+                <td class="py-2.5"><span class="rounded bg-[var(--status-ok-bg)] px-2 py-0.5 font-mono text-xs text-[var(--status-ok-text)]">VERIFIED</span> — connected (1.8 s), 1 tool discovered</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">OpenCode</td>
+                <td class="py-2.5 pr-4 font-mono text-xs">local MCP</td>
+                <td class="py-2.5"><span class="rounded bg-[var(--status-ok-bg)] px-2 py-0.5 font-mono text-xs text-[var(--status-ok-text)]">VERIFIED</span> — status: connected</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">Antigravity IDE</td>
+                <td class="py-2.5 pr-4 font-mono text-xs">mcp_config.json</td>
+                <td class="py-2.5"><span class="rounded bg-[var(--status-warn-bg)] px-2 py-0.5 font-mono text-xs text-[var(--status-warn-text)]">LIMITATION</span> — config wired; live reload requires a new session</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-[var(--text-muted)]">
+          Administrative actions (<code class="font-mono">status</code>, <code class="font-mono">doctor</code>,
+          <code class="font-mono">pause</code>, <code class="font-mono">resume</code>, <code class="font-mono">sync</code>)
+          stay inside a human-only CLI so they never bloat model context.
+        </p>
+      </div>
+    </section>
+
+    <!-- Core subsystems -->
+    <section class="mt-14 border-t border-[var(--border-hairline)] pt-12">
+      <h2 class="font-display text-2xl font-semibold tracking-tight">4. Core Engineering Decisions</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <h3 class="font-display text-lg font-semibold">SQLite WAL + FTS5 + Single Writer</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Uses <code class="font-mono">PRAGMA journal_mode=WAL</code>, <code class="font-mono">busy_timeout=15000</code>,
+            short transactions, and a threading write lock. Tested with 8 concurrent threads (4 writers, 4 readers):
+            zero <code class="font-mono">database is locked</code> errors and exact SHA-256 deduplication.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <h3 class="font-display text-lg font-semibold">Live Source Retrieval (No Code Embeddings)</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Code intent routes deterministically to on-demand search (auto-detecting <code class="font-mono">rg</code> with
+            a prioritized stdlib fallback). Time budgets return an explicit <code class="font-mono">coverage_complete</code>
+            flag and continuation cursor (<code class="font-mono">src:&lt;n&gt;</code>) instead of silent false negatives.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <h3 class="font-display text-lg font-semibold">Stable Project IDs &amp; Session Cursors</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Git-backed projects are keyed by root commit SHA rather than folder path, so renaming or moving a directory
+            updates its path and records the old name as an alias without duplicating rows. Session databases are always
+            opened read-only (<code class="font-mono">?mode=ro</code>) with persistent cursors.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <h3 class="font-display text-lg font-semibold">Security &amp; Privacy Boundaries</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Canonical path + symlink guards block traversal (<code class="font-mono">../..</code>), <code class="font-mono">.ssh</code>,
+            <code class="font-mono">.env</code>, and denied directories. Secret detection runs <em>before</em> redaction,
+            retrieved text is treated as untrusted data, and agent writes land in an isolated <code class="font-mono">INBOX</code>
+            zone—never overwriting manually curated notes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section class="mt-14 border-t border-[var(--border-hairline)] pt-12">
+      <h2 class="font-display text-2xl font-semibold tracking-tight">5. Measured Benchmarks</h2>
+      <p class="mt-2 max-w-2xl text-[var(--text-secondary)]">
+        Measured locally on Linux Mint (Ryzen 7 5825U, 16 GB RAM). Token savings below include actual provider
+        <code class="font-mono">usage</code> counts from free-tier API calls (not only <code class="font-mono">chars/4</code> estimates).
+      </p>
+      <div class="mt-6 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-hairline)] font-mono text-xs uppercase text-[var(--text-muted)]">
+              <th class="px-4 py-3">Benchmark</th>
+              <th class="px-4 py-3">Baseline</th>
+              <th class="px-4 py-3">Atlas 3.0</th>
+              <th class="px-4 py-3">Delta / Note</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-hairline)]">
+            <tr>
+              <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Tool schema overhead</td>
+              <td class="px-4 py-3 font-mono text-xs">785 tok (5 tools)</td>
+              <td class="px-4 py-3 font-mono text-xs">157 tok (1 tool)</td>
+              <td class="px-4 py-3 font-mono text-xs text-[var(--status-ok-text)]">−80.0% on trivial queries</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Short lookup (real API usage)</td>
+              <td class="px-4 py-3 font-mono text-xs">820 tok / 3.9 s</td>
+              <td class="px-4 py-3 font-mono text-xs">760 tok / 1.8 s</td>
+              <td class="px-4 py-3 font-mono text-xs text-[var(--status-ok-text)]">−7.3% tok · 2.2× faster (budget=400)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Code reuse (real API usage)</td>
+              <td class="px-4 py-3 font-mono text-xs">3,648 tok</td>
+              <td class="px-4 py-3 font-mono text-xs">1,348 tok</td>
+              <td class="px-4 py-3 font-mono text-xs text-[var(--status-ok-text)]">−63.0% tok (budget=600)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-[var(--text-primary)]">4-scenario sweep (7 queries, est.)</td>
+              <td class="px-4 py-3 font-mono text-xs">21,770 tok (5-tool)</td>
+              <td class="px-4 py-3 font-mono text-xs">5,674 tok</td>
+              <td class="px-4 py-3 font-mono text-xs text-[var(--status-ok-text)]">−73.9% vs 5 tools · −63.8% vs raw files</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Local recall latency</td>
+              <td class="px-4 py-3 font-mono text-xs">—</td>
+              <td class="px-4 py-3 font-mono text-xs">5.8 ms p50</td>
+              <td class="px-4 py-3 font-mono text-xs text-[var(--text-muted)]">0.5 ms warm cache · 0 remote calls</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Real bugs caught & synthetic demo -->
+    <section class="mt-14 grid gap-8 border-t border-[var(--border-hairline)] pt-12 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <h2 class="font-display text-2xl font-semibold tracking-tight">6. Bugs Caught During Testing</h2>
+        <ul class="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
+          <li class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <strong class="text-[var(--text-primary)]">Redaction ran before secret blocking:</strong>
+            <code class="font-mono">remember_item()</code> originally scrubbed tokens before calling
+            <code class="font-mono">is_blocked()</code>, letting a redacted secret enter the inbox. Fixed by gating on
+            raw input first and rejecting blocked payloads outright.
+          </li>
+          <li class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <strong class="text-[var(--text-primary)]">Silent 350-file cap on code search:</strong>
+            replaced with a time budget, per-root priority ordering, explicit <code class="font-mono">coverage_complete</code>,
+            and continuation cursor so incomplete scans never look like "not found."
+          </li>
+          <li class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <strong class="text-[var(--text-primary)]">Destructive note refreshes:</strong>
+            legacy sync overwrote manual edits. Replaced with managed comment markers
+            (<code class="font-mono">&lt;!-- ATLAS:ID:BEGIN/END --&gt;</code>) and atomic temp-file swaps.
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-6">
+        <h2 class="font-display text-2xl font-semibold tracking-tight">7. Synthetic Demo</h2>
+        <p class="mt-3 text-sm text-[var(--text-secondary)]">
+          Example <code class="font-mono">atlas_memory</code> call using fictional data:
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 font-mono text-[11.5px] leading-relaxed text-[var(--text-primary)]"><code>{syntheticDemo}</code></pre>
+      </div>
+    </section>
+
+    <!-- Honest limitations & CTA -->
+    <section class="mt-14 border-t border-[var(--border-hairline)] pt-12">
+      <h2 class="font-display text-2xl font-semibold tracking-tight">8. Current Limitations</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
+        <li>Single-user local SQLite architecture—not a hosted multi-tenant Postgres service.</li>
+        <li><code class="font-mono">ripgrep</code> is optional; without it, code search falls back to a prioritized stdlib walk with explicit continuation cursors.</li>
+        <li>The <code class="font-mono">systemd --user</code> timer runs while the user desktop session is active.</li>
+        <li>Function-calling discipline still varies by model (e.g. some smaller models over-call tools on trivial prompts).</li>
+      </ul>
+      <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-8">
+        <a
+          href="/contact/"
+          class="inline-flex items-center rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+        >
+          Discuss this architecture
+        </a>
+        <a
+          href="/work/"
+          class="inline-flex items-center rounded-md border border-[var(--border-hairline)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+        >
+          Back to all work
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
