@@ -1,9 +1,17 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { absoluteUrl, buildBreadcrumbList } from "../../../data/seo";
 
 const title = "Atlas 3.0 — Local-First MCP Memory Gateway | MgnumX";
 const description =
-  "Engineering case study: a single-tool stdio MCP memory gateway built with Python stdlib, SQLite WAL + FTS5, and systemd, shared across three AI coding agents with measured latency and token savings.";
+  "Single-tool stdio MCP memory gateway built with Python stdlib, SQLite WAL + FTS5, and systemd, shared across three AI coding agents with measured benchmarks.";
+
+const pageUrl = absoluteUrl("/work/atlas-memory-gateway/");
+const jsonLd = buildBreadcrumbList([
+  { name: "Home", url: absoluteUrl("/") },
+  { name: "Work", url: absoluteUrl("/work/") },
+  { name: "Atlas 3.0 — MCP Memory Gateway", url: pageUrl },
+]);
 
 const syntheticDemo = `// Request (adaptive budget = 600)
 {"q":"compare SQLite cache retries","op":"recall"}
@@ -27,7 +35,7 @@ const syntheticDemo = `// Request (adaptive budget = 600)
 }`;
 ---
 
-<BaseLayout locale="en" title={title} description={description} ogType="article">
+<BaseLayout locale="en" title={title} description={description} ogType="article" jsonLd={jsonLd}>
   <article class="mx-auto max-w-[var(--folio)] overflow-x-clip px-[var(--gutter)] py-14 md:py-20">
     <!-- Header -->
     <header class="border-b border-[var(--border-hairline)] pb-10">
