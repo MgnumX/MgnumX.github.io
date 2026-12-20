@@ -1140,6 +1140,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const ANALYTICS_PROJECTS: CompactProject[] = [
   {
+    slug: "atlas-memory-gateway",
+    category: "analytics",
+    name: "Atlas 3.0 — MCP Memory Gateway",
+    caseHref: "/work/atlas-memory-gateway/",
+    status: {
+      en: "Local-first · Architecture case study",
+      es: "Local-first · Caso de arquitectura",
+    },
+    stack: ["Python stdlib", "SQLite WAL + FTS5", "MCP (stdio)", "systemd"],
+    summary: {
+      en: "Single-tool stdio MCP memory gateway (157-token schema) shared across OpenCode, Hermes Agent and Antigravity IDE, with deterministic local recall and on-demand code lookup.",
+      es: "Gateway de memoria MCP de una sola herramienta (esquema de 157 tokens) compartido por OpenCode, Hermes Agent y Antigravity IDE, con recuperación local determinista.",
+    },
+    evidence: {
+      en: "Specific benchmarks: 5.8 ms p50 local recall; 63.0% fewer API tokens on code-reuse query and 7.3% on short-lookup query (private vault excluded).",
+      es: "Benchmarks específicos: 5,8 ms p50 en recall local; −63,0% tokens API en reutilización de código y −7,3% en búsqueda corta (vault privado excluido).",
+    },
+  },
+  {
     slug: "gaming-bi-dashboard",
     category: "analytics",
     name: "Gaming BI Dashboard",
